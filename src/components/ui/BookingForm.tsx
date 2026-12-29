@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, CheckCircle2, Copy, MessageCircle } from "lucide-react";
+import { Check, CheckCircle2, Copy } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { siteContent } from "@/data/content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { Lang } from "@/lib/i18n";
@@ -282,7 +283,7 @@ export default function BookingForm({
         type="submit"
         className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#D4AF37] hover:bg-[#E9C878] text-[#1A1A1A] text-[15px] font-semibold px-6 py-3 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A0E17]"
       >
-        <MessageCircle className="w-4 h-4" />
+        <WhatsAppIcon className="w-4.5 h-4.5" />
         <span>{copy.submitLabel}</span>
       </button>
 

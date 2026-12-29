@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { vastuZones } from "@/data/vastu";
 import { siteContent } from "@/data/content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -79,7 +79,7 @@ export default function VastuCompass({ lang }: { lang: Lang }) {
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D4AF37] hover:bg-[#E9C878] text-[#1A1A1A] text-[14px] font-semibold px-6 py-3 shrink-0 transition-colors"
         >
-          <MessageCircle className="w-4 h-4" />
+          <WhatsAppIcon className="w-4 h-4" />
           <span>{lang === "hi" ? "इस दिशा पर पूछें" : "Ask About This Zone"}</span>
         </a>
       </div>

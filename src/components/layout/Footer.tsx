@@ -4,6 +4,7 @@ import { MapPin, Phone } from "lucide-react";
 import { BRAND_DISPLAY, LOGO_GOLD_PATH, NAV_ITEMS } from "@/lib/constants";
 import { siteContent } from "@/data/content";
 import { buildTelHref, buildWhatsAppUrl } from "@/lib/whatsapp";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import type { Lang } from "@/lib/i18n";
 
 export default function Footer({ lang }: { lang: Lang }) {
@@ -28,23 +29,27 @@ export default function Footer({ lang }: { lang: Lang }) {
 
   return (
     <footer className="w-full bg-[#1A1A1A] text-[#FAF6ED] border-t border-[#8B6F47]/30">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-7 py-8 sm:py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-7">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-7 py-6 sm:py-8 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7">
         {/* Brand Column */}
-        <div className="lg:col-span-4 space-y-4">
-          <Link href="/" className="inline-flex items-center gap-3.5 group">
+        <div className="lg:col-span-4 space-y-2.5 sm:space-y-3">
+          <Link href="/" className="inline-flex items-center gap-3 group">
             <Image
               src={LOGO_GOLD_PATH}
-              alt={lang === "hi" ? "पंडित संजय तिवारी त्रिशूल चिह्न" : "Pandit Sanjay Tiwari Trishul emblem"}
-              width={48}
-              height={48}
-              className="h-12 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
+              alt={
+                lang === "hi"
+                  ? "पंडित संजय तिवारी त्रिशूल चिह्न"
+                  : "Pandit Sanjay Tiwari Trishul emblem"
+              }
+              width={44}
+              height={44}
+              className="h-10 sm:h-11 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
             />
             <div className="leading-tight">
-              <span className="font-heading block text-[24px] sm:text-[26px] font-semibold text-[#FAF6ED]">
+              <span className="font-heading block text-[21px] sm:text-[24px] font-semibold text-[#FAF6ED]">
                 {brand.name}
               </span>
               <span
-                className={`block text-[11px] font-semibold text-[#D4AF37] mt-0.5 ${
+                className={`block text-[10.5px] sm:text-[11px] font-semibold text-[#D4AF37] mt-0.5 ${
                   lang === "en" ? "font-eyebrow" : "tracking-wide"
                 }`}
               >
@@ -53,90 +58,96 @@ export default function Footer({ lang }: { lang: Lang }) {
             </div>
           </Link>
 
-          <p className="text-[15.5px] leading-[1.65] text-[#FAF6ED]/85 max-w-sm">
+          <p className="text-[14px] sm:text-[15px] leading-[1.6] text-[#FAF6ED]/80 max-w-sm">
             {lang === "hi"
               ? "श्रद्धा, वैदिक विधि एवं व्यक्तिगत ध्यान के साथ पूजा, हवन, अनुष्ठान एवं आध्यात्मिक मार्गदर्शन।"
               : "Traditional Vedic puja, havan, anushthan, and sincere spiritual guidance with devotion and clarity."}
           </p>
 
-          <p className="text-[13.5px] text-[#E9C878]/85">{brand.orgSub}</p>
+          <p className="text-[12.5px] text-[#E9C878]/80">{brand.orgSub}</p>
         </div>
 
-        {/* Navigation Column */}
-        <div className="lg:col-span-2 space-y-4">
-          <h3 className="text-[14.5px] font-semibold text-[#D4AF37] tracking-wide">
-            {lang === "hi" ? "पेज" : "Navigation"}
-          </h3>
-          <ul className="space-y-2.5 text-[15.5px] text-[#FAF6ED]/88">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="hover:text-[#D4AF37] transition-colors"
-                >
-                  {lang === "hi" ? item.labelHi : item.labelEn}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {/* Navigation + Havan & Puja Links: Side-by-Side 2-Col on Mobile/Tablet */}
+        <div className="lg:col-span-5 grid grid-cols-2 gap-5 sm:gap-7 pt-4 border-t border-[#FAF6ED]/10 lg:pt-0 lg:border-t-0">
+          <div className="space-y-2.5">
+            <h3 className="text-[13.5px] sm:text-[14px] font-semibold text-[#D4AF37] tracking-wide">
+              {lang === "hi" ? "पेज" : "Navigation"}
+            </h3>
+            <ul className="space-y-1.5 sm:space-y-2 text-[14.5px] sm:text-[15px] text-[#FAF6ED]/88">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-[#D4AF37] transition-colors inline-block py-0.5"
+                  >
+                    {lang === "hi" ? item.labelHi : item.labelEn}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        {/* Services Column */}
-        <div className="lg:col-span-3 space-y-4">
-          <h3 className="text-[14.5px] font-semibold text-[#D4AF37] tracking-wide">
-            {lang === "hi" ? "हवन व पूजा" : "Havan & Puja"}
-          </h3>
-          <ul className="space-y-2.5 text-[15.5px] text-[#FAF6ED]/88">
-            {serviceLinks.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="hover:text-[#D4AF37] transition-colors"
-                >
-                  {lang === "hi" ? item.hi : item.en}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="space-y-2.5">
+            <h3 className="text-[13.5px] sm:text-[14px] font-semibold text-[#D4AF37] tracking-wide">
+              {lang === "hi" ? "हवन व पूजा" : "Havan & Puja"}
+            </h3>
+            <ul className="space-y-1.5 sm:space-y-2 text-[14.5px] sm:text-[15px] text-[#FAF6ED]/88">
+              {serviceLinks.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-[#D4AF37] transition-colors inline-block py-0.5"
+                  >
+                    {lang === "hi" ? item.hi : item.en}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* Verified Contact Column */}
-        <div className="lg:col-span-3 space-y-4">
-          <h3 className="text-[14.5px] font-semibold text-[#D4AF37] tracking-wide">
+        <div className="lg:col-span-3 space-y-2.5 pt-4 border-t border-[#FAF6ED]/10 lg:pt-0 lg:border-t-0">
+          <h3 className="text-[13.5px] sm:text-[14px] font-semibold text-[#D4AF37] tracking-wide">
             {lang === "hi" ? "संपर्क" : "Contact"}
           </h3>
-          <div className="space-y-3 text-[15.5px] text-[#FAF6ED]/88">
-            {t.phones.map((num) => (
-              <a
-                key={num}
-                href={buildTelHref(num)}
-                className="flex items-center gap-2.5 hover:text-[#D4AF37] transition-colors font-medium"
-              >
-                <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                <span>{num}</span>
-              </a>
-            ))}
-            <div className="flex items-start gap-2.5 pt-1 text-[15px] leading-relaxed text-[#FAF6ED]/85">
+          <div className="space-y-2 text-[14.5px] sm:text-[15px] text-[#FAF6ED]/88">
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 lg:flex-col lg:gap-y-2">
+              {t.phones.map((num) => (
+                <a
+                  key={num}
+                  href={buildTelHref(num)}
+                  className="inline-flex items-center gap-2 hover:text-[#D4AF37] transition-colors font-medium whitespace-nowrap"
+                >
+                  <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                  <span>{num}</span>
+                </a>
+              ))}
+            </div>
+            <div className="flex items-start gap-2 pt-0.5 text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#FAF6ED]/80">
               <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-1" />
               <span>{t.address}</span>
             </div>
-            <div className="pt-2">
+            <div className="pt-1.5">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full bg-[#D4AF37] hover:bg-[#E9C878] text-[#1A1A1A] text-[15px] font-semibold px-6 py-3 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-[#FFFFFF] text-[14px] sm:text-[14.5px] font-semibold px-5 py-2.5 transition-colors w-full sm:w-auto"
               >
-                {lang === "hi" ? "WhatsApp पर संपर्क करें" : "Chat on WhatsApp"}
+                <WhatsAppIcon className="w-4.5 h-4.5 shrink-0" />
+                <span>
+                  {lang === "hi" ? "WhatsApp पर संपर्क करें" : "Chat on WhatsApp"}
+                </span>
               </a>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
+      {/* Bottom Bar (clears floating buttons cleanly on mobile) */}
       <div className="border-t border-[#FAF6ED]/12">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-7 pt-4 pb-20 sm:pb-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[14px] text-[#FAF6ED]/75">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-7 pt-3.5 pb-20 sm:pb-4 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[13px] sm:text-[13.5px] text-[#FAF6ED]/72 text-center sm:text-left">
           <span>
             © {year} {brand.name}.{" "}
             {lang === "hi" ? "सर्वाधिकार सुरक्षित।" : "All rights reserved."}

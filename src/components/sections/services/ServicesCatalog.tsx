@@ -8,9 +8,9 @@ import {
   Clock,
   Flame,
   HelpCircle,
-  MessageCircle,
   PackageCheck,
 } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { siteContent } from "@/data/content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import Accordion from "@/components/ui/Accordion";
@@ -209,7 +209,7 @@ export default function ServicesCatalog({ lang }: { lang: Lang }) {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D4AF37] hover:bg-[#E9C878] text-[#1A1A1A] text-[14.5px] font-semibold px-6 py-3 transition-colors"
             >
-              <MessageCircle className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4" />
               <span>{copy.ctaWhatsapp}</span>
             </a>
             <Link

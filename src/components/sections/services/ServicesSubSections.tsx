@@ -4,10 +4,10 @@ import {
   Flame,
   HeartHandshake,
   Home,
-  MessageCircle,
   ScrollText,
   Sun,
 } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { doshaRemedies, navagrahaMantras } from "@/data/posterCatalog";
 import { nonDemolitionRemedies } from "@/data/vastu";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -118,7 +118,7 @@ export function AdvisorySection({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#5A0E17] hover:text-[#8B6F47] transition-colors w-fit"
               >
-                <MessageCircle className="w-4 h-4 text-[#D4AF37]" />
+                <WhatsAppIcon className="w-4 h-4 text-[#D4AF37]" />
                 <span>{isHi ? "परामर्श लें" : "Enquire Now"}</span>
               </a>
             </div>
@@ -183,7 +183,7 @@ export function DoshaSection({
                 aria-label={`Enquire about ${title}`}
                 className="text-[#8B6F47] hover:text-[#5A0E17] p-2 shrink-0 transition-colors"
               >
-                <MessageCircle className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
               </a>
             </div>
           );

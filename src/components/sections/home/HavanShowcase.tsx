@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock, Flame, MessageCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Flame } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { havanTiers, type HavanTier } from "@/data/posterCatalog";
 import { siteContent } from "@/data/content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -183,7 +184,7 @@ export default function HavanShowcase({ lang }: { lang: Lang }) {
               rel="noopener noreferrer"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F5DC9A] via-[#E9C878] to-[#D4AF37] hover:brightness-105 text-[#1A1A1A] text-[14px] font-semibold px-6 py-3 shadow-[0_8px_22px_rgba(212,175,55,0.28)] transition-[transform,filter,background-color,box-shadow]"
             >
-              <MessageCircle className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4" />
               <span>
                 {lang === "hi" ? "WhatsApp पर बुक करें" : "Book on WhatsApp"}
               </span>

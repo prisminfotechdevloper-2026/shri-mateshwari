@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { CheckCircle2, Clock, MessageCircle, PackageCheck, Phone } from "lucide-react";
+import { CheckCircle2, Clock, PackageCheck, Phone } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { havanTiers, type HavanTier } from "@/data/posterCatalog";
 import { buildTelHref, buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { Lang } from "@/lib/i18n";
@@ -190,7 +191,7 @@ export default function HavanPackagesSection({
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#D4AF37] hover:bg-[#E9C878] text-[#1A1A1A] text-[13.5px] font-semibold px-5 py-2.5 transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   <span>{isHi ? "बुक करें" : "Book Now"}</span>
                 </a>
               </div>
@@ -261,7 +262,7 @@ export default function HavanPackagesSection({
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D4AF37] hover:bg-[#E9C878] text-[#1A1A1A] text-[14px] font-semibold px-6 py-3 transition-colors w-full sm:w-fit"
           >
-            <MessageCircle className="w-4 h-4" />
+            <WhatsAppIcon className="w-4 h-4" />
             <span>
               {isHi ? "सीधे WhatsApp पर पूछें" : "Ask on WhatsApp"}
             </span>

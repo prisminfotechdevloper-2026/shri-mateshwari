@@ -1,5 +1,9 @@
+import type { ComponentType } from "react";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, type LucideIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+
+type IconComponent = ComponentType<{ className?: string }>;
 import SafeImage from "@/components/ui/SafeImage";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import MandalaWatermark from "@/components/ui/MandalaWatermark";
@@ -15,7 +19,7 @@ interface ProfileCta {
   href: string;
   external?: boolean;
   variant?: "maroon" | "gold";
-  icon?: LucideIcon;
+  icon?: IconComponent;
 }
 
 interface ProfileShowcaseProps {
@@ -33,13 +37,13 @@ interface ProfileShowcaseProps {
   captionSubtitle: string;
   imageSide?: "left" | "right";
   surface?: "ivory" | "white";
-  primaryCta: ProfileCta & { icon: LucideIcon };
+  primaryCta: ProfileCta & { icon: IconComponent };
   secondaryCta: ProfileCta;
   captionAction: {
     href: string;
     label: string;
     external?: boolean;
-    icon?: LucideIcon;
+    icon?: IconComponent;
   };
 }
 
@@ -47,7 +51,7 @@ function ActionButton({
   cta,
   className,
 }: {
-  cta: ProfileCta & { icon: LucideIcon };
+  cta: ProfileCta & { icon: IconComponent };
   className: string;
 }) {
   const Icon = cta.icon;
@@ -99,7 +103,7 @@ function ProfilePortrait({
   | "captionSubtitle"
   | "captionAction"
 > & { isImageLeft: boolean }) {
-  const CaptionIcon = captionAction.icon ?? MessageCircle;
+  const CaptionIcon = captionAction.icon ?? WhatsAppIcon;
   const badgeBtnClass =
     "w-10 h-10 rounded-full bg-[#D4AF37] hover:bg-[#E9C878] text-[#1A1A1A] flex items-center justify-center shrink-0 transition-transform hover:scale-105";
 

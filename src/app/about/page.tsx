@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, BookOpen, Phone } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import type { Metadata } from "next";
 import { getLang } from "@/lib/i18n";
 import { siteContent } from "@/data/content";
@@ -178,7 +179,7 @@ export default async function AboutPage() {
           href: panditWhatsappUrl,
           external: true,
           variant: "maroon",
-          icon: MessageCircle,
+          icon: WhatsAppIcon,
         }}
         secondaryCta={{
           label: t.phones[0],
