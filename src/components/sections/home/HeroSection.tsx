@@ -10,6 +10,11 @@ import {
 } from "lucide-react";
 import { HERO_PANDIT_PATH } from "@/lib/constants";
 import MandalaWatermark from "@/components/ui/MandalaWatermark";
+import {
+  HeroGoldArch,
+  HeroIvoryWave,
+  HeroPillarsBar,
+} from "@/components/ui/HeroDecorations";
 import type { Lang } from "@/lib/i18n";
 
 const EMBERS = [
@@ -49,8 +54,8 @@ export default function HeroSection({ lang }: { lang: Lang }) {
       />
 
       {/* Main Hero Canvas */}
-      <div className="relative min-h-[620px] sm:min-h-[680px] lg:min-h-[700px] flex flex-col justify-between pt-24 sm:pt-26 lg:pt-28">
-        {/* Background: Real Pandit Sanjay Tiwari Temple Havan Photo (LCP priority) */}
+      <div className="relative lg:min-h-[700px] flex flex-col justify-between pt-22 sm:pt-24 lg:pt-28">
+        {/* Desktop Full-Bleed Temple Havan Photo + Scrims */}
         <Image
           src={HERO_PANDIT_PATH}
           alt={
@@ -61,47 +66,20 @@ export default function HeroSection({ lang }: { lang: Lang }) {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[74%_25%] sm:object-[68%_22%] lg:object-right opacity-95"
+          className="hidden lg:block object-cover object-right opacity-95"
         />
 
-        {/* Strong Mobile Readability Scrim + Desktop Arch Split */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#260407]/96 via-[#2B0609]/88 to-[#2B0609]/70 lg:via-[#2B0609]/68 lg:to-transparent"
+          className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#260407]/96 via-[#2B0609]/68 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#1F0407]/75 via-transparent to-[#240407]/95"
+          className="hidden lg:block absolute inset-0 bg-gradient-to-b from-[#1F0407]/75 via-transparent to-[#240407]/95"
         />
 
         {/* Sweeping Metallic Gold Arch Curve (Desktop Signature Detail) */}
-        <svg
-          viewBox="0 0 1440 860"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          className="hidden lg:block pointer-events-none select-none absolute inset-0 w-full h-full z-10"
-        >
-          <defs>
-            <linearGradient id="heroGoldArch" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#F8E3A3" stopOpacity="0.85" />
-              <stop offset="48%" stopColor="#D4AF37" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#8B6F47" stopOpacity="0.1" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M 885,-20 C 720,175 660,415 705,860"
-            fill="none"
-            stroke="url(#heroGoldArch)"
-            strokeWidth="2.5"
-          />
-          <path
-            d="M 902,-20 C 742,180 682,420 726,860"
-            fill="none"
-            stroke="url(#heroGoldArch)"
-            strokeWidth="1"
-            strokeOpacity="0.45"
-          />
-        </svg>
+        <HeroGoldArch gradientId="heroGoldArch" />
 
         {/* Subtle Floating Golden Embers near Havan Zone */}
         <div
@@ -124,8 +102,36 @@ export default function HeroSection({ lang }: { lang: Lang }) {
           ))}
         </div>
 
-        {/* Left-Aligned Luxury Editorial Copy */}
-        <div className="relative z-20 max-w-[1280px] mx-auto w-full px-4 sm:px-6 lg:px-7 my-auto py-5 sm:py-6">
+        {/* Mobile/Tablet Framed Portrait Card (100% Unobstructed Pandit Ji + Havan) */}
+        <div className="lg:hidden relative z-20 max-w-[1280px] mx-auto w-full px-4 sm:px-6 pt-2 pb-4">
+          <div className="relative w-full aspect-[4/3] sm:aspect-[16/9] max-h-[320px] rounded-[22px] overflow-hidden border border-[#D4AF37]/45 shadow-[0_18px_42px_rgba(0,0,0,0.45)] bg-[#1A0406]">
+            <Image
+              src={HERO_PANDIT_PATH}
+              alt={
+                lang === "hi"
+                  ? "पंडित संजय तिवारी वैदिक हवन अनुष्ठान करते हुए"
+                  : "Pandit Sanjay Tiwari performing a traditional Vedic havan"
+              }
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 1px"
+              className="object-cover object-[86%_16%]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#1F0407]/80 via-transparent to-transparent"
+            />
+            <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1A0406]/80 backdrop-blur-sm border border-[#D4AF37]/45 px-3 py-1 text-[11px] font-medium text-[#E9C878]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                {lang === "hi" ? "पंडित संजय तिवारी • पिड़ावा व नलखेड़ा" : "Pandit Sanjay Tiwari • Pidawa & Nalkheda"}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Editorial Copy (Clean & Aligned on Both Mobile and Desktop) */}
+        <div className="relative z-20 max-w-[1280px] mx-auto w-full px-4 sm:px-6 lg:px-7 my-auto py-2 sm:py-5 lg:py-6">
           <div className="max-w-[620px] space-y-4 sm:space-y-5">
             {/* Ornate Diamond Pill Eyebrow */}
             <div className="animate-hero-1 inline-flex items-center gap-2.5 rounded-full border border-[#D4AF37]/45 bg-[#2B0609]/70 backdrop-blur-sm px-4 py-1.5">
@@ -142,8 +148,8 @@ export default function HeroSection({ lang }: { lang: Lang }) {
             <h1
               className={`animate-hero-2 font-heading font-semibold text-[#FAF6ED] ${
                 lang === "hi"
-                  ? "text-[36px] sm:text-[50px] lg:text-[56px] leading-[1.24] tracking-normal"
-                  : "text-[40px] sm:text-[54px] lg:text-[62px] leading-[1.1] tracking-[-0.015em]"
+                  ? "text-[32px] sm:text-[48px] lg:text-[56px] leading-[1.26] tracking-normal"
+                  : "text-[36px] sm:text-[52px] lg:text-[62px] leading-[1.1] tracking-[-0.015em]"
               }`}
             >
               {lang === "hi" ? (
@@ -178,7 +184,7 @@ export default function HeroSection({ lang }: { lang: Lang }) {
             </div>
 
             {/* Crisp Readable Subtitle */}
-            <p className="animate-hero-3 text-[15.5px] sm:text-[17.5px] leading-[1.68] text-[#FAF6ED]/88 max-w-[500px]">
+            <p className="animate-hero-3 text-[15px] sm:text-[17.5px] leading-[1.68] text-[#FAF6ED]/88 max-w-[500px]">
               {lang === "hi" ? (
                 <>
                   <strong className="text-[#E9C878] font-semibold">
@@ -211,10 +217,10 @@ export default function HeroSection({ lang }: { lang: Lang }) {
             </p>
 
             {/* Dual Pill CTAs */}
-            <div className="animate-hero-4 flex flex-wrap items-center gap-3.5 pt-1">
+            <div className="animate-hero-4 flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="#booking"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#F5DC9A] via-[#E9C878] to-[#D4AF37] hover:brightness-105 text-[#1A1A1A] text-[15px] font-semibold px-7 py-3.5 shadow-[0_10px_28px_rgba(212,175,55,0.32)] transition-[transform,filter,border-color,background-color,box-shadow] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C878]"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F5DC9A] via-[#E9C878] to-[#D4AF37] hover:brightness-105 text-[#1A1A1A] text-[14.5px] sm:text-[15px] font-semibold px-6 sm:px-7 py-3 sm:py-3.5 shadow-[0_10px_28px_rgba(212,175,55,0.32)] transition-[transform,filter,border-color,background-color,box-shadow] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C878]"
               >
                 <Calendar className="w-4 h-4 shrink-0" />
                 <span>{lang === "hi" ? "अपनी पूजा बुक करें" : "Book Your Puja"}</span>
@@ -223,7 +229,7 @@ export default function HeroSection({ lang }: { lang: Lang }) {
 
               <Link
                 href="/havan-puja"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-[#D4AF37]/50 bg-[#1F0407]/55 backdrop-blur-sm hover:border-[#E9C878] hover:bg-[#D4AF37]/15 text-[#FAF6ED] text-[15px] font-medium px-7 py-3.5 transition-[transform,filter,border-color,background-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C878]"
+                className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/50 bg-[#1F0407]/55 backdrop-blur-sm hover:border-[#E9C878] hover:bg-[#D4AF37]/15 text-[#FAF6ED] text-[14.5px] sm:text-[15px] font-medium px-6 sm:px-7 py-3 sm:py-3.5 transition-[transform,filter,border-color,background-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C878]"
               >
                 <span className="w-6 h-6 rounded-full border border-[#E9C878]/70 flex items-center justify-center text-[#E9C878]">
                   <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
@@ -235,48 +241,11 @@ export default function HeroSection({ lang }: { lang: Lang }) {
         </div>
 
         {/* Bottom Floating Glass Trust Pill Bar */}
-        <div className="relative z-20 max-w-[1280px] mx-auto w-full px-4 sm:px-6 lg:px-7 pb-4 sm:pb-6 animate-hero-5">
-          <div className="relative rounded-3xl lg:rounded-full border border-[#D4AF37]/30 bg-[#1F0407]/72 backdrop-blur-md px-5 sm:px-8 py-4 sm:py-5 shadow-[0_14px_38px_rgba(0,0,0,0.38)] grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-0 md:divide-x md:divide-[#D4AF37]/25">
-            {trustItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.en}
-                  className="flex items-center justify-start md:justify-center gap-3.5 md:px-6"
-                >
-                  <span className="w-11 h-11 rounded-full border border-[#D4AF37]/55 bg-[#2B0609]/80 text-[#E9C878] flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <span className="text-[14.5px] sm:text-[15px] font-medium text-[#FAF6ED]/92 leading-snug">
-                    {lang === "hi" ? item.hi : item.en}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <HeroPillarsBar items={trustItems} lang={lang} />
       </div>
 
       {/* Organic Sacred Ivory Wave Transition */}
-      <div className="relative z-20 w-full h-10 sm:h-14 lg:h-16 overflow-hidden -mt-1" aria-hidden="true">
-        <svg
-          viewBox="0 0 1440 96"
-          preserveAspectRatio="none"
-          className="absolute inset-0 w-full h-full block"
-        >
-          <path
-            d="M0,26 C220,96 420,92 720,46 C990,4 1220,86 1440,34 L1440,96 L0,96 Z"
-            fill="#FAF6ED"
-          />
-          <path
-            d="M0,26 C220,96 420,92 720,46 C990,4 1220,86 1440,34"
-            fill="none"
-            stroke="#D4AF37"
-            strokeOpacity="0.28"
-            strokeWidth="1.5"
-          />
-        </svg>
-      </div>
+      <HeroIvoryWave />
     </section>
   );
 }

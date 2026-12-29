@@ -35,12 +35,12 @@ export default function TopHeader({ lang }: { lang: Lang }) {
           aria-hidden="true"
           className="hidden sm:block h-7 w-px bg-[#D4AF37]/35 shrink-0"
         />
-        <div className="leading-tight min-w-0">
-          <span className="font-heading block text-[16.5px] sm:text-[20px] font-semibold text-[#FAF6ED] tracking-[-0.01em] truncate">
+        <div className="leading-[1.35] min-w-0 py-0.5">
+          <span className="font-heading block text-[15.5px] sm:text-[20px] font-semibold leading-[1.35] text-[#FAF6ED] tracking-normal truncate pt-0.5">
             {brand.name}
           </span>
           <span
-            className={`block text-[8px] sm:text-[9px] font-semibold text-[#E9C878]/90 truncate mt-0.5 ${
+            className={`block text-[8.5px] sm:text-[9.5px] font-semibold leading-[1.35] text-[#E9C878]/90 truncate ${
               lang === "en" ? "font-eyebrow" : "tracking-wider"
             }`}
           >
