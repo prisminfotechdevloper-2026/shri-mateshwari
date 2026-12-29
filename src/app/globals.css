@@ -1,5 +1,41 @@
 @import "tailwindcss";
 
+:root {
+  --color-maroon: #5a0e17;
+  --color-maroon-deep: #2b0609;
+  --color-gold: #d4af37;
+  --color-ivory: #faf6ed;
+  --color-charcoal: #1a1a1a;
+  --color-bronze: #8b6f47;
+  --color-soft-gold: #e9c878;
+  --color-white: #ffffff;
+  --color-body: #44403c;
+  --color-muted: #756b60;
+
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-hindi: var(--font-noto-serif-devanagari), "Noto Serif Devanagari", serif;
+  --font-ui: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-maroon: #5a0e17;
+  --color-maroon-deep: #2b0609;
+  --color-gold: #d4af37;
+  --color-ivory: #faf6ed;
+  --color-charcoal: #1a1a1a;
+  --color-bronze: #8b6f47;
+  --color-soft-gold: #e9c878;
+  --color-surface: #ffffff;
+  --color-body: #44403c;
+  --color-muted: #756b60;
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-hindi: var(--font-hindi);
+  --font-ui: var(--font-ui);
+}
+
 html,
 body {
   width: 100%;
@@ -7,7 +43,42 @@ body {
   overflow-x: hidden;
   margin: 0;
   padding: 0;
+  background-color: var(--color-ivory);
+  color: var(--color-body);
   -webkit-text-size-adjust: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html[lang="hi"] body {
+  font-family: var(--font-hindi), var(--font-body), sans-serif;
+}
+
+html[lang="en"] body {
+  font-family: var(--font-body), var(--font-hindi), sans-serif;
+}
+
+.font-heading {
+  font-family: var(--font-display), var(--font-hindi), serif;
+}
+
+html[lang="hi"] .font-heading {
+  font-family: var(--font-hindi), var(--font-display), serif;
+}
+
+.font-eyebrow {
+  font-family: var(--font-ui), var(--font-body), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(180deg, #fae8a8 0%, #e4be63 48%, #c79a2b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 *,
@@ -21,4 +92,124 @@ svg,
 video,
 iframe {
   max-width: 100%;
+}
+
+/* Luxury Editorial Motion Keyframes */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatEmber {
+  0% {
+    opacity: 0;
+    transform: translateY(0) translateX(0) scale(0.8);
+  }
+  25% {
+    opacity: 0.75;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-130px) translateX(22px) scale(1.15);
+  }
+}
+
+@keyframes mandalaSlowSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes goldPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes loaderShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-hero-1 {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+.animate-hero-2 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+.animate-hero-3 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+.animate-hero-4 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+.animate-hero-5 {
+  animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+}
+
+.animate-ember {
+  animation: floatEmber var(--ember-dur, 7s) ease-in-out var(--ember-delay, 0s) infinite;
+}
+
+.animate-mandala-slow {
+  animation: mandalaSlowSpin 95s linear infinite;
+}
+
+.animate-gold-pulse {
+  animation: goldPulse 4s ease-in-out infinite;
+}
+
+.animate-loader-shimmer {
+  animation: loaderShimmer 1.35s ease-in-out infinite;
+}
+
+/* Scroll Reveal */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+  }
 }

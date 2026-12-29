@@ -143,27 +143,6 @@ export const havanTiers: HavanTier[] = [
   },
 ];
 
-export const posterServicesList = {
-  hi: [
-    "श्री रुद्राभिषेक एवं दुर्गा सप्तशती पाठ",
-    "नक्षत्र शांति, वर-कन्या मिलान एवं लग्न निश्चित",
-    "जन्मपत्रिका व कुंडली निर्माण (हस्तलिखित एवं डिजिटल)",
-    "श्री सूक्त, पुरुष सूक्त, महामृत्युंजय एवं बगलामुखी हवन अनुष्ठान",
-    "पितृ (गुप्त) भागवत, संगीतमय श्रीमद्भागवत कथा व शिवपुराण कथा",
-    "गृह शांति हवन, नया भवन वास्तु पूजा एवं समस्त कर्मकांड",
-    "स्वास्थ्य, धन, संपत्ति, विवाह, शिक्षा, संतान, मकान, भूमि, वाहन व रोग परामर्श",
-  ],
-  en: [
-    "Shri Rudrabhishek & Durga Saptashati Path",
-    "Nakshatra Shanti, Kundli Matching & Lagna Muhurat",
-    "Handwritten & Digital Janampatrika / Kundli Creation",
-    "Shri Sukta, Purusha Sukta, Mahamrityunjaya & Baglamukhi Havan",
-    "Pitru Bhagwat, Musical Shrimad Bhagwat & Shivpuran Katha",
-    "Griha Shanti Havan, New Building Vastu Pooja & Karmakand",
-    "Guidance for health, wealth, marriage, education, progeny & property",
-  ],
-};
-
 export const doshaRemedies: DoshaRemedy[] = [
   {
     num: 1,
