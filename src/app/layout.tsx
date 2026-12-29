@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Inter,
   Montserrat,
@@ -8,6 +8,7 @@ import {
 import "./globals.css";
 import { getLang } from "@/lib/i18n";
 import { OG_IMAGE_URL, SITE_URL } from "@/lib/constants";
+import { SITE_KEYWORDS, siteStructuredData } from "@/lib/seoSchema";
 import SitePreloader from "@/components/layout/SitePreloader";
 import TopHeader from "@/components/layout/TopHeader";
 import BottomNav from "@/components/layout/BottomNav";
@@ -41,14 +42,35 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#5A0E17",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "पंडित संजय तिवारी | वैदिक पूजा एवं अनुष्ठान",
+    default: "पंडित संजय तिवारी | माँ बगलामुखी हवन, वैदिक पूजा एवं अनुष्ठान — पिड़ावा व नलखेड़ा",
     template: "%s | पंडित संजय तिवारी",
   },
   description:
-    "ज्योतिष, जन्मपत्रिका, विवाह एवं कुंडली मिलान, पूजा-हवन अनुष्ठान, श्रीमद्भागवत कथा एवं वास्तु परामर्श - पिड़ावा, जिला झालावाड़, राजस्थान।",
+    "पिड़ावा (झालावाड़, राजस्थान) एवं माँ बगलामुखी सिद्ध क्षेत्र नलखेड़ा (म.प्र.) में पंडित संजय तिवारी द्वारा वैदिक पूजा, हवन, लाल मिर्च हवन, कुंडली मिलान, वास्तु परामर्श एवं दिशा तिवारी शास्त्री द्वारा संगीतमय श्रीमद्भागवत कथा।",
+  keywords: SITE_KEYWORDS,
+  alternates: {
+    canonical: SITE_URL,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/icon.png?v=2", type: "image/png" },
@@ -59,10 +81,13 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    locale: "hi_IN",
+    alternateLocale: ["en_IN"],
     url: SITE_URL,
-    title: "पंडित संजय तिवारी | वैदिक पूजा एवं अनुष्ठान",
+    siteName: "पंडित संजय तिवारी — वैदिक पूजा एवं अनुष्ठान",
+    title: "पंडित संजय तिवारी | माँ बगलामुखी हवन, वैदिक पूजा एवं अनुष्ठान",
     description:
-      "ज्योतिष, जन्मपत्रिका, विवाह एवं कुंडली मिलान, पूजा-हवन अनुष्ठान, श्रीमद्भागवत कथा एवं वास्तु परामर्श - पिड़ावा, जिला झालावाड़, राजस्थान।",
+      "पिड़ावा (झालावाड़) एवं नलखेड़ा माँ बगलामुखी धाम में वैदिक पूजा, हवन (₹2450 से), लाल मिर्च हवन, कुंडली, वास्तु एवं संगीतमय श्रीमद्भागवत कथा।",
     images: [
       {
         url: OG_IMAGE_URL,
@@ -74,47 +99,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "पंडित संजय तिवारी | वैदिक पूजा एवं अनुष्ठान",
+    title: "पंडित संजय तिवारी | माँ बगलामुखी हवन, वैदिक पूजा एवं अनुष्ठान",
     description:
-      "ज्योतिष, जन्मपत्रिका, विवाह एवं कुंडली मिलान, पूजा-हवन अनुष्ठान, श्रीमद्भागवत कथा एवं वास्तु परामर्श - पिड़ावा, जिला झालावाड़, राजस्थान।",
+      "ज्योतिष, जन्मपत्रिका, विवाह एवं कुंडली मिलान, बगलामुखी हवन, श्रीमद्भागवत कथा एवं वास्तु परामर्श — पिड़ावा (झालावाड़) व नलखेड़ा।",
     images: [OG_IMAGE_URL],
   },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "श्री मातेश्वरी जनकल्याण ज्योतिष एवं वास्तु",
-      url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/images/logo.png`,
-      },
-      image: OG_IMAGE_URL,
-    },
-    {
-      "@type": "LocalBusiness",
-      "@id": `${SITE_URL}/#localbusiness`,
-      name: "श्री मातेश्वरी जनकल्याण ज्योतिष एवं वास्तु",
-      url: SITE_URL,
-      image: OG_IMAGE_URL,
-      logo: `${SITE_URL}/images/logo.png`,
-      telephone: ["+919414569956", "+917733818638"],
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "56 दरवाजा, पिड़ावा",
-        addressLocality: "झालावाड़",
-        addressRegion: "राजस्थान",
-        postalCode: "326034",
-        addressCountry: "IN",
-      },
-      openingHours: "Mo-Su 07:00-21:00",
-      parentOrganization: { "@id": `${SITE_URL}/#organization` },
-    },
-  ],
 };
 
 export default async function RootLayout({
@@ -134,7 +123,7 @@ export default async function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(siteStructuredData).replace(/</g, "\\u003c"),
           }}
         />
         <SitePreloader lang={lang} />
