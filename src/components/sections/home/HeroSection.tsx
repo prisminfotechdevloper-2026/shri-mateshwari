@@ -54,8 +54,8 @@ export default function HeroSection({ lang }: { lang: Lang }) {
       />
 
       {/* Main Hero Canvas */}
-      <div className="relative lg:min-h-[700px] flex flex-col justify-between pt-22 sm:pt-24 lg:pt-28">
-        {/* Desktop Full-Bleed Temple Havan Photo + Scrims */}
+      <div className="relative min-h-[620px] sm:min-h-[680px] lg:min-h-[700px] flex flex-col justify-between pt-24 sm:pt-26 lg:pt-28">
+        {/* Full-Bleed Background Photo on All Screens */}
         <Image
           src={HERO_PANDIT_PATH}
           alt={
@@ -66,16 +66,17 @@ export default function HeroSection({ lang }: { lang: Lang }) {
           fill
           priority
           sizes="100vw"
-          className="hidden lg:block object-cover object-right opacity-95"
+          className="object-cover object-[78%_14%] sm:object-[72%_18%] lg:object-right"
         />
 
+        {/* Light, Clean Readability Scrims (Portrait Clearly Visible) */}
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#260407]/96 via-[#2B0609]/68 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#240407]/82 via-[#240407]/44 to-transparent lg:from-[#260407]/90 lg:via-[#2B0609]/56 lg:to-transparent"
         />
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute inset-0 bg-gradient-to-b from-[#1F0407]/75 via-transparent to-[#240407]/95"
+          className="absolute inset-0 bg-gradient-to-b from-[#1F0407]/55 via-transparent to-[#240407]/88"
         />
 
         {/* Sweeping Metallic Gold Arch Curve (Desktop Signature Detail) */}
@@ -102,41 +103,13 @@ export default function HeroSection({ lang }: { lang: Lang }) {
           ))}
         </div>
 
-        {/* Mobile/Tablet Framed Portrait Card (100% Unobstructed Pandit Ji + Havan) */}
-        <div className="lg:hidden relative z-20 max-w-[1280px] mx-auto w-full px-4 sm:px-6 pt-2 pb-4">
-          <div className="relative w-full aspect-[4/3] sm:aspect-[16/9] max-h-[320px] rounded-[22px] overflow-hidden border border-[#D4AF37]/45 shadow-[0_18px_42px_rgba(0,0,0,0.45)] bg-[#1A0406]">
-            <Image
-              src={HERO_PANDIT_PATH}
-              alt={
-                lang === "hi"
-                  ? "पंडित संजय तिवारी वैदिक हवन अनुष्ठान करते हुए"
-                  : "Pandit Sanjay Tiwari performing a traditional Vedic havan"
-              }
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 1px"
-              className="object-cover object-[86%_16%]"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#1F0407]/80 via-transparent to-transparent"
-            />
-            <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1A0406]/80 backdrop-blur-sm border border-[#D4AF37]/45 px-3 py-1 text-[11px] font-medium text-[#E9C878]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-                {lang === "hi" ? "पंडित संजय तिवारी • पिड़ावा व नलखेड़ा" : "Pandit Sanjay Tiwari • Pidawa & Nalkheda"}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Editorial Copy (Clean & Aligned on Both Mobile and Desktop) */}
-        <div className="relative z-20 max-w-[1280px] mx-auto w-full px-4 sm:px-6 lg:px-7 my-auto py-2 sm:py-5 lg:py-6">
-          <div className="max-w-[620px] space-y-4 sm:space-y-5">
+        {/* Left-Aligned Editorial Copy */}
+        <div className="relative z-20 max-w-[1280px] mx-auto w-full px-4 sm:px-6 lg:px-7 my-auto py-5 sm:py-6">
+          <div className="max-w-[600px] space-y-4 sm:space-y-5">
             {/* Ornate Diamond Pill Eyebrow */}
-            <div className="animate-hero-1 inline-flex items-center gap-2.5 rounded-full border border-[#D4AF37]/45 bg-[#2B0609]/70 backdrop-blur-sm px-4 py-1.5">
+            <div className="animate-hero-1 inline-flex items-center gap-2.5 rounded-full border border-[#D4AF37]/45 bg-[#2B0609]/65 backdrop-blur-sm px-4 py-1.5">
               <span className="text-[#D4AF37] text-[9px]">◆</span>
-              <p className="font-eyebrow text-[10.5px] sm:text-[11px] font-semibold text-[#FAF6ED]/92">
+              <p className="font-eyebrow text-[10.5px] sm:text-[11px] font-semibold text-[#FAF6ED]/95">
                 {lang === "hi"
                   ? "वैदिक पूजा • हवन • अनुष्ठान"
                   : "VEDIC PUJA • HAVAN • ANUSHTHAN"}
@@ -146,10 +119,10 @@ export default function HeroSection({ lang }: { lang: Lang }) {
 
             {/* Balanced 3-Line Display Headline w/ Unclipped Metallic Gold */}
             <h1
-              className={`animate-hero-2 font-heading font-semibold text-[#FAF6ED] ${
+              className={`animate-hero-2 font-heading font-semibold text-[#FAF6ED] drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] ${
                 lang === "hi"
-                  ? "text-[32px] sm:text-[48px] lg:text-[56px] leading-[1.26] tracking-normal"
-                  : "text-[36px] sm:text-[52px] lg:text-[62px] leading-[1.1] tracking-[-0.015em]"
+                  ? "text-[34px] sm:text-[48px] lg:text-[56px] leading-[1.24] tracking-normal"
+                  : "text-[38px] sm:text-[52px] lg:text-[62px] leading-[1.1] tracking-[-0.015em]"
               }`}
             >
               {lang === "hi" ? (
@@ -184,7 +157,7 @@ export default function HeroSection({ lang }: { lang: Lang }) {
             </div>
 
             {/* Crisp Readable Subtitle */}
-            <p className="animate-hero-3 text-[15px] sm:text-[17.5px] leading-[1.68] text-[#FAF6ED]/88 max-w-[500px]">
+            <p className="animate-hero-3 text-[15px] sm:text-[17.5px] leading-[1.68] text-[#FAF6ED]/92 max-w-[490px] drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]">
               {lang === "hi" ? (
                 <>
                   <strong className="text-[#E9C878] font-semibold">
@@ -229,7 +202,7 @@ export default function HeroSection({ lang }: { lang: Lang }) {
 
               <Link
                 href="/havan-puja"
-                className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/50 bg-[#1F0407]/55 backdrop-blur-sm hover:border-[#E9C878] hover:bg-[#D4AF37]/15 text-[#FAF6ED] text-[14.5px] sm:text-[15px] font-medium px-6 sm:px-7 py-3 sm:py-3.5 transition-[transform,filter,border-color,background-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C878]"
+                className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/55 bg-[#1F0407]/55 backdrop-blur-sm hover:border-[#E9C878] hover:bg-[#D4AF37]/15 text-[#FAF6ED] text-[14.5px] sm:text-[15px] font-medium px-6 sm:px-7 py-3 sm:py-3.5 transition-[transform,filter,border-color,background-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C878]"
               >
                 <span className="w-6 h-6 rounded-full border border-[#E9C878]/70 flex items-center justify-center text-[#E9C878]">
                   <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
