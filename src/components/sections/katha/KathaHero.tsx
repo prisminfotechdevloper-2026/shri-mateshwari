@@ -136,19 +136,25 @@ export default function KathaHero({ lang, whatsappUrl }: KathaHeroProps) {
             </div>
 
             {/* Grand Two-Line Display Headline with Gold Flourish */}
-            <div className="animate-hero-2 space-y-1">
-              <h1 className="font-heading text-[38px] sm:text-[50px] lg:text-[58px] font-semibold leading-[1.08] tracking-[-0.015em] text-[#FAF6ED]">
+            <div className="animate-hero-2 space-y-1.5">
+              <h1
+                className={`font-heading font-semibold text-[#FAF6ED] ${
+                  lang === "hi"
+                    ? "text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.2] tracking-normal"
+                    : "text-[38px] sm:text-[50px] lg:text-[58px] leading-[1.08] tracking-[-0.015em]"
+                }`}
+              >
                 {lang === "hi" ? (
                   <>
-                    श्रीमद्भागवत
-                    <span className="block text-[52px] sm:text-[68px] lg:text-[78px] leading-[1.05] text-gold-gradient pt-1">
+                    <span className="block">श्रीमद्भागवत</span>
+                    <span className="block text-[46px] sm:text-[62px] lg:text-[72px] leading-[1.22] text-gold-gradient">
                       कथा महोत्सव
                     </span>
                   </>
                 ) : (
                   <>
-                    Shrimad Bhagwat
-                    <span className="block text-[54px] sm:text-[72px] lg:text-[84px] leading-[1.0] text-gold-gradient">
+                    <span className="block">Shrimad Bhagwat</span>
+                    <span className="block text-[54px] sm:text-[72px] lg:text-[84px] leading-[1.06] text-gold-gradient">
                       Katha
                     </span>
                   </>

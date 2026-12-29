@@ -126,53 +126,59 @@ export default function HeroSection({ lang }: { lang: Lang }) {
 
         {/* Left-Aligned Luxury Editorial Copy */}
         <div className="relative z-20 max-w-[1280px] mx-auto w-full px-4 sm:px-6 lg:px-7 my-auto py-5 sm:py-6">
-          <div className="max-w-[600px] space-y-6">
+          <div className="max-w-[620px] space-y-4 sm:space-y-5">
             {/* Ornate Diamond Pill Eyebrow */}
-            <div className="animate-hero-1 inline-flex items-center gap-3 rounded-full border border-[#D4AF37]/45 bg-[#2B0609]/70 backdrop-blur-sm px-4 sm:px-5 py-1.5">
-              <span className="text-[#D4AF37] text-[10px]">◆</span>
-              <p className="font-eyebrow text-[10.5px] sm:text-[11px] font-semibold text-[#FAF6ED]/90">
+            <div className="animate-hero-1 inline-flex items-center gap-2.5 rounded-full border border-[#D4AF37]/45 bg-[#2B0609]/70 backdrop-blur-sm px-4 py-1.5">
+              <span className="text-[#D4AF37] text-[9px]">◆</span>
+              <p className="font-eyebrow text-[10.5px] sm:text-[11px] font-semibold text-[#FAF6ED]/92">
                 {lang === "hi"
                   ? "वैदिक पूजा • हवन • अनुष्ठान"
                   : "VEDIC PUJA • HAVAN • ANUSHTHAN"}
               </p>
-              <span className="text-[#D4AF37] text-[10px]">◆</span>
+              <span className="text-[#D4AF37] text-[9px]">◆</span>
             </div>
 
-            {/* 3-Line Display Headline w/ Metallic Gold Emphasis */}
-            <h1 className="animate-hero-2 font-heading text-[40px] sm:text-[54px] lg:text-[62px] font-semibold leading-[1.08] tracking-[-0.015em] text-[#FAF6ED]">
+            {/* Balanced 3-Line Display Headline w/ Unclipped Metallic Gold */}
+            <h1
+              className={`animate-hero-2 font-heading font-semibold text-[#FAF6ED] ${
+                lang === "hi"
+                  ? "text-[36px] sm:text-[50px] lg:text-[56px] leading-[1.24] tracking-normal"
+                  : "text-[40px] sm:text-[54px] lg:text-[62px] leading-[1.1] tracking-[-0.015em]"
+              }`}
+            >
               {lang === "hi" ? (
                 <>
-                  जीवन में शांति, सकारात्मकता एवं
-                  <span className="block text-gold-gradient py-1">
+                  <span className="block">शांति, सकारात्मकता एवं</span>
+                  <span className="block text-gold-gradient">
                     दिव्य आशीर्वाद
                   </span>
-                  का स्वागत करें
+                  <span className="block">का स्वागत करें</span>
                 </>
               ) : (
                 <>
-                  Bring Peace, Positivity &amp;
+                  <span className="block">Bring Peace, Positivity &amp;</span>
                   <span className="block text-gold-gradient">
                     Divine Blessings
                   </span>
-                  Into Your Life
+                  <span className="block">Into Your Life</span>
                 </>
               )}
             </h1>
 
-            {/* Gold Diamond Divider */}
+            {/* Compact Gold Diamond Divider */}
             <div
               aria-hidden="true"
-              className="animate-hero-3 flex items-center gap-3"
+              className="animate-hero-3 flex items-center gap-2.5 pt-0.5"
             >
-              <span className="h-px w-24 sm:w-32 bg-gradient-to-r from-[#D4AF37]/80 to-[#D4AF37]/20" />
+              <span className="h-px w-20 sm:w-28 bg-gradient-to-r from-[#D4AF37]/85 to-[#D4AF37]/25" />
               <span className="text-[#D4AF37] text-[11px] animate-gold-pulse">
                 ◇
               </span>
-              <span className="h-px w-10 bg-gradient-to-r from-[#D4AF37]/20 to-transparent" />
+              <span className="h-px w-10 bg-gradient-to-r from-[#D4AF37]/25 to-transparent" />
             </div>
 
-            {/* Subtitle with Subtle Gold Keywords */}
-            <p className="animate-hero-3 text-[16px] sm:text-[18.5px] leading-[1.68] text-[#FAF6ED]/88 max-w-[520px]">
+            {/* Crisp Readable Subtitle */}
+            <p className="animate-hero-3 text-[15.5px] sm:text-[17.5px] leading-[1.68] text-[#FAF6ED]/88 max-w-[500px]">
               {lang === "hi" ? (
                 <>
                   <strong className="text-[#E9C878] font-semibold">
@@ -180,11 +186,7 @@ export default function HeroSection({ lang }: { lang: Lang }) {
                   </strong>{" "}
                   द्वारा श्रद्धा, शुद्ध विधि और व्यक्तिगत मार्गदर्शन के साथ पारंपरिक{" "}
                   <strong className="text-[#E9C878] font-semibold">
-                    वैदिक पूजा, हवन
-                  </strong>{" "}
-                  एवं{" "}
-                  <strong className="text-[#E9C878] font-semibold">
-                    अनुष्ठान
+                    वैदिक पूजा, हवन एवं अनुष्ठान
                   </strong>{" "}
                   संपन्न कराएं।
                 </>
@@ -209,7 +211,7 @@ export default function HeroSection({ lang }: { lang: Lang }) {
             </p>
 
             {/* Dual Pill CTAs */}
-            <div className="animate-hero-4 flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="animate-hero-4 flex flex-wrap items-center gap-3.5 pt-1">
               <Link
                 href="#booking"
                 className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#F5DC9A] via-[#E9C878] to-[#D4AF37] hover:brightness-105 text-[#1A1A1A] text-[15px] font-semibold px-7 py-3.5 shadow-[0_10px_28px_rgba(212,175,55,0.32)] transition-[transform,filter,border-color,background-color,box-shadow] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C878]"

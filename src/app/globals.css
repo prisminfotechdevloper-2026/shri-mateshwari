@@ -75,10 +75,16 @@ html[lang="hi"] .font-heading {
 }
 
 .text-gold-gradient {
+  display: inline-block;
   background: linear-gradient(180deg, #fae8a8 0%, #e4be63 48%, #c79a2b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  padding-top: 0.16em;
+  padding-bottom: 0.14em;
+  margin-top: -0.16em;
+  margin-bottom: -0.14em;
+  line-height: 1.3;
 }
 
 *,
