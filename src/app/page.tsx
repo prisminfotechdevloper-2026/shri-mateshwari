@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { getLang } from "@/lib/i18n";
 import HeroSection from "@/components/sections/home/HeroSection";
-import HomeServices from "@/components/sections/home/HomeServices";
-import HavanShowcase from "@/components/sections/home/HavanShowcase";
-import TempleSignificance from "@/components/sections/home/TempleSignificance";
 import AboutSection from "@/components/sections/home/AboutSection";
+import HavanShowcase from "@/components/sections/home/HavanShowcase";
+import HomeServices from "@/components/sections/home/HomeServices";
+import TempleSignificance from "@/components/sections/home/TempleSignificance";
 import SacredHighlights from "@/components/sections/home/SacredHighlights";
 import BookingSection from "@/components/sections/home/BookingSection";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -38,27 +40,36 @@ export default async function HomePage() {
       {/* 1. Cinematic Curved-Arch Hero w/ Real Pandit Ji */}
       <HeroSection lang={lang} />
 
-      {/* 2. Signature Vedic Services (4 Editorial Cards) */}
-      <HomeServices lang={lang} />
+      {/* 2. About Pandit Sanjay Tiwari Ji (Trust Immediately After Hero) */}
+      <AboutSection lang={lang} />
 
-      {/* 3. Maa Baglamukhi Mandir + 4-Step Vedic Vidhi */}
-      <TempleSignificance lang={lang} />
-
-      {/* 4. Interactive Havan Packages Explorer */}
-      <section className="w-full bg-[#FAF6ED] py-8 sm:py-10 lg:py-12">
+      {/* 3. Havan & Puja Packages + Direct Booking Info */}
+      <section
+        id="havan-packages"
+        className="w-full bg-[#FFFFFF] border-y border-[#8B6F47]/15 py-8 sm:py-10 lg:py-12 scroll-mt-24"
+      >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-7 space-y-6 sm:space-y-7">
           <ScrollReveal>
             <SectionHeading
-              eyebrow={lang === "hi" ? "माँ बगलामुखी अनुष्ठान" : "HAVAN PACKAGES"}
+              eyebrow={lang === "hi" ? "माँ बगलामुखी अनुष्ठान" : "HAVAN & PUJA BOOKING"}
               title={
                 lang === "hi"
-                  ? "हवन एवं अनुष्ठान पैकेज"
-                  : "Sacred Havan & Anushthan Packages"
+                  ? "हवन एवं पूजा पैकेज — सीधी बुकिंग"
+                  : "Havan & Puja Packages — Direct Booking"
               }
               subtitle={
                 lang === "hi"
-                  ? "दक्षिणा, समय और वैदिक विधि के अनुसार चार स्पष्ट विकल्प — अपनी आवश्यकता अनुसार चुनें।"
-                  : "Choose from four transparent ritual packages with clear duration, samagri, and Vedic vidhi."
+                  ? "स्पष्ट दक्षिणा (₹2450 से), समय, शुद्ध सामग्री और वैदिक विधि — सीधे चुनकर WhatsApp या कॉल से तिथि तय करें।"
+                  : "Clear dakshina (from ₹2450), duration, included samagri, and Vedic vidhi — confirm your preferred date directly."
+              }
+              action={
+                <Link
+                  href="/havan-puja"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#8B6F47]/40 hover:border-[#5A0E17] hover:bg-[#5A0E17] hover:text-[#FAF6ED] px-5 py-2.5 text-[13.5px] font-semibold text-[#5A0E17] transition-colors"
+                >
+                  <span>{lang === "hi" ? "सभी पैकेज तुलना करें" : "View All Details"}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               }
             />
           </ScrollReveal>
@@ -68,8 +79,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. Deep Maroon Editorial About Section */}
-      <AboutSection lang={lang} />
+      {/* 4. Signature Vedic Services (4 Editorial Cards) */}
+      <HomeServices lang={lang} />
+
+      {/* 5. Maa Baglamukhi Mandir + 4-Step Vedic Vidhi */}
+      <TempleSignificance lang={lang} />
 
       {/* 6. Curated Real Moments Strip (No Fake Testimonials) */}
       <SacredHighlights lang={lang} />
