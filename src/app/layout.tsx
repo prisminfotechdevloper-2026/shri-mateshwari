@@ -10,6 +10,7 @@ import { getLang } from "@/lib/i18n";
 import { OG_IMAGE_URL, SITE_URL } from "@/lib/constants";
 import SitePreloader from "@/components/layout/SitePreloader";
 import TopHeader from "@/components/layout/TopHeader";
+import BottomNav from "@/components/layout/BottomNav";
 import FloatingActions from "@/components/layout/FloatingActions";
 
 const playfair = Playfair_Display({
@@ -140,6 +141,7 @@ export default async function RootLayout({
         <TopHeader lang={lang} />
         <main className="w-full overflow-x-hidden">{children}</main>
         <FloatingActions lang={lang} />
+        <BottomNav lang={lang} />
       </body>
     </html>
   );

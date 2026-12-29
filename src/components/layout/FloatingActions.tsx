@@ -16,7 +16,7 @@ export default function FloatingActions({ lang }: { lang: Lang }) {
   return (
     <div
       aria-label={lang === "hi" ? "त्वरित संपर्क" : "Quick Contact"}
-      className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col gap-2.5 sm:gap-3"
+      className="fixed bottom-[78px] right-4 lg:bottom-5 lg:right-5 z-40 flex flex-col gap-2.5 sm:gap-3"
     >
       <a
         href={buildTelHref(t.phones[0])}

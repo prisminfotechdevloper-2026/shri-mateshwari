@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Calendar, ChevronDown, Menu, X } from "lucide-react";
-import { BRAND_DISPLAY, NAV_ITEMS } from "@/lib/constants";
+import { ChevronDown } from "lucide-react";
+import { NAV_ITEMS } from "@/lib/constants";
 import type { Lang } from "@/lib/i18n";
 
 const SERVICE_DROPDOWN = [
@@ -141,78 +141,5 @@ export function DesktopNavLinks({ lang }: { lang: Lang }) {
         );
       })}
     </nav>
-  );
-}
-
-export function MobileNavDrawer({
-  lang,
-  langToggle,
-}: {
-  lang: Lang;
-  langToggle: ReactNode;
-}) {
-  const pathname = usePathname();
-  const [openPath, setOpenPath] = useState<string | null>(null);
-  const open = openPath === pathname;
-  const brand = BRAND_DISPLAY[lang];
-
-  const isActive = (href: string) =>
-    href === "/"
-      ? pathname === "/"
-      : pathname === href || pathname.startsWith(`${href}/`);
-
-  return (
-    <>
-      <button
-        type="button"
-        onClick={() => setOpenPath(open ? null : pathname)}
-        aria-expanded={open}
-        aria-label={open ? "Close menu" : "Open menu"}
-        className="lg:hidden min-w-[44px] min-h-[44px] rounded-full border border-[#D4AF37]/35 bg-[#1A0305]/70 text-[#E9C878] flex items-center justify-center transition-colors hover:bg-[#D4AF37]/15 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C878]"
-      >
-        {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-      </button>
-
-      {open && (
-        <nav
-          aria-label="Mobile Navigation"
-          className="lg:hidden absolute left-0 right-0 top-[calc(100%+10px)] z-50 rounded-3xl border border-[#D4AF37]/35 bg-[#1F0407]/96 backdrop-blur-xl p-5 shadow-2xl space-y-4"
-        >
-          <div className="grid grid-cols-1 gap-1">
-            {NAV_ITEMS.map((item) => {
-              const active = isActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpenPath(null)}
-                  aria-current={active ? "page" : undefined}
-                  className={`min-h-[44px] px-4 rounded-xl flex items-center justify-between text-[15px] font-medium transition-colors ${
-                    active
-                      ? "bg-[#E9C878] text-[#1A1A1A] font-semibold"
-                      : "text-[#FAF6ED]/90 hover:bg-[#D4AF37]/12 hover:text-[#E9C878]"
-                  }`}
-                >
-                  <span>{lang === "hi" ? item.labelHi : item.labelEn}</span>
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="pt-3 border-t border-[#D4AF37]/20 flex items-center justify-between gap-3">
-            {langToggle}
-            <Link
-              href="/contact"
-              onClick={() => setOpenPath(null)}
-              className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F0D388] to-[#D4AF37] text-[#1A1A1A] text-[14px] font-semibold px-5 transition-colors"
-            >
-              <Calendar className="w-4 h-4" />
-              <span>{brand.cta}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </nav>
-      )}
-    </>
   );
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Flame, Flower2, ScrollText, Sun } from "lucide-react";
+import { ArrowRight, BookOpen, Flame, Flower2, Sun } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import MandalaWatermark from "@/components/ui/MandalaWatermark";
@@ -10,37 +10,37 @@ const HOME_SERVICES = [
     icon: Flame,
     href: "/havan-puja#havan-tiers",
     num: "01",
-    hiTitle: "हवन पूजा",
-    enTitle: "Havan Puja",
-    hiDesc: "वैदिक विधि एवं श्रद्धा के साथ संपन्न पारंपरिक हवन अनुष्ठान।",
-    enDesc: "Traditional havan rituals performed with Vedic विधि and श्रद्धा.",
+    hiTitle: "हवन व पूजा",
+    enTitle: "Havan & Puja",
+    hiDesc: "सामान्य, विशेष, महाविशेष एवं 51 औषधि लाल मिर्च हवन — शुद्ध सामग्री सहित।",
+    enDesc: "Samanya, Vishesh, Mahavishesh & 51-herb Lal Mirch havan with samagri.",
   },
   {
     icon: Flower2,
-    href: "/havan-puja#havan-tiers",
+    href: "/havan-puja#mahavishesh-havan",
     num: "02",
-    hiTitle: "अनुष्ठान सेवा",
-    enTitle: "Anushthan Seva",
-    hiDesc: "श्रद्धालु की आवश्यकता व संकल्प के अनुसार व्यक्तिगत वैदिक अनुष्ठान।",
-    enDesc: "Personalized Vedic anushthan based on the devotee's requirements.",
+    hiTitle: "विशेष अनुष्ठान",
+    enTitle: "Special Anushthan",
+    hiDesc: "रुद्राभिषेक, नवग्रह शांति, महामृत्युंजय जाप एवं संकल्पित माँ बगलामुखी अनुष्ठान।",
+    enDesc: "Rudrabhishek, Navagraha Shanti, Mahamrityunjaya & Baglamukhi anushthan.",
+  },
+  {
+    icon: BookOpen,
+    href: "/katha",
+    num: "03",
+    hiTitle: "श्रीमद्भागवत कथा",
+    enTitle: "Bhagwat Katha",
+    hiDesc: "दिशा तिवारी शास्त्री द्वारा संगीतमय भागवत, शिव महापुराण, राम कथा व मायरो।",
+    enDesc: "Musical Bhagwat, Shiv Mahapuran, Shriram Katha & Nani Bai Ro Mayro.",
   },
   {
     icon: Sun,
     href: "/havan-puja#advisory",
-    num: "03",
-    hiTitle: "कुंडली परामर्श",
-    enTitle: "Kundli Consultation",
-    hiDesc: "जीवन के महत्वपूर्ण निर्णयों हेतु स्पष्ट एवं पारंपरिक कुंडली मार्गदर्शन।",
-    enDesc: "Kundli guidance and consultation for important life questions.",
-  },
-  {
-    icon: ScrollText,
-    href: "/havan-puja#dosha",
     num: "04",
-    hiTitle: "शांति पाठ एवं जाप",
-    enTitle: "Shanti Path & Jaap",
-    hiDesc: "शांति एवं आध्यात्मिक एकाग्रता के लिए पारंपरिक पाठ व मंत्र जाप।",
-    enDesc: "Traditional path and mantra jaap for peace and spiritual focus.",
+    hiTitle: "कुंडली एवं वास्तु",
+    enTitle: "Kundli & Vastu",
+    hiDesc: "हस्तलिखित जन्मपत्रिका, विवाह मिलान, दोष निवारण एवं बिना तोड़फोड़ वास्तु।",
+    enDesc: "Janampatrika, marriage matching, dosha remedies & practical Vastu.",
   },
 ];
 
@@ -55,12 +55,12 @@ export default function HomeServices({ lang }: { lang: Lang }) {
       <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-7 space-y-6 sm:space-y-7">
         <ScrollReveal>
           <SectionHeading
-            eyebrow={lang === "hi" ? "पवित्र अनुष्ठान" : "SACRED RITUALS"}
-            title={lang === "hi" ? "हमारी सेवाएँ" : "Our Services"}
+            eyebrow={lang === "hi" ? "एक नज़र में सभी सेवाएँ" : "EVERYTHING WE OFFER"}
+            title={lang === "hi" ? "हवन, पूजा, अनुष्ठान एवं कथा" : "Havan, Puja, Anushthan & Katha"}
             subtitle={
               lang === "hi"
-                ? "आपके कल्याण के लिए पारंपरिक वैदिक सेवाएँ"
-                : "Sacred rituals for your well-being"
+                ? "अपनी आवश्यकता के अनुसार सीधा विभाग चुनें और पूरी जानकारी देखें।"
+                : "Jump straight to the ritual or recital you are looking for."
             }
             action={
               <Link

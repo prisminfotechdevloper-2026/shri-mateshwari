@@ -8,7 +8,7 @@ import type { Lang } from "@/lib/i18n";
 
 export default function SacredHighlights({ lang }: { lang: Lang }) {
   return (
-    <section className="w-full bg-[#FAF6ED] py-8 sm:py-10 lg:py-12">
+    <section className="w-full bg-[#FFFFFF] border-t border-[#8B6F47]/15 py-8 sm:py-10 lg:py-12">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-7 space-y-6 sm:space-y-7">
         <ScrollReveal>
           <SectionHeading

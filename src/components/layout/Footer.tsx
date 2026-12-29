@@ -147,7 +147,7 @@ export default function Footer({ lang }: { lang: Lang }) {
 
       {/* Bottom Bar (clears floating buttons cleanly on mobile) */}
       <div className="border-t border-[#FAF6ED]/12">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-7 pt-3.5 pb-20 sm:pb-4 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[13px] sm:text-[13.5px] text-[#FAF6ED]/72 text-center sm:text-left">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-7 pt-3.5 pb-24 lg:pb-4 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[13px] sm:text-[13.5px] text-[#FAF6ED]/72 text-center sm:text-left">
           <span>
             © {year} {brand.name}.{" "}
             {lang === "hi" ? "सर्वाधिकार सुरक्षित।" : "All rights reserved."}

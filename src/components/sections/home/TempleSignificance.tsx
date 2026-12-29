@@ -23,7 +23,7 @@ export default function TempleSignificance({ lang }: { lang: Lang }) {
   const steps = VIDHI_STEPS[lang];
 
   return (
-    <section className="w-full bg-[#FFFFFF] border-y border-[#8B6F47]/15 py-8 sm:py-10 lg:py-12">
+    <section className="w-full bg-[#FAF6ED] py-8 sm:py-10 lg:py-12">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-7 space-y-7 sm:space-y-9">
         {/* Top Editorial Feature: Mandir Photo + Location Story */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
@@ -90,7 +90,7 @@ export default function TempleSignificance({ lang }: { lang: Lang }) {
 
         {/* 4-Step Vedic Vidhi Timeline */}
         <ScrollReveal>
-          <div className="rounded-[24px] bg-[#FAF6ED] border border-[#8B6F47]/20 p-5 sm:p-6 space-y-5">
+          <div className="rounded-[24px] bg-[#FFFFFF] border border-[#8B6F47]/20 p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-end justify-between gap-2">
               <p className="font-eyebrow text-[11px] font-semibold text-[#8B6F47]">
                 {lang === "hi" ? "शास्त्रसम्मत अनुष्ठान क्रम" : "TRADITIONAL VIDHI PROCESS"}

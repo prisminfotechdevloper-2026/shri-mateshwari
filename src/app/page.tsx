@@ -6,6 +6,7 @@ import HeroSection from "@/components/sections/home/HeroSection";
 import AboutSection from "@/components/sections/home/AboutSection";
 import HavanShowcase from "@/components/sections/home/HavanShowcase";
 import HomeServices from "@/components/sections/home/HomeServices";
+import KathaSpotlight from "@/components/sections/home/KathaSpotlight";
 import TempleSignificance from "@/components/sections/home/TempleSignificance";
 import SacredHighlights from "@/components/sections/home/SacredHighlights";
 import BookingSection from "@/components/sections/home/BookingSection";
@@ -79,10 +80,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. Signature Vedic Services (4 Editorial Cards) */}
+      {/* 4. All Offerings at a Glance (Havan, Anushthan, Katha, Kundli & Vastu) */}
       <HomeServices lang={lang} />
 
-      {/* 5. Maa Baglamukhi Mandir + 4-Step Vedic Vidhi */}
+      {/* 5. Dedicated Katha Spotlight (Disha Tiwari Shastri) */}
+      <KathaSpotlight lang={lang} />
+
+      {/* 6. Maa Baglamukhi Mandir + 4-Step Vedic Vidhi */}
       <TempleSignificance lang={lang} />
 
       {/* 6. Curated Real Moments Strip (No Fake Testimonials) */}
