@@ -30,8 +30,8 @@ export function GlassHeaderShell({ children }: { children: ReactNode }) {
       <div
         className={`pointer-events-auto relative max-w-[1280px] mx-auto rounded-full border transition-[color,background-color,border-color,box-shadow] duration-300 px-3 sm:px-5 h-[62px] sm:h-[68px] flex items-center justify-between gap-2 xl:gap-3 ${
           scrolled
-            ? "bg-[#1F0407]/94 border-[#D4AF37]/45 backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.45)]"
-            : "bg-[#230508]/72 border-[#D4AF37]/30 backdrop-blur-md shadow-[0_8px_28px_rgba(0,0,0,0.28)]"
+            ? "bg-[#FFFDF9]/96 border-[#D4AF37]/50 backdrop-blur-xl shadow-[0_12px_34px_rgba(90,14,23,0.14)]"
+            : "bg-[#FFFDF9]/90 border-[#D4AF37]/35 backdrop-blur-md shadow-[0_8px_24px_rgba(90,14,23,0.08)]"
         }`}
       >
         {children}
@@ -90,10 +90,10 @@ export function DesktopNavLinks({ lang }: { lang: Lang }) {
                 onClick={() => setDropdownOpen((p) => !p)}
                 aria-expanded={dropdownOpen}
                 aria-haspopup="menu"
-                className={`inline-flex items-center gap-1 px-2.5 xl:px-4 py-2 rounded-full text-[13px] xl:text-[13.5px] font-medium transition-[color,background-color,border-color,box-shadow] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C878] ${
+                className={`inline-flex items-center gap-1 px-2.5 xl:px-4 py-2 rounded-full text-[13px] xl:text-[13.5px] font-medium transition-[color,background-color,border-color,box-shadow] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A0E17] ${
                   active
-                    ? "bg-[#E9C878] text-[#1A1A1A] font-semibold shadow-sm"
-                    : "text-[#FAF6ED]/90 hover:text-[#E9C878]"
+                    ? "bg-[#5A0E17] text-[#FAF6ED] font-semibold shadow-sm"
+                    : "text-[#44403C] hover:text-[#5A0E17]"
                 }`}
               >
                 <span>{lang === "hi" ? item.labelHi : item.labelEn}</span>
@@ -106,14 +106,14 @@ export function DesktopNavLinks({ lang }: { lang: Lang }) {
 
               {dropdownOpen && (
                 <div role="menu" className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-52">
-                  <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#1F0407]/96 backdrop-blur-xl p-2 shadow-2xl space-y-0.5">
+                  <div className="rounded-2xl border border-[#D4AF37]/35 bg-[#FFFDF9]/98 backdrop-blur-xl p-2 shadow-xl space-y-0.5">
                     {SERVICE_DROPDOWN.map((sub) => (
                       <Link
                         key={sub.href}
                         role="menuitem"
                         href={sub.href}
                         onClick={() => setDropdownOpen(false)}
-                        className="block px-3.5 py-2 rounded-xl text-[13px] text-[#FAF6ED]/85 hover:bg-[#D4AF37]/15 hover:text-[#E9C878] transition-colors"
+                        className="block px-3.5 py-2 rounded-xl text-[13px] text-[#44403C] hover:bg-[#FAF6ED] hover:text-[#5A0E17] transition-colors"
                       >
                         {lang === "hi" ? sub.hi : sub.en}
                       </Link>
@@ -130,10 +130,10 @@ export function DesktopNavLinks({ lang }: { lang: Lang }) {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`px-2.5 xl:px-4 py-2 rounded-full text-[13px] xl:text-[13.5px] font-medium transition-[color,background-color,border-color,box-shadow] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C878] ${
+            className={`px-2.5 xl:px-4 py-2 rounded-full text-[13px] xl:text-[13.5px] font-medium transition-[color,background-color,border-color,box-shadow] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A0E17] ${
               active
-                ? "bg-[#E9C878] text-[#1A1A1A] font-semibold shadow-sm"
-                : "text-[#FAF6ED]/90 hover:text-[#E9C878]"
+                ? "bg-[#5A0E17] text-[#FAF6ED] font-semibold shadow-sm"
+                : "text-[#44403C] hover:text-[#5A0E17]"
             }`}
           >
             {lang === "hi" ? item.labelHi : item.labelEn}

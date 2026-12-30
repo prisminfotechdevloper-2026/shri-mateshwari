@@ -27,16 +27,16 @@ export default function LanguageToggle({ lang }: { lang: Lang }) {
       role="group"
       aria-label={current === "hi" ? "भाषा बदलें" : "Language Switch"}
       aria-busy={isPending}
-      className="inline-flex items-center rounded-full border border-[#D4AF37]/30 bg-[#1A0305]/70 p-0.5"
+      className="inline-flex items-center rounded-full border border-[#8B6F47]/30 bg-[#FAF6ED] p-0.5"
     >
       <button
         type="button"
         onClick={() => switchLang("hi")}
         disabled={isPending}
-        className={`px-2.5 py-1 rounded-full text-[11px] font-semibold leading-none transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C878] ${
+        className={`px-2.5 py-1 rounded-full text-[11px] font-semibold leading-none transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A0E17] ${
           current === "hi"
-            ? "bg-[#D4AF37] text-[#1A1A1A]"
-            : "text-[#FAF6ED]/80 hover:text-[#E9C878]"
+            ? "bg-[#5A0E17] text-[#FAF6ED]"
+            : "text-[#44403C] hover:text-[#5A0E17]"
         }`}
       >
         हिंदी
@@ -45,10 +45,10 @@ export default function LanguageToggle({ lang }: { lang: Lang }) {
         type="button"
         onClick={() => switchLang("en")}
         disabled={isPending}
-        className={`px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wider leading-none transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C878] ${
+        className={`px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wider leading-none transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A0E17] ${
           current === "en"
-            ? "bg-[#D4AF37] text-[#1A1A1A]"
-            : "text-[#FAF6ED]/80 hover:text-[#E9C878]"
+            ? "bg-[#5A0E17] text-[#FAF6ED]"
+            : "text-[#44403C] hover:text-[#5A0E17]"
         }`}
       >
         EN
