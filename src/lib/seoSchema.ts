@@ -1,8 +1,8 @@
 import { OG_IMAGE_URL, SITE_URL } from "@/lib/constants";
 
 export const SITE_KEYWORDS = [
-  "Pandit Sanjay Tiwari",
-  "पंडित संजय तिवारी",
+  "Pandit Sanjayniwas Tiwari",
+  "पंडित संजयनिवास तिवारी",
   "आचार्य वशिष्ठ संजयनिवास तिवारी",
   "Maa Baglamukhi Havan Nalkheda",
   "माँ बगलामुखी हवन नलखेड़ा",
@@ -36,8 +36,8 @@ export const siteStructuredData = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: "पंडित संजय तिवारी | वैदिक पूजा एवं अनुष्ठान",
-      alternateName: "Pandit Sanjay Tiwari — Shri Mateshwari Jankalyan Jyotish & Vastu",
+      name: "पंडित संजयनिवास तिवारी | वैदिक पूजा एवं अनुष्ठान",
+      alternateName: "Pandit Sanjayniwas Tiwari — Shri Mateshwari Jankalyan Jyotish & Vastu",
       inLanguage: ["hi-IN", "en-IN"],
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
@@ -45,7 +45,7 @@ export const siteStructuredData = {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: "श्री मातेश्वरी जनकल्याण ज्योतिष एवं वास्तु",
-      alternateName: "Pandit Sanjay Tiwari — Vedic Puja & Anushthan",
+      alternateName: "Pandit Sanjayniwas Tiwari — Vedic Puja & Anushthan",
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
@@ -57,7 +57,7 @@ export const siteStructuredData = {
     {
       "@type": "LocalBusiness",
       "@id": `${SITE_URL}/#localbusiness`,
-      name: "पंडित संजय तिवारी — श्री मातेश्वरी जनकल्याण ज्योतिष एवं वास्तु",
+      name: "पंडित संजयनिवास तिवारी — श्री मातेश्वरी जनकल्याण ज्योतिष एवं वास्तु",
       description:
         "पिड़ावा (झालावाड़, राजस्थान) एवं माँ बगलामुखी सिद्ध क्षेत्र नलखेड़ा (मध्य प्रदेश) में वैदिक पूजा, हवन, लाल मिर्च हवन, अनुष्ठान, कुंडली परामर्श, वास्तु शास्त्र और संगीतमय श्रीमद्भागवत कथा सेवाएँ।",
       url: SITE_URL,
@@ -160,7 +160,7 @@ export const siteStructuredData = {
       "@type": "Person",
       "@id": `${SITE_URL}/#pandit-sanjay-tiwari`,
       name: "आचार्य वशिष्ठ संजयनिवास तिवारी",
-      alternateName: "Pandit Sanjay Tiwari",
+      alternateName: "Pandit Sanjayniwas Tiwari",
       jobTitle: "Bhagwatacharya, Astrologer & Vedic Havan Specialist",
       worksFor: { "@id": `${SITE_URL}/#organization` },
       knowsAbout: [

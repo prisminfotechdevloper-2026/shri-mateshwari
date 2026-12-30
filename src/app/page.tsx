@@ -19,14 +19,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return lang === "hi"
     ? {
         title: {
-          absolute: "पंडित संजय तिवारी | वैदिक पूजा एवं अनुष्ठान",
+          absolute: "पंडित संजयनिवास तिवारी | वैदिक पूजा एवं अनुष्ठान",
         },
         description:
           "श्री मातेश्वरी जनकल्याण ज्योतिष एवं वास्तु — माँ बगलामुखी हवन, वैदिक पूजा, अनुष्ठान, कुंडली परामर्श एवं श्रीमद्भागवत कथा।",
       }
     : {
         title: {
-          absolute: "Pandit Sanjay Tiwari | Vedic Puja & Anushthan",
+          absolute: "Pandit Sanjayniwas Tiwari | Vedic Puja & Anushthan",
         },
         description:
           "Shri Mateshwari Jankalyan Jyotish & Vastu — Maa Baglamukhi Havan, Vedic Puja, Anushthan, Kundli consultation, and Bhagwat Katha.",

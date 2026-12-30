@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "पंडित संजय तिवारी — वैदिक पूजा एवं अनुष्ठान",
-    short_name: "पंडित संजय तिवारी",
+    name: "पंडित संजयनिवास तिवारी — वैदिक पूजा एवं अनुष्ठान",
+    short_name: "पं. संजयनिवास तिवारी",
     description:
       "माँ बगलामुखी हवन, वैदिक पूजा, अनुष्ठान, कुंडली परामर्श, वास्तु एवं श्रीमद्भागवत कथा — पिड़ावा (झालावाड़) व नलखेड़ा।",
     start_url: "/",

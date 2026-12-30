@@ -2,18 +2,18 @@ export const SITE_URL = "https://shri-mateshwari.vercel.app";
 export const LOGO_PATH = "/images/logo.png";
 export const LOGO_GOLD_PATH = "/images/logo-gold.png";
 export const OG_IMAGE_URL = `${SITE_URL}/images/og-share.jpg`;
-export const HERO_PANDIT_PATH = "/images/hero-pandit-temple.jpg";
+export const HERO_PANDIT_PATH = "/images/hero-pandit-havan.jpg";
 export const HERO_KATHA_PATH = "/images/hero-katha-temple.jpg";
 
 export const BRAND_DISPLAY = {
   hi: {
-    name: "पंडित संजय तिवारी",
+    name: "पंडित संजयनिवास तिवारी",
     descriptor: "वैदिक पूजा एवं अनुष्ठान",
     orgSub: "श्री मातेश्वरी जनकल्याण ज्योतिष एवं वास्तु",
     cta: "पूजा बुक करें",
   },
   en: {
-    name: "Pandit Sanjay Tiwari",
+    name: "Pandit Sanjayniwas Tiwari",
     descriptor: "VEDIC PUJA & ANUSHTHAN",
     orgSub: "Shri Mateshwari Jankalyan Jyotish & Vastu",
     cta: "Book Puja",

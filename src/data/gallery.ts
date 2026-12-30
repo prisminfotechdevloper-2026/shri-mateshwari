@@ -111,7 +111,7 @@ export const galleryItems: GalleryItem[] = [
     src: "/images/services/acharya.jpg",
     fallback: "/images/logo.png",
     titleHi: "आचार्य वशिष्ठ संजयनिवास तिवारी",
-    titleEn: "Pandit Sanjay Tiwari",
+    titleEn: "Pandit Sanjayniwas Tiwari",
     noteHi: "नगरपुरोहित • वैदिक पूजा एवं अनुष्ठान",
     noteEn: "Vedic Puja, Havan & Anushthan",
   },

@@ -64,7 +64,7 @@ export default function AboutSection({ lang }: { lang: Lang }) {
           <h2 className="font-heading text-[32px] sm:text-[42px] lg:text-[46px] font-semibold leading-[1.18] tracking-normal text-[#5A0E17]">
             {lang === "hi"
               ? "आचार्य वशिष्ठ संजयनिवास तिवारी"
-              : "Pandit Sanjay Tiwari"}
+              : "Pandit Sanjayniwas Tiwari"}
           </h2>
 
           <p className="font-heading text-[18px] sm:text-[21px] text-[#8B6F47] leading-snug">

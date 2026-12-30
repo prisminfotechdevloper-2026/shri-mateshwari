@@ -14,7 +14,7 @@ export default async function NotFound() {
         <div className="max-w-lg text-center space-y-5">
           <Image
             src={LOGO_GOLD_PATH}
-            alt="पंडित संजय तिवारी"
+            alt="पंडित संजयनिवास तिवारी"
             width={56}
             height={56}
             className="h-14 w-auto mx-auto object-contain"

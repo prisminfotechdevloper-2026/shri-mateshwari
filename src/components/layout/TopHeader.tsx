@@ -23,8 +23,8 @@ export default function TopHeader({ lang }: { lang: Lang }) {
           src={LOGO_GOLD_PATH}
           alt={
             lang === "hi"
-              ? "पंडित संजय तिवारी त्रिशूल चिह्न"
-              : "Pandit Sanjay Tiwari Trishul emblem"
+              ? "पंडित संजयनिवास तिवारी त्रिशूल चिह्न"
+              : "Pandit Sanjayniwas Tiwari Trishul emblem"
           }
           width={40}
           height={42}
