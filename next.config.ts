@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           {
@@ -50,6 +51,11 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
+  },
+  experimental: { useTypeScriptCli: false },
+  webpack(config) {
+    config.module.rules.push({ test: /globals\.css$/, enforce: "pre", loader: "@tailwindcss/turbopack" });
+    return config;
   },
   turbopack: {
     rules: {

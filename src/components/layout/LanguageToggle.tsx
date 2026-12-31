@@ -1,54 +1,61 @@
 "use client";
 
-import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { useTransition } from "react";
 import type { Lang } from "@/lib/i18n";
 
-const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+interface LanguageToggleProps {
+  lang: Lang;
+  className?: string;
+}
 
-export default function LanguageToggle({ lang }: { lang: Lang }) {
+/**
+ * Minimal editorial "Hindi / EN" switcher matching the top bar design.
+ * Persists preference in `site_lang` cookie and triggers a Server Component refresh.
+ */
+export function LanguageToggle({ lang, className = "" }: LanguageToggleProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const [optimisticLang, setOptimisticLang] = useState<Lang | null>(null);
-  const current = isPending && optimisticLang ? optimisticLang : lang;
 
-  const switchLang = (next: Lang) => {
+  function setLanguage(next: Lang) {
     if (next === lang) return;
-    setOptimisticLang(next);
-    document.cookie = `site_lang=${next}; path=/; max-age=${COOKIE_MAX_AGE}; samesite=lax`;
-    document.documentElement.lang = next;
+    document.cookie = `site_lang=${next}; path=/; max-age=31536000; samesite=lax`;
     startTransition(() => {
       router.refresh();
     });
-  };
+  }
 
   return (
     <div
       role="group"
-      aria-label={current === "hi" ? "भाषा बदलें" : "Language Switch"}
-      aria-busy={isPending}
-      className="inline-flex items-center rounded-full border border-[#8B6F47]/30 bg-[#FAF6ED] p-0.5"
+      aria-label="Language selector"
+      className={`inline-flex items-center gap-1.5 text-[13px] tracking-wide ${
+        isPending ? "opacity-60" : ""
+      } ${className}`}
     >
       <button
         type="button"
-        onClick={() => switchLang("hi")}
-        disabled={isPending}
-        className={`px-2.5 py-1 rounded-full text-[11px] font-semibold leading-none transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A0E17] ${
-          current === "hi"
-            ? "bg-[#5A0E17] text-[#FAF6ED]"
-            : "text-[#44403C] hover:text-[#5A0E17]"
+        onClick={() => setLanguage("hi")}
+        aria-pressed={lang === "hi"}
+        className={`min-h-9 rounded px-1.5 py-1 transition-colors ${
+          lang === "hi"
+            ? "font-bold text-brand"
+            : "font-medium text-muted hover:text-brand"
         }`}
       >
-        हिंदी
+        Hindi
       </button>
+      <span aria-hidden="true" className="text-line select-none">
+        /
+      </span>
       <button
         type="button"
-        onClick={() => switchLang("en")}
-        disabled={isPending}
-        className={`px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wider leading-none transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A0E17] ${
-          current === "en"
-            ? "bg-[#5A0E17] text-[#FAF6ED]"
-            : "text-[#44403C] hover:text-[#5A0E17]"
+        onClick={() => setLanguage("en")}
+        aria-pressed={lang === "en"}
+        className={`min-h-9 rounded px-1.5 py-1 transition-colors ${
+          lang === "en"
+            ? "font-bold text-brand"
+            : "font-medium text-muted hover:text-brand"
         }`}
       >
         EN

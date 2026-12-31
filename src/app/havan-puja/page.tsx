@@ -1,44 +1,31 @@
 import type { Metadata } from "next";
 import { getLang } from "@/lib/i18n";
-import PageHeader from "@/components/ui/PageHeader";
-import ServicesCatalog from "@/components/sections/services/ServicesCatalog";
-import Footer from "@/components/layout/Footer";
+import { ServicesSection } from "@/components/sections/services/ServicesSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   return lang === "hi"
     ? {
-        title: "हवन एवं पूजा — पैकेज, विधि, सामग्री व बुकिंग",
+        title: "वैदिक हवन, पूजा एवं दस महाविद्या अनुष्ठान",
         description:
-          "सामान्य (₹2450), विशेष (₹5600), महाविशेष (₹11500) बगलामुखी हवन, लाल मिर्च हवन (₹21000), दोष निवारण (1–12), नवग्रह बीज मंत्र व वास्तु मार्गदर्शन।",
+          "माँ बगलामुखी सिद्धपीठ, नलखेड़ा में विशेष हवन, वैदिक पूजा, दोष निवारण, ज्योतिषीय परामर्श एवं दस महाविद्या साधना।",
       }
     : {
-        title: "Havan & Puja — Packages, Vidhi, Samagri & Booking",
+        title: "Vedic Havan, Puja & Das Mahavidya Anushthan",
         description:
-          "Explore Samanya (₹2450), Vishesh (₹5600), Mahavishesh (₹11500) Baglamukhi havan, Special Lal Mirchi havan (₹21000), Dosha Nivaran, mantras, and Vastu.",
+          "Special Havan, Vedic Puja, Dosha Nivaran, Kundli Consultation & Das Mahavidya Sadhana at Maa Baglamukhi Siddhpeeth, Nalkheda.",
       };
 }
 
+/**
+ * Dedicated Havan, Puja & 10 Mahavidya Page (Server Component).
+ */
 export default async function HavanPujaPage() {
   const lang = await getLang();
 
   return (
-    <div className="min-h-screen w-full flex flex-col bg-[#FAF6ED]">
-      <PageHeader
-        eyebrow={lang === "hi" ? "हवन एवं पूजा" : "HAVAN & PUJA"}
-        title={
-          lang === "hi"
-            ? "हवन एवं पूजा पैकेज"
-            : "Havan, Puja & Anushthan"
-        }
-        subtitle={
-          lang === "hi"
-            ? "स्पष्ट दक्षिणा, समय, सामग्री और पूर्ण वैदिक विधि के साथ सभी हवन व पूजा विकल्प — अपनी आवश्यकता अनुसार सरलता से चुनें।"
-            : "Clear dakshina, duration, included samagri, and traditional Vedic vidhi for every havan and puja — easy to compare and book."
-        }
-      />
-      <ServicesCatalog lang={lang} />
-      <Footer lang={lang} />
-    </div>
+    <main id="main-content" className="flex-1">
+      <ServicesSection lang={lang} asPage />
+    </main>
   );
 }

@@ -1,200 +1,173 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Calendar, Compass, Flower2, Play } from "lucide-react";
-import { HERO_PANDIT_PATH, LOGO_GOLD_PATH } from "@/lib/constants";
+import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
+import { CONTACT_NUMBERS, HERO_SLIDES } from "@/lib/constants";
 import type { Lang } from "@/lib/i18n";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { HeroBackgroundSlider } from "@/components/sections/home/HeroBackgroundSlider";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
-export default function HeroSection({ lang }: { lang: Lang }) {
-  const isHi = lang === "hi";
-  const trustItems = [
-    {
-      icon: Flower2,
-      hi: "पारंपरिक वैदिक अनुष्ठान",
-      en: "Traditional Vedic Rituals",
-    },
-    {
-      icon: Compass,
-      hi: "व्यक्तिगत पूजा मार्गदर्शन",
-      en: "Personalized Puja Guidance",
-    },
-    {
-      icon: BookOpen,
-      hi: "श्रीमद्भागवत कथा सेवाएँ",
-      en: "Bhagwat Katha Recitals",
-    },
-  ];
+interface HeroSectionProps {
+  lang: Lang;
+}
+
+const HERO_COPY = {
+  hi: {
+    location: "माँ बगलामुखी धाम, नलखेड़ा",
+    titleLine1: "आस्था और वैदिक",
+    titleLine2: "परंपरा का संगम",
+    nameLine1: "पंडित संजयनिवास",
+    nameLine2: "तिवारी जी",
+    subtitle: "माँ बगलामुखी हवन, वैदिक पूजा एवं अनुष्ठान।",
+    primaryCta: "पूजा बुक करें",
+    exploreLink: "हवन सेवाएं देखें",
+    scrollLabel: "नीचे स्क्रॉल करें",
+    whatsappMsg:
+      "नमस्ते पंडित संजयनिवास तिवारी जी, मुझे माँ बगलामुखी हवन व पूजा बुकिंग की जानकारी चाहिए।",
+  },
+  en: {
+    location: "Maa Baglamukhi Dham, Nalkheda",
+    titleLine1: "Sacred Faith &",
+    titleLine2: "Vedic Tradition",
+    nameLine1: "Pandit Sanjaynivas",
+    nameLine2: "Tiwari Ji",
+    subtitle: "Maa Baglamukhi Havan, Vedic Puja & Anushthan.",
+    primaryCta: "Book Puja",
+    exploreLink: "Explore Havan Services",
+    scrollLabel: "Scroll down",
+    whatsappMsg:
+      "Namaste Pandit Sanjayniwas Tiwari Ji, I would like to inquire about booking Maa Baglamukhi Havan and Puja.",
+  },
+} as const;
+
+/**
+ * Hero Section with auto-sliding dual daylight Havan backdrops:
+ * - Mobile: Full-bleed daylight Havan backdrop feathered cleanly at upper-left behind stacked copy & CTAs
+ * - Desktop: Seamless left Warm Ivory editorial column fading smoothly into right-aligned Havan slides
+ */
+export function HeroSection({ lang }: HeroSectionProps) {
+  const copy = HERO_COPY[lang];
+  const whatsappHref = buildWhatsAppUrl(
+    CONTACT_NUMBERS.whatsappDigits,
+    copy.whatsappMsg
+  );
 
   return (
-    <section className="relative w-full bg-[#FDF6EA] text-[#1A1A1A] overflow-hidden">
-      {/* Main Full-Bleed Light Hero Canvas */}
-      <div className="relative min-h-[600px] sm:min-h-[660px] lg:min-h-[700px] xl:min-h-[730px] flex flex-col justify-between pt-24 sm:pt-28 pb-5 sm:pb-7">
-        {/* Seamless Full-Bleed Widescreen Havan Photo (Zero Desktop White Wash) */}
-        <Image
-          src={HERO_PANDIT_PATH}
-          alt={
-            isHi
-              ? "पंडित संजयनिवास तिवारी वैदिक हवन अनुष्ठान करते हुए"
-              : "Pandit Sanjayniwas Tiwari performing a traditional Vedic havan"
-          }
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[78%_12%] sm:object-[74%_14%] lg:object-right"
+    <section
+      aria-labelledby="hero-heading"
+      className="relative flex min-h-[450px] min-[400px]:min-h-[490px] sm:min-h-[540px] lg:min-h-[590px] xl:min-h-[630px] items-start lg:items-center overflow-hidden border-b border-line bg-canvas"
+    >
+      {/* Auto-sliding Dual Daylight Havan Backdrops */}
+      <HeroBackgroundSlider slides={HERO_SLIDES} lang={lang} />
+
+      {/* Desktop Subtle Bottom-Left Cream/Gold Flourish Accent */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 600 96"
+        fill="none"
+        className="pointer-events-none absolute bottom-0 left-0 z-10 hidden w-[460px] max-w-[60vw] lg:block"
+      >
+        <path
+          d="M0 78C110 18 230 92 385 52C468 30 538 38 600 72V96H0V78Z"
+          fill="#F3ECD9"
+          fillOpacity="0.85"
         />
-
-        {/* Subtle Mobile Readability Veil Only (Hidden on Desktop where photo is already cleanly composited) */}
-        <div
-          aria-hidden="true"
-          className="lg:hidden absolute inset-0 bg-gradient-to-r from-[#FDF6EA]/88 via-[#FDF6EA]/68 to-[#FDF6EA]/30"
+        <path
+          d="M0 58C125 6 245 86 410 42C488 21 548 28 600 56"
+          stroke="#B68A27"
+          strokeOpacity="0.22"
+          strokeWidth="1.25"
         />
-        <div
-          aria-hidden="true"
-          className="lg:hidden absolute inset-0 bg-gradient-to-b from-[#FDF6EA]/50 via-transparent to-[#FDF6EA]/78"
-        />
+      </svg>
 
-        {/* Bottom-Left Maroon + Gold Corner Accent w/ Gold Trishul (Matching Mockup) */}
-        <div
-          aria-hidden="true"
-          className="hidden sm:block pointer-events-none select-none absolute left-0 bottom-0 w-44 sm:w-52 h-24 sm:h-28 z-10"
-        >
-          <svg viewBox="0 0 260 120" fill="none" className="w-full h-full">
-            <path d="M0,16 C85,22 145,62 205,120 L0,120 Z" fill="#5A0E17" />
-            <path
-              d="M0,10 C92,16 155,58 218,120"
-              stroke="#D4AF37"
-              strokeWidth="2.5"
-              fill="none"
-            />
-          </svg>
-          <Image
-            src={LOGO_GOLD_PATH}
-            alt=""
-            width={40}
-            height={40}
-            className="absolute left-5 bottom-3 h-10 w-auto object-contain opacity-95"
-          />
-        </div>
-
-        {/* Left Clean Uncluttered Editorial Copy */}
-        <div className="relative z-20 max-w-[1280px] mx-auto w-full px-4 sm:px-6 lg:px-7 my-auto py-4 sm:py-6">
-          <div className="max-w-[520px] space-y-4 sm:space-y-5 lg:text-center">
-            {/* Centered Om Hairline Crest */}
-            <div className="animate-hero-1 inline-flex items-center gap-3 lg:mx-auto">
-              <span className="h-px w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#D4AF37]" />
-              <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#F3D992] to-[#D4AF37] text-[#5A0E17] font-heading text-[15px] font-bold flex items-center justify-center shadow-xs">
-                ॐ
-              </span>
-              <span className="h-px w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#D4AF37]" />
-            </div>
-
-            {/* Clean 3-Line Headline */}
-            <h1
-              className={`animate-hero-2 font-heading font-semibold text-[#2B0D03] ${
-                isHi
-                  ? "text-[31px] sm:text-[42px] lg:text-[44px] leading-[1.24] tracking-normal"
-                  : "text-[34px] sm:text-[46px] lg:text-[50px] leading-[1.12] tracking-[-0.015em]"
-              }`}
-            >
-              {isHi ? (
-                <>
-                  <span className="block">शांति, सकारात्मकता एवं</span>
-                  <span className="block text-[40px] sm:text-[54px] lg:text-[62px] leading-[1.22] text-[#5A0E17] font-bold">
-                    दिव्य आशीर्वाद
-                  </span>
-                  <span className="block">का स्वागत करें</span>
-                </>
-              ) : (
-                <>
-                  <span className="block">Bring Peace, Positivity &amp;</span>
-                  <span className="block text-[42px] sm:text-[56px] lg:text-[62px] leading-[1.12] text-[#5A0E17] font-bold">
-                    Divine Blessings
-                  </span>
-                  <span className="block">Into Your Life</span>
-                </>
-              )}
-            </h1>
-
-            {/* Delicate Gold Brush Flourish */}
-            <svg
-              viewBox="0 0 280 18"
-              fill="none"
+      {/* Editorial Copy & Action Controls */}
+      <div className="relative z-20 mx-auto w-full max-w-[1280px] px-4 pt-5 pb-32 min-[400px]:px-5 min-[400px]:pt-6 sm:px-8 sm:pt-10 lg:px-10 lg:py-16 xl:px-14">
+        <div className="max-w-[198px] min-[390px]:max-w-[214px] min-[420px]:max-w-[232px] sm:max-w-[340px] lg:max-w-[430px] xl:max-w-[520px]">
+          {/* Location Eyebrow */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.92)] lg:drop-shadow-none">
+            <MapPin
               aria-hidden="true"
-              className="animate-hero-3 w-44 sm:w-60 h-3.5 -mt-1 lg:mx-auto"
-            >
-              <path
-                d="M 2 11 C 78 2, 168 17, 276 6"
-                stroke="#D4AF37"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-              />
-            </svg>
-
-            {/* Concise, Zero-Clutter Summary: Havan, Puja & Katha */}
-            <p className="animate-hero-3 text-[15px] sm:text-[16.5px] leading-[1.68] text-[#44403C] max-w-[460px] lg:mx-auto">
-              {isHi ? (
-                <>
-                  <strong className="text-[#5A0E17] font-semibold">
-                    वैदिक हवन, पूजा, अनुष्ठान एवं श्रीमद्भागवत कथा
-                  </strong>{" "}
-                  — पंडित संजयनिवास तिवारी जी द्वारा शुद्ध विधि और श्रद्धा के साथ।
-                </>
-              ) : (
-                <>
-                  <strong className="text-[#5A0E17] font-semibold">
-                    Vedic Havan, Puja, Anushthan &amp; Bhagwat Katha
-                  </strong>{" "}
-                  — performed with devotion and authentic rituals by Pandit
-                  Sanjayniwas Tiwari Ji.
-                </>
-              )}
-            </p>
-
-            {/* Dual Pill CTAs: Book + Explore */}
-            <div className="animate-hero-4 flex flex-wrap items-center lg:justify-center gap-3 pt-1">
-              <Link
-                href="#booking"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#5A0E17] hover:bg-[#3E080F] text-[#FAF6ED] text-[14.5px] sm:text-[15px] font-semibold px-6 sm:px-7 py-3 sm:py-3.5 shadow-[0_10px_24px_rgba(90,14,23,0.22)] transition-[transform,background-color,box-shadow] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A0E17]"
-              >
-                <Calendar className="w-4 h-4 text-[#E9C878] shrink-0" />
-                <span>{isHi ? "अपनी पूजा बुक करें" : "Book Your Puja"}</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-
-              <Link
-                href="/havan-puja"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#8B6F47]/45 bg-[#FFFDF9]/92 hover:border-[#5A0E17] hover:bg-[#FFFFFF] text-[#5A0E17] text-[14.5px] sm:text-[15px] font-semibold px-6 sm:px-7 py-3 sm:py-3.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A0E17]"
-              >
-                <span className="w-5 h-5 rounded-full bg-[#5A0E17] text-[#FAF6ED] flex items-center justify-center">
-                  <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
-                </span>
-                <span>{isHi ? "हवन व पूजा देखें" : "Explore Havan & Puja"}</span>
-              </Link>
-            </div>
+              className="h-3.5 w-3.5 sm:h-[17px] sm:w-[17px] shrink-0 text-gold-ink"
+            />
+            <span className="whitespace-nowrap text-[11px] min-[390px]:text-[11.5px] min-[420px]:text-[12.5px] sm:text-[14px] lg:text-[14.5px] font-semibold lg:font-medium tracking-wide text-ink lg:text-gold-ink">
+              {copy.location}
+            </span>
+            <span
+              aria-hidden="true"
+              className="hidden h-px w-20 bg-gradient-to-r from-gold-bronze/65 to-transparent lg:block xl:w-24"
+            />
           </div>
-        </div>
 
-        {/* Bottom Floating Warm Cream 3-Pillar Pill Bar */}
-        <div className="relative z-20 max-w-[1100px] mx-auto w-full px-4 sm:px-6 lg:px-7 pt-3 animate-hero-5">
-          <div className="rounded-2xl lg:rounded-full border border-[#D4AF37]/40 bg-[#FFFDF9]/95 backdrop-blur-md px-4 sm:px-8 py-3.5 sm:py-4 shadow-[0_12px_32px_rgba(90,14,23,0.10)] grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-0 md:divide-x md:divide-[#8B6F47]/20">
-            {trustItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.en}
-                  className="flex items-center justify-start md:justify-center gap-3 md:px-5"
-                >
-                  <span className="w-9 h-9 rounded-full border border-[#D4AF37]/55 bg-[#FAF6ED] text-[#5A0E17] flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4" />
-                  </span>
-                  <span className="text-[14px] sm:text-[14.5px] font-semibold text-[#2B0D03] leading-snug">
-                    {isHi ? item.hi : item.en}
-                  </span>
-                </div>
-              );
-            })}
+          {/* Primary Display Heading */}
+          <h1
+            id="hero-heading"
+            className="mt-2.5 sm:mt-4 lg:mt-5 font-heading text-[24px] min-[390px]:text-[26px] min-[420px]:text-[29px] sm:text-[40px] lg:text-[52px] xl:text-[56px] font-bold leading-[1.12] tracking-tight text-brand drop-shadow-[0_1px_2px_rgba(255,255,255,0.92)] lg:drop-shadow-none"
+          >
+            {copy.titleLine1}
+            <br />
+            {copy.titleLine2}
+          </h1>
+
+          {/* Pandit Ji Name — stacked neatly on mobile to keep right portrait completely clear */}
+          <p className="mt-2 sm:mt-3 font-heading text-[16.5px] min-[390px]:text-[18px] min-[420px]:text-[19.5px] sm:text-[24px] lg:text-[28px] font-semibold leading-snug text-ink drop-shadow-[0_1px_2px_rgba(255,255,255,0.92)] lg:drop-shadow-none">
+            {copy.nameLine1}
+            <br className="sm:hidden" />{" "}
+            <span>{copy.nameLine2}</span>
+          </p>
+
+          {/* Desktop Divider & Concise Subtitle */}
+          <div
+            aria-hidden="true"
+            className="mt-3 mb-4 hidden h-[1.5px] w-16 bg-gold-bronze/70 lg:block"
+          />
+          <p className="hidden max-w-[440px] text-[17px] leading-relaxed text-muted lg:block">
+            {copy.subtitle}
+          </p>
+
+          {/* Dual CTAs: Stacked on narrow mobile like mockup, horizontal on desktop */}
+          <div className="mt-4 sm:mt-6 lg:mt-7 flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3.5">
+            <Link
+              href="/#contact"
+              className="inline-flex min-h-11 lg:min-h-12 items-center justify-center gap-2 lg:gap-2.5 rounded-xl bg-brand px-5 py-2.5 lg:px-6 lg:py-3 text-[14.5px] lg:text-[15px] font-semibold text-on-primary shadow-sm transition-colors hover:bg-brand-hover whitespace-nowrap"
+            >
+              <span>{copy.primaryCta}</span>
+              <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </Link>
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 lg:min-h-12 items-center justify-center gap-2 rounded-xl border border-brand/45 bg-canvas/85 backdrop-blur-[2px] px-5 py-2.5 lg:bg-surface lg:py-3 text-[14.5px] lg:text-[15px] font-semibold text-brand transition-colors hover:border-brand/70 hover:bg-surface-alt whitespace-nowrap"
+            >
+              <WhatsAppIcon className="h-[18px] w-[18px] shrink-0 text-positive" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
+
+          {/* Desktop Tertiary Link */}
+          <div className="mt-6 hidden lg:block">
+            <Link
+              href="/#havan-puja"
+              className="group inline-flex items-center gap-2 py-1 text-[14.5px] font-semibold text-brand transition-colors hover:text-gold-ink"
+            >
+              <span>{copy.exploreLink}</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              />
+            </Link>
           </div>
         </div>
       </div>
+
+      {/* Mobile Scroll Indicator Badge (bottom-right) */}
+      <a
+        href="#about"
+        aria-label={copy.scrollLabel}
+        className="absolute bottom-3.5 right-3.5 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink/85 text-on-dark shadow-md transition-transform hover:scale-105 lg:hidden"
+      >
+        <ArrowDown aria-hidden="true" className="h-4 w-4" />
+      </a>
     </section>
   );
 }

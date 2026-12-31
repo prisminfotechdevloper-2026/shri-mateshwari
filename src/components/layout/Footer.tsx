@@ -1,168 +1,239 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
-import { BRAND_DISPLAY, LOGO_GOLD_PATH, NAV_ITEMS } from "@/lib/constants";
-import { siteContent } from "@/data/content";
-import { buildTelHref, buildWhatsAppUrl } from "@/lib/whatsapp";
-import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+import {
+  BRAND_DISPLAY,
+  CONTACT_NUMBERS,
+  LOGO_GOLD_PATH,
+  SANSTHA_INFO,
+} from "@/lib/constants";
 import type { Lang } from "@/lib/i18n";
+import { CornerLotusWatermark, LotusEmblem } from "@/components/ui/VedicIcons";
 
-export default function Footer({ lang }: { lang: Lang }) {
+interface FooterProps {
+  lang: Lang;
+}
+
+const FOOTER_COPY = {
+  hi: {
+    tagline:
+      "25+ वर्षों से शास्त्रोक्त वैदिक विधि द्वारा पूजा, हवन, अनुष्ठान एवं संगीतमय कथा सेवा।",
+    quickLinksTitle: "त्वरित लिंक",
+    servicesTitle: "प्रमुख सेवाएँ",
+    contactTitle: "संपर्क एवं स्थान",
+    quickLinks: [
+      { href: "/", label: "होम" },
+      { href: "/about", label: "परिचय" },
+      { href: "/havan-puja", label: "हवन व पूजा" },
+      { href: "/#mahavidya", label: "दस महाविद्या" },
+      { href: "/katha", label: "कथा" },
+      { href: "/#gallery", label: "गैलरी" },
+    ],
+    services: [
+      { href: "/havan-puja", label: "माँ बगलामुखी विशेष हवन" },
+      { href: "/havan-puja", label: "मिर्ची हवन एवं सिद्ध यंत्र" },
+      { href: "/havan-puja", label: "वास्तु पूजन एवं नक्शा समाधान" },
+      { href: "/havan-puja", label: "जन्मपत्रिका एवं विवाह मिलान" },
+      { href: "/katha", label: "संगीतमय श्रीमद्भागवत कथा" },
+      { href: "/katha", label: "सुंदरकांड पाठ" },
+    ],
+    rights: "आचार्य वशिष्ठ संजयनिवास तिवारी जी। सर्वाधिकार सुरक्षित।",
+    designBy: "Design by",
+  },
+  en: {
+    tagline:
+      "Over 25 years of dedicated Vedic puja, havan, anushthan, and devotional Katha services performed per shastric vidhi.",
+    quickLinksTitle: "Quick Links",
+    servicesTitle: "Major Services",
+    contactTitle: "Contact & Locations",
+    quickLinks: [
+      { href: "/", label: "Home" },
+      { href: "/about", label: "About" },
+      { href: "/havan-puja", label: "Havan & Puja" },
+      { href: "/#mahavidya", label: "Das Mahavidya" },
+      { href: "/katha", label: "Katha" },
+      { href: "/#gallery", label: "Gallery" },
+    ],
+    services: [
+      { href: "/havan-puja", label: "Maa Baglamukhi Special Havan" },
+      { href: "/havan-puja", label: "Mirchi Havan & Siddh Yantra" },
+      { href: "/havan-puja", label: "Vastu Pujan & Floor Planning" },
+      { href: "/havan-puja", label: "Janampatrika & Matchmaking" },
+      { href: "/katha", label: "Shrimad Bhagwat Katha" },
+      { href: "/katha", label: "Sundarkand Paath" },
+    ],
+    rights: "Acharya Vashishth Sanjayniwas Tiwari Ji. All rights reserved.",
+    designBy: "Design by",
+  },
+} as const;
+
+/**
+ * Premium Deep Forest & Antique Gold Footer (Server Component)
+ * featuring verified locations, direct phone numbers, navigation,
+ * and Prism Infotech Solution attribution.
+ */
+export function Footer({ lang }: FooterProps) {
+  const copy = FOOTER_COPY[lang];
   const brand = BRAND_DISPLAY[lang];
-  const t = siteContent[lang];
+  const sanstha = SANSTHA_INFO[lang];
   const year = new Date().getFullYear();
 
-  const serviceLinks = [
-    { href: "/havan-puja#havan-tiers", hi: "हवन पैकेज", en: "Havan Packages" },
-    { href: "/havan-puja#advisory", hi: "पूजा व कुंडली", en: "Puja & Kundli" },
-    { href: "/havan-puja#dosha", hi: "दोष निवारण व मंत्र", en: "Dosha & Mantras" },
-    { href: "/havan-puja#vastu", hi: "वास्तु शास्त्र", en: "Vastu Shastra" },
-    { href: "/katha", hi: "भागवत कथा", en: "Bhagwat Katha" },
-  ];
-
-  const whatsappUrl = buildWhatsAppUrl(
-    t.whatsappNumber,
-    lang === "hi"
-      ? "नमस्ते आचार्य जी, मुझे पूजा, हवन या अनुष्ठान की जानकारी चाहिए।"
-      : "Namaste Acharya Ji, I would like information about Vedic Puja or Anushthan."
-  );
-
   return (
-    <footer className="w-full bg-[#1A1A1A] text-[#FAF6ED] border-t border-[#8B6F47]/30">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-7 py-6 sm:py-8 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7">
-        {/* Brand Column */}
-        <div className="lg:col-span-4 space-y-2.5 sm:space-y-3">
-          <Link href="/" className="inline-flex items-center gap-3 group">
-            <Image
-              src={LOGO_GOLD_PATH}
-              alt={
-                lang === "hi"
-                  ? "पंडित संजयनिवास तिवारी त्रिशूल चिह्न"
-                  : "Pandit Sanjayniwas Tiwari Trishul emblem"
-              }
-              width={44}
-              height={44}
-              className="h-10 sm:h-11 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
-            />
-            <div className="leading-tight">
-              <span className="font-heading block text-[21px] sm:text-[24px] font-semibold text-[#FAF6ED]">
-                {brand.name}
-              </span>
-              <span
-                className={`block text-[10.5px] sm:text-[11px] font-semibold text-[#D4AF37] mt-0.5 ${
-                  lang === "en" ? "font-eyebrow" : "tracking-wide"
-                }`}
-              >
-                {brand.descriptor}
-              </span>
-            </div>
-          </Link>
+    <footer
+      id="contact"
+      className="relative scroll-mt-20 overflow-hidden border-t-2 border-gold-bronze/70 bg-brand-deep text-on-dark"
+    >
+      {/* Subtle Background Lotus Watermarks */}
+      <CornerLotusWatermark className="pointer-events-none absolute -bottom-4 -left-8 hidden h-40 w-60 text-gold/[0.06] sm:block" />
+      <CornerLotusWatermark className="pointer-events-none absolute -bottom-4 -right-8 hidden h-40 w-60 text-gold/[0.06] sm:block" />
 
-          <p className="text-[14px] sm:text-[15px] leading-[1.6] text-[#FAF6ED]/80 max-w-sm">
-            {lang === "hi"
-              ? "श्रद्धा, वैदिक विधि एवं व्यक्तिगत ध्यान के साथ पूजा, हवन, अनुष्ठान एवं आध्यात्मिक मार्गदर्शन।"
-              : "Traditional Vedic puja, havan, anushthan, and sincere spiritual guidance with devotion and clarity."}
-          </p>
-
-          <p className="text-[12.5px] text-[#E9C878]/80">{brand.orgSub}</p>
-        </div>
-
-        {/* Navigation + Havan & Puja Links: Side-by-Side 2-Col on Mobile/Tablet */}
-        <div className="lg:col-span-5 grid grid-cols-2 gap-5 sm:gap-7 pt-4 border-t border-[#FAF6ED]/10 lg:pt-0 lg:border-t-0">
-          <div className="space-y-2.5">
-            <h3 className="text-[13.5px] sm:text-[14px] font-semibold text-[#D4AF37] tracking-wide">
-              {lang === "hi" ? "पेज" : "Navigation"}
-            </h3>
-            <ul className="space-y-1.5 sm:space-y-2 text-[14.5px] sm:text-[15px] text-[#FAF6ED]/88">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="hover:text-[#D4AF37] transition-colors inline-block py-0.5"
-                  >
-                    {lang === "hi" ? item.labelHi : item.labelEn}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="space-y-2.5">
-            <h3 className="text-[13.5px] sm:text-[14px] font-semibold text-[#D4AF37] tracking-wide">
-              {lang === "hi" ? "हवन व पूजा" : "Havan & Puja"}
-            </h3>
-            <ul className="space-y-1.5 sm:space-y-2 text-[14.5px] sm:text-[15px] text-[#FAF6ED]/88">
-              {serviceLinks.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="hover:text-[#D4AF37] transition-colors inline-block py-0.5"
-                  >
-                    {lang === "hi" ? item.hi : item.en}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Verified Contact Column */}
-        <div className="lg:col-span-3 space-y-2.5 pt-4 border-t border-[#FAF6ED]/10 lg:pt-0 lg:border-t-0">
-          <h3 className="text-[13.5px] sm:text-[14px] font-semibold text-[#D4AF37] tracking-wide">
-            {lang === "hi" ? "संपर्क" : "Contact"}
-          </h3>
-          <div className="space-y-2 text-[14.5px] sm:text-[15px] text-[#FAF6ED]/88">
-            <div className="flex flex-wrap gap-x-4 gap-y-1.5 lg:flex-col lg:gap-y-2">
-              {t.phones.map((num) => (
-                <a
-                  key={num}
-                  href={buildTelHref(num)}
-                  className="inline-flex items-center gap-2 hover:text-[#D4AF37] transition-colors font-medium whitespace-nowrap"
-                >
-                  <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                  <span>{num}</span>
-                </a>
-              ))}
-            </div>
-            <div className="flex items-start gap-2 pt-0.5 text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#FAF6ED]/80">
-              <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-1" />
-              <span>{t.address}</span>
-            </div>
-            <div className="pt-1.5">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-[#FFFFFF] text-[14px] sm:text-[14.5px] font-semibold px-5 py-2.5 transition-colors w-full sm:w-auto"
-              >
-                <WhatsAppIcon className="w-4.5 h-4.5 shrink-0" />
-                <span>
-                  {lang === "hi" ? "WhatsApp पर संपर्क करें" : "Chat on WhatsApp"}
+      {/* Main 4-Column Footer Grid */}
+      <div className="relative z-10 mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+          {/* Column 1: Brand & Sanstha Identity */}
+          <div className="lg:col-span-4">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-3"
+              aria-label={brand.name}
+            >
+              <Image
+                src={LOGO_GOLD_PATH}
+                alt=""
+                width={42}
+                height={46}
+                className="h-11 w-auto shrink-0"
+              />
+              <span aria-hidden="true" className="h-9 w-px bg-gold/35" />
+              <span>
+                <span className="block font-heading text-[20px] font-bold leading-tight text-on-dark">
+                  {brand.name}
                 </span>
-              </a>
-            </div>
+                <span className="block text-[10.5px] font-semibold tracking-wider text-gold-light uppercase">
+                  {brand.descriptor}
+                </span>
+              </span>
+            </Link>
+
+            <p className="mt-4 font-heading text-[14.5px] font-semibold text-gold-light">
+              {sanstha.name}
+            </p>
+            <p className="mt-2 max-w-[340px] text-[14px] leading-[1.7] text-on-dark/75">
+              {copy.tagline}
+            </p>
+          </div>
+
+          {/* Column 2: Quick Navigation */}
+          <div className="lg:col-span-2">
+            <h3 className="font-heading text-[16.5px] font-bold text-gold-light">
+              {copy.quickLinksTitle}
+            </h3>
+            <span
+              aria-hidden="true"
+              className="mt-2 block h-px w-10 bg-gold/50"
+            />
+            <ul className="mt-4 space-y-2.5 text-[14px]">
+              {copy.quickLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-on-dark/80 transition-colors hover:text-gold-light"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Major Services */}
+          <div className="lg:col-span-3">
+            <h3 className="font-heading text-[16.5px] font-bold text-gold-light">
+              {copy.servicesTitle}
+            </h3>
+            <span
+              aria-hidden="true"
+              className="mt-2 block h-px w-10 bg-gold/50"
+            />
+            <ul className="mt-4 space-y-2.5 text-[14px]">
+              {copy.services.map((service) => (
+                <li key={service.label}>
+                  <Link
+                    href={service.href}
+                    className="text-on-dark/80 transition-colors hover:text-gold-light"
+                  >
+                    {service.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Verified Contact & Locations */}
+          <div className="lg:col-span-3">
+            <h3 className="font-heading text-[16.5px] font-bold text-gold-light">
+              {copy.contactTitle}
+            </h3>
+            <span
+              aria-hidden="true"
+              className="mt-2 block h-px w-10 bg-gold/50"
+            />
+            <ul className="mt-4 space-y-3 text-[14px] text-on-dark/85">
+              <li className="flex items-start gap-2.5">
+                <Phone
+                  aria-hidden="true"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+                />
+                <div className="flex flex-col gap-1 tabular-nums">
+                  <a
+                    href={`tel:${CONTACT_NUMBERS.primaryTel}`}
+                    className="font-semibold text-on-dark transition-colors hover:text-gold-light"
+                  >
+                    {CONTACT_NUMBERS.primaryDisplay}
+                  </a>
+                  <a
+                    href={`tel:${CONTACT_NUMBERS.secondaryTel}`}
+                    className="font-semibold text-on-dark transition-colors hover:text-gold-light"
+                  >
+                    {CONTACT_NUMBERS.secondaryDisplay}
+                  </a>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-2.5">
+                <MapPin
+                  aria-hidden="true"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+                />
+                <span>{sanstha.address}</span>
+              </li>
+
+              <li className="flex items-start gap-2.5">
+                <LotusEmblem className="mt-0.5 h-4 w-5 shrink-0 text-gold" />
+                <span>{sanstha.siddhpeeth}</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar (clears floating buttons cleanly on mobile) */}
-      <div className="border-t border-[#FAF6ED]/12">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-7 pt-3.5 pb-24 lg:pb-4 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[13px] sm:text-[13.5px] text-[#FAF6ED]/72 text-center sm:text-left">
-          <span>
-            © {year} {brand.name}.{" "}
-            {lang === "hi" ? "सर्वाधिकार सुरक्षित।" : "All rights reserved."}
-          </span>
-          <span>
-            {lang === "hi" ? "डिज़ाइन: " : "Designed by "}
+      {/* Bottom Copyright & Prism Infotech Solution Attribution */}
+      <div className="relative z-10 border-t border-gold/20 bg-[#0A1D17]">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-2 px-5 py-4 text-center text-[12.5px] text-on-dark/75 sm:flex-row sm:px-8 sm:text-left lg:px-12">
+          <p>
+            © {year} {copy.rights}
+          </p>
+          <p>
+            {copy.designBy}{" "}
             <a
-              href="https://www.prisminfotechsolution.com/"
+              href="https://prisminfotechsolution.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#D4AF37] hover:text-[#E9C878] font-medium transition-colors"
+              className="font-semibold text-gold-light underline decoration-gold/45 underline-offset-4 transition-colors hover:text-gold"
             >
               Prism Infotech Solution
             </a>
-          </span>
+          </p>
         </div>
       </div>
     </footer>
