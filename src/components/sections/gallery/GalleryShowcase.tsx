@@ -8,6 +8,7 @@ import {
   Film,
   Images,
   Maximize2,
+  Play,
   X,
   ZoomIn,
 } from "lucide-react";
@@ -42,6 +43,7 @@ export function GalleryShowcase({
   const [modalVideo, setModalVideo] = useState<GalleryVideoItem | null>(null);
 
   const inlineVideoRefs = useRef<Map<string, HTMLVideoElement>>(new Map());
+  const touchStartXRef = useRef<number | null>(null);
 
   const filteredPhotos = useMemo(
     () =>
@@ -290,12 +292,11 @@ export function GalleryShowcase({
               })}
             </div>
 
-            {/* Balanced Responsive Photo Grid */}
-            <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Balanced Responsive Photo Grid (2 per row on mobile, 3 on desktop) */}
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:gap-5 lg:grid-cols-3">
               {filteredPhotos.map((photo, index) => {
                 const title = lang === "hi" ? photo.titleHi : photo.titleEn;
                 const note = lang === "hi" ? photo.noteHi : photo.noteEn;
-                const badge = photoCategoryLabel(photo.category);
                 const objectPos =
                   photo.orientation === "portrait"
                     ? "object-top"
@@ -304,7 +305,7 @@ export function GalleryShowcase({
                 return (
                   <article
                     key={photo.id}
-                    className="group overflow-hidden rounded-2xl border border-line bg-surface shadow-xs transition-[border-color,box-shadow] duration-300 hover:border-gold-bronze hover:shadow-soft"
+                    className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-xs transition-[border-color,box-shadow] duration-300 hover:border-gold-bronze hover:shadow-soft sm:rounded-2xl"
                   >
                     <button
                       type="button"
@@ -312,35 +313,32 @@ export function GalleryShowcase({
                         pauseAllInlineVideos();
                         setLightboxIndex(index);
                       }}
-                      className="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
+                      className="flex h-full w-full flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
                       aria-label={`${title} — ${copy.photoSection.zoomHint}`}
                     >
-                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-brand-deep/10">
+                      <div className="relative aspect-square w-full overflow-hidden bg-brand-deep/10 sm:aspect-[4/3]">
                         <Image
                           src={photo.src}
                           alt={title}
                           fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
                           className={`object-cover ${objectPos} transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
                         />
                         <div
                           aria-hidden="true"
                           className="absolute inset-0 bg-gradient-to-t from-[#0C211A]/65 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         />
-                        <span className="absolute left-3 top-3 rounded-md border border-gold/40 bg-brand-deep/85 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-gold-light backdrop-blur-xs">
-                          {badge}
-                        </span>
-                        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full border border-gold/50 bg-brand-deep/85 px-2.5 py-1 text-[11.5px] font-semibold text-on-dark opacity-0 backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100">
+                        <span className="absolute bottom-3 right-3 hidden items-center gap-1 rounded-full border border-gold/50 bg-brand-deep/85 px-2.5 py-1 text-[11.5px] font-semibold text-on-dark opacity-0 backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100 sm:inline-flex">
                           <ZoomIn aria-hidden="true" className="h-3.5 w-3.5 text-gold-light" />
                           <span>{copy.photoSection.zoomHint}</span>
                         </span>
                       </div>
 
-                      <div className="p-4">
-                        <h3 className="font-heading text-[16.5px] font-bold leading-snug text-brand sm:text-[17.5px]">
+                      <div className="flex-1 p-2.5 sm:p-4">
+                        <h3 className="line-clamp-2 font-heading text-[13px] font-bold leading-snug text-brand sm:text-[17px]">
                           {title}
                         </h3>
-                        <p className="mt-1 line-clamp-2 text-[13.5px] leading-relaxed text-muted">
+                        <p className="mt-1 hidden line-clamp-2 text-[13.5px] leading-relaxed text-muted sm:block">
                           {note}
                         </p>
                       </div>
@@ -421,8 +419,8 @@ export function GalleryShowcase({
               })}
             </div>
 
-            {/* Video Cards Grid — Uncropped Theater Frames */}
-            <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {/* Video Cards Grid (2 per row on mobile, 3 on wide desktop) */}
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
               {filteredVideos.map((video) => {
                 const title = lang === "hi" ? video.titleHi : video.titleEn;
                 const tag = lang === "hi" ? video.tagHi : video.tagEn;
@@ -431,10 +429,10 @@ export function GalleryShowcase({
                 return (
                   <article
                     key={video.id}
-                    className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-xs transition-[border-color,box-shadow] duration-300 hover:border-gold-bronze hover:shadow-soft"
+                    className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-xs transition-[border-color,box-shadow] duration-300 hover:border-gold-bronze hover:shadow-soft sm:rounded-2xl"
                   >
                     {/* Dark Forest Theater Frame preserves both portrait & landscape videos without cropping */}
-                    <div className="relative aspect-[4/3] w-full bg-[#0E241C]">
+                    <div className="relative aspect-square w-full bg-[#0E241C] sm:aspect-[4/3]">
                       <video
                         ref={(el) => {
                           if (el) {
@@ -452,24 +450,39 @@ export function GalleryShowcase({
                         className="h-full w-full object-contain"
                       />
 
-                      <span className="pointer-events-none absolute left-3 top-3 rounded-md border border-gold/40 bg-brand-deep/85 px-2.5 py-0.5 text-[11px] font-semibold text-gold-light backdrop-blur-xs">
+                      {/* Mobile tap overlay avoids cramped native controls inside 2-col tiles & opens full-screen */}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          pauseAllInlineVideos();
+                          setModalVideo(video);
+                        }}
+                        aria-label={`${copy.videoSection.playAriaPrefix} ${title}`}
+                        className="absolute inset-0 z-10 flex items-center justify-center bg-[#081712]/25 transition-colors hover:bg-[#081712]/35 sm:hidden"
+                      >
+                        <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/80 bg-brand-deep/85 text-gold-light shadow-md backdrop-blur-xs">
+                          <Play aria-hidden="true" className="ml-0.5 h-5 w-5 fill-current" />
+                        </span>
+                      </button>
+
+                      <span className="pointer-events-none absolute left-2 top-2 max-w-[60%] truncate rounded-md border border-gold/40 bg-brand-deep/85 px-1.5 py-0.5 text-[10px] font-semibold text-gold-light backdrop-blur-xs sm:left-3 sm:top-3 sm:max-w-none sm:px-2.5 sm:text-[11px]">
                         {tag}
                       </span>
 
-                      <span className="pointer-events-none absolute right-3 top-3 rounded-md bg-brand-deep/85 px-2 py-0.5 text-[11px] font-bold tabular-nums text-on-dark backdrop-blur-xs">
+                      <span className="pointer-events-none absolute right-2 top-2 rounded-md bg-brand-deep/85 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-on-dark backdrop-blur-xs sm:right-3 sm:top-3 sm:px-2 sm:text-[11px]">
                         {video.duration}
                       </span>
                     </div>
 
-                    <div className="flex flex-1 flex-col p-4">
-                      <h3 className="font-heading text-[16.5px] font-bold leading-snug text-brand sm:text-[17.5px]">
+                    <div className="flex flex-1 flex-col p-2.5 sm:p-4">
+                      <h3 className="line-clamp-2 font-heading text-[13px] font-bold leading-snug text-brand sm:text-[17px]">
                         {title}
                       </h3>
-                      <p className="mt-1.5 flex-1 text-[13.5px] leading-relaxed text-muted">
+                      <p className="mt-1.5 hidden flex-1 text-[13.5px] leading-relaxed text-muted sm:block">
                         {note}
                       </p>
 
-                      <div className="mt-3 flex items-center justify-end border-t border-line pt-3">
+                      <div className="mt-3 hidden items-center justify-end border-t border-line pt-3 sm:flex">
                         <button
                           type="button"
                           onClick={() => {
@@ -491,132 +504,149 @@ export function GalleryShowcase({
         </section>
       )}
 
-      {/* Full-Screen Photo Lightbox Modal */}
+      {/* Full-Viewport Photo Lightbox (Full height & width with swipe + keyboard nav) */}
       {activePhoto && lightboxIndex !== null && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={lang === "hi" ? activePhoto.titleHi : activePhoto.titleEn}
-          onClick={() => setLightboxIndex(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#081712]/94 p-3 backdrop-blur-sm sm:p-6"
+          onTouchStart={(e) => {
+            touchStartXRef.current = e.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            const startX = touchStartXRef.current;
+            const endX = e.changedTouches[0]?.clientX ?? null;
+            touchStartXRef.current = null;
+            if (startX === null || endX === null) return;
+            const delta = endX - startX;
+            if (Math.abs(delta) > 48) {
+              if (delta > 0) showPrevPhoto();
+              else showNextPhoto();
+            }
+          }}
+          className="fixed inset-0 z-[100] flex h-[100dvh] w-screen flex-col bg-[#040B09]"
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[92vh] w-full max-w-[1040px] flex-col overflow-hidden rounded-2xl border border-gold/35 bg-brand-deep shadow-2xl"
-          >
-            {/* Top Bar */}
-            <div className="flex items-center justify-between gap-3 border-b border-gold/20 px-4 py-3 sm:px-5">
-              <div className="min-w-0">
-                <p className="truncate font-heading text-[16px] font-bold text-on-dark sm:text-[18px]">
-                  {lang === "hi" ? activePhoto.titleHi : activePhoto.titleEn}
-                </p>
-                <p className="text-[12px] font-medium tabular-nums text-gold-light">
-                  {photoCategoryLabel(activePhoto.category)} •{" "}
-                  {lightboxIndex + 1} / {filteredPhotos.length}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(null)}
-                aria-label={copy.photoSection.closeLabel}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-brand/70 text-on-dark transition-colors hover:border-gold hover:bg-brand"
-              >
-                <X aria-hidden="true" className="h-5 w-5" />
-              </button>
-            </div>
-
-            {/* Uncropped Image Stage */}
-            <div className="relative h-[58vh] w-full bg-[#06120E] sm:h-[68vh]">
-              <Image
-                src={activePhoto.src}
-                alt={lang === "hi" ? activePhoto.titleHi : activePhoto.titleEn}
-                fill
-                sizes="100vw"
-                priority
-                className="object-contain p-2 sm:p-4"
-              />
-
-              {filteredPhotos.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={showPrevPhoto}
-                    aria-label={copy.photoSection.prevLabel}
-                    className="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold/40 bg-brand-deep/85 text-gold-light backdrop-blur-xs transition-colors hover:border-gold hover:bg-brand"
-                  >
-                    <ChevronLeft aria-hidden="true" className="h-6 w-6" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={showNextPhoto}
-                    aria-label={copy.photoSection.nextLabel}
-                    className="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold/40 bg-brand-deep/85 text-gold-light backdrop-blur-xs transition-colors hover:border-gold hover:bg-brand"
-                  >
-                    <ChevronRight aria-hidden="true" className="h-6 w-6" />
-                  </button>
-                </>
-              )}
-            </div>
-
-            {/* Caption */}
-            <div className="border-t border-gold/20 px-4 py-3 sm:px-5">
-              <p className="text-[13.5px] leading-relaxed text-on-dark/88 sm:text-[14.5px]">
-                {lang === "hi" ? activePhoto.noteHi : activePhoto.noteEn}
+          {/* Floating Compact Top Bar */}
+          <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-gold/20 bg-[#081712]/90 px-4 py-3 backdrop-blur-sm sm:px-6">
+            <div className="min-w-0">
+              <p className="truncate font-heading text-[15.5px] font-bold text-on-dark sm:text-[18px]">
+                {lang === "hi" ? activePhoto.titleHi : activePhoto.titleEn}
+              </p>
+              <p className="text-[11.5px] font-medium tabular-nums text-gold-light sm:text-[12px]">
+                {photoCategoryLabel(activePhoto.category)} •{" "}
+                {lightboxIndex + 1} / {filteredPhotos.length}
               </p>
             </div>
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(null)}
+              aria-label={copy.photoSection.closeLabel}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/45 bg-brand/80 text-on-dark transition-colors hover:border-gold hover:bg-brand"
+            >
+              <X aria-hidden="true" className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Edge-to-Edge Full Height & Width Photo Stage */}
+          <div
+            onClick={() => setLightboxIndex(null)}
+            className="relative min-h-0 flex-1 w-full bg-[#040B09]"
+          >
+            <Image
+              src={activePhoto.src}
+              alt={lang === "hi" ? activePhoto.titleHi : activePhoto.titleEn}
+              fill
+              sizes="100vw"
+              priority
+              quality={92}
+              onClick={(e) => e.stopPropagation()}
+              className="h-full w-full object-contain"
+            />
+
+            {filteredPhotos.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    showPrevPhoto();
+                  }}
+                  aria-label={copy.photoSection.prevLabel}
+                  className="absolute left-2 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold/45 bg-[#081712]/75 text-gold-light backdrop-blur-xs transition-colors hover:border-gold hover:bg-brand sm:left-4 sm:h-12 sm:w-12"
+                >
+                  <ChevronLeft aria-hidden="true" className="h-6 w-6" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    showNextPhoto();
+                  }}
+                  aria-label={copy.photoSection.nextLabel}
+                  className="absolute right-2 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold/45 bg-[#081712]/75 text-gold-light backdrop-blur-xs transition-colors hover:border-gold hover:bg-brand sm:right-4 sm:h-12 sm:w-12"
+                >
+                  <ChevronRight aria-hidden="true" className="h-6 w-6" />
+                </button>
+              </>
+            )}
+          </div>
+
+          {/* Compact Caption Footer */}
+          <div className="relative z-10 shrink-0 border-t border-gold/20 bg-[#081712]/90 px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-sm sm:px-6 sm:py-3">
+            <p className="text-center text-[13px] leading-relaxed text-on-dark/90 sm:text-left sm:text-[14.5px]">
+              {lang === "hi" ? activePhoto.noteHi : activePhoto.noteEn}
+            </p>
           </div>
         </div>
       )}
 
-      {/* Full-Screen Video Theater Modal */}
+      {/* Full-Viewport Video Theater Modal (Full height & width) */}
       {modalVideo && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={lang === "hi" ? modalVideo.titleHi : modalVideo.titleEn}
-          onClick={() => setModalVideo(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#081712]/94 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[100] flex h-[100dvh] w-screen flex-col bg-[#040B09]"
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[92vh] w-full max-w-[960px] flex-col overflow-hidden rounded-2xl border border-gold/35 bg-brand-deep shadow-2xl"
-          >
-            <div className="flex items-center justify-between gap-3 border-b border-gold/20 px-4 py-3 sm:px-5">
-              <div className="min-w-0">
-                <p className="truncate font-heading text-[16px] font-bold text-on-dark sm:text-[18px]">
-                  {lang === "hi" ? modalVideo.titleHi : modalVideo.titleEn}
-                </p>
-                <p className="text-[12px] font-medium text-gold-light">
-                  {lang === "hi" ? modalVideo.tagHi : modalVideo.tagEn} •{" "}
-                  <span className="tabular-nums">{modalVideo.duration}</span>
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setModalVideo(null)}
-                aria-label={copy.videoSection.closeLabel}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-brand/70 text-on-dark transition-colors hover:border-gold hover:bg-brand"
-              >
-                <X aria-hidden="true" className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="flex h-[60vh] w-full items-center justify-center bg-[#06120E] sm:h-[70vh]">
-              <video
-                src={modalVideo.src}
-                controls
-                autoPlay
-                playsInline
-                preload="auto"
-                className="max-h-full max-w-full object-contain"
-              />
-            </div>
-
-            <div className="border-t border-gold/20 px-4 py-3 sm:px-5">
-              <p className="text-[13.5px] leading-relaxed text-on-dark/88 sm:text-[14.5px]">
-                {lang === "hi" ? modalVideo.noteHi : modalVideo.noteEn}
+          <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-gold/20 bg-[#081712]/90 px-4 py-3 backdrop-blur-sm sm:px-6">
+            <div className="min-w-0">
+              <p className="truncate font-heading text-[15.5px] font-bold text-on-dark sm:text-[18px]">
+                {lang === "hi" ? modalVideo.titleHi : modalVideo.titleEn}
+              </p>
+              <p className="text-[11.5px] font-medium text-gold-light sm:text-[12px]">
+                {lang === "hi" ? modalVideo.tagHi : modalVideo.tagEn} •{" "}
+                <span className="tabular-nums">{modalVideo.duration}</span>
               </p>
             </div>
+            <button
+              type="button"
+              onClick={() => setModalVideo(null)}
+              aria-label={copy.videoSection.closeLabel}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/45 bg-brand/80 text-on-dark transition-colors hover:border-gold hover:bg-brand"
+            >
+              <X aria-hidden="true" className="h-5 w-5" />
+            </button>
+          </div>
+
+          <div
+            onClick={() => setModalVideo(null)}
+            className="relative flex min-h-0 flex-1 w-full items-center justify-center bg-[#040B09]"
+          >
+            <video
+              src={modalVideo.src}
+              controls
+              autoPlay
+              playsInline
+              preload="auto"
+              onClick={(e) => e.stopPropagation()}
+              className="h-full w-full object-contain"
+            />
+          </div>
+
+          <div className="relative z-10 shrink-0 border-t border-gold/20 bg-[#081712]/90 px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-sm sm:px-6 sm:py-3">
+            <p className="text-center text-[13px] leading-relaxed text-on-dark/90 sm:text-left sm:text-[14.5px]">
+              {lang === "hi" ? modalVideo.noteHi : modalVideo.noteEn}
+            </p>
           </div>
         </div>
       )}
