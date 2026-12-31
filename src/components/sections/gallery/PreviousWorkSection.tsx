@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { PREVIOUS_WORK_CONTENT } from "@/lib/gallery-data";
 import type { Lang } from "@/lib/i18n";
 import { PreviousWorkSlider } from "@/components/sections/gallery/PreviousWorkSlider";
@@ -21,30 +23,35 @@ export function PreviousWorkSection({ lang }: PreviousWorkSectionProps) {
       className="scroll-mt-20 border-b border-line bg-canvas py-10 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
-        {/* Clean Minimal Editorial Header */}
-        <div className="mx-auto mb-7 max-w-[720px] text-center sm:mb-9">
-          <div className="flex items-center justify-center gap-3 sm:gap-4">
-            <span
-              aria-hidden="true"
-              className="h-px w-10 bg-gold-bronze/55 sm:w-16"
-            />
-            <LotusEmblem className="h-5 w-7 shrink-0 text-gold-bronze" />
-            <span className="text-[13px] font-bold tracking-wide text-gold-ink sm:text-[14px]">
-              {content.eyebrow}
-            </span>
-            <LotusEmblem className="h-5 w-7 shrink-0 text-gold-bronze" />
-            <span
-              aria-hidden="true"
-              className="h-px w-10 bg-gold-bronze/55 sm:w-16"
-            />
+        {/* Clean Left-Aligned Editorial Header + View All Gallery Link */}
+        <div className="mb-7 flex flex-col gap-4 sm:mb-9 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-[740px] text-left">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <LotusEmblem className="h-5 w-7 shrink-0 text-gold-bronze" />
+              <span className="shrink-0 text-[13px] font-bold tracking-wide text-gold-ink sm:text-[14px]">
+                {content.eyebrow}
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-px w-16 bg-gold-bronze/55 sm:w-28"
+              />
+            </div>
+
+            <h2
+              id="previous-work-heading"
+              className="mt-2 font-heading text-[28px] font-bold leading-snug tracking-tight text-brand sm:text-[36px] lg:text-[40px]"
+            >
+              {content.heading}
+            </h2>
           </div>
 
-          <h2
-            id="previous-work-heading"
-            className="mt-2.5 font-heading text-[28px] font-bold leading-snug tracking-tight text-brand sm:text-[36px] lg:text-[40px]"
+          <Link
+            href="/gallery"
+            className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-xl border border-gold-bronze/70 bg-surface px-4 py-2 text-[13.5px] font-semibold text-brand transition-colors hover:border-brand hover:bg-brand hover:text-on-dark"
           >
-            {content.heading}
-          </h2>
+            <span>{content.viewAllLabel}</span>
+            <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </Link>
         </div>
 
         <PreviousWorkSlider content={content} />

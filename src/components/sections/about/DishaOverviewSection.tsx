@@ -10,6 +10,8 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 interface DishaOverviewSectionProps {
   lang: Lang;
+  /** Renders expanded devotional bio and detailed Katha descriptions on /about. */
+  detailed?: boolean;
 }
 
 /**
@@ -17,7 +19,10 @@ interface DishaOverviewSectionProps {
  * - Mobile: Left-aligned header -> Compact portrait -> Left-aligned summary, Katha links & CTAs
  * - Desktop: Alternating compact left arched portrait beside header + summary column
  */
-export function DishaOverviewSection({ lang }: DishaOverviewSectionProps) {
+export function DishaOverviewSection({
+  lang,
+  detailed = false,
+}: DishaOverviewSectionProps) {
   const copy = DISHA_KATHA_CONTENT[lang];
   const whatsappHref = buildWhatsAppUrl(
     CONTACT_NUMBERS.whatsappDigits,
@@ -87,7 +92,7 @@ export function DishaOverviewSection({ lang }: DishaOverviewSectionProps) {
           {/* 3. Summary, Katha Links & Action Buttons (Left-aligned) */}
           <div className="text-left md:col-start-2 md:row-start-2 md:self-start">
             <p className="max-w-[700px] text-[15px] leading-[1.75] text-ink/90 sm:text-[16px]">
-              {copy.overview}
+              {detailed ? copy.detailedBio : copy.overview}
             </p>
 
             {/* Clean Editorial Katha Links with Gold Diamond Separators */}
@@ -135,6 +140,34 @@ export function DishaOverviewSection({ lang }: DishaOverviewSectionProps) {
             </div>
           </div>
         </div>
+
+        {/* Expanded Katha Details Ledger (Shown only on /about page) */}
+        {detailed && (
+          <div className="mt-10 border-t border-gold-bronze/30 pt-7">
+            <h3 className="font-heading text-[20px] font-bold text-brand sm:text-[23px]">
+              {copy.detailedListHeading}
+            </h3>
+
+            <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+              {copy.kathas.map((katha) => (
+                <li
+                  key={katha.id}
+                  className="border-b border-gold-bronze/25 pb-3.5"
+                >
+                  <Link
+                    href="/katha"
+                    className="font-heading text-[16.5px] font-bold text-brand transition-colors hover:text-gold-ink"
+                  >
+                    {katha.title}
+                  </Link>
+                  <p className="mt-1 text-[13.5px] leading-relaxed text-muted">
+                    {katha.shortDesc}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

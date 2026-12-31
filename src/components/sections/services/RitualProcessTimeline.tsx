@@ -101,7 +101,7 @@ export function RitualProcessTimeline({
                     aria-label={`${step.number} ${step.title}`}
                     aria-expanded={isActive}
                     onClick={() => toggleStep(index)}
-                    className={`relative z-10 mt-2.5 flex items-center justify-center rounded-full transition-all duration-200 ${
+                    className={`relative z-10 mt-2.5 flex items-center justify-center rounded-full transition-[background-color,border-color,box-shadow] duration-200 ${
                       isActive
                         ? "h-7 w-7 border-2 border-brand bg-canvas ring-4 ring-gold/30"
                         : "h-6 w-6 border border-gold-bronze/45 bg-surface hover:border-brand/60"
@@ -196,7 +196,7 @@ export function RitualProcessTimeline({
                   type="button"
                   tabIndex={-1}
                   onClick={() => toggleStep(index)}
-                  className={`rounded-full transition-all duration-300 ${
+                  className={`rounded-full transition-[height,background-color] duration-300 ${
                     isActive
                       ? "h-6 w-1.5 bg-brand"
                       : "h-1.5 w-1.5 bg-gold-bronze/45 hover:bg-gold-bronze"

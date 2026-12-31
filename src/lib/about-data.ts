@@ -19,6 +19,9 @@ export interface AboutContent {
   whatsappMsg: string;
   portraitLocation: string;
   portraitAlt: string;
+  detailedFactsTitle: string;
+  detailedFacts: readonly { label: string; value: string }[];
+  detailedNote: string;
 }
 
 export const ABOUT_CONTENT: Record<Lang, AboutContent> = {
@@ -59,6 +62,15 @@ export const ABOUT_CONTENT: Record<Lang, AboutContent> = {
     portraitLocation: "माँ बगलामुखी सिद्धपीठ, नलखेड़ा",
     portraitAlt:
       "आचार्य वशिष्ठ संजयनिवास तिवारी जी — ज्योतिषाचार्य एवं भागवताचार्य, पारंपरिक पगड़ी और अंगवस्त्र में",
+    detailedFactsTitle: "परंपरा, अनुभव एवं प्रमुख कार्यक्षेत्र",
+    detailedFacts: [
+      { label: "वैदिक अनुभव", value: "25+ वर्षों से सतत शास्त्रोक्त सेवा" },
+      { label: "संस्था", value: "श्री मातेश्वरी जनकल्याण ज्योतिष एवं वास्तु" },
+      { label: "मुख्य केंद्र", value: "56 दरवाजा, पिड़ावा (झालावाड़, राज.) 326034" },
+      { label: "सिद्धपीठ सेवा", value: "माँ बगलामुखी सिद्धपीठ, नलखेड़ा (म.प्र.)" },
+    ],
+    detailedNote:
+      "हस्तलिखित जन्मपत्रिका, वर-कन्या मिलान, मिर्ची हवन व सिद्ध यंत्र, महामृत्युंजय एवं नवचंडी अनुष्ठान, रुद्राभिषेक, मंगल भात पूजा, वास्तु नक्शा समाधान, नवीन मंदिर देव स्थापना तथा संगीतमय फेरे — प्रत्येक अनुष्ठान श्रद्धा और पूर्ण वैदिक विधि से सम्पन्न कराया जाता है।",
   },
   en: {
     eyebrow: "About",
@@ -97,5 +109,14 @@ export const ABOUT_CONTENT: Record<Lang, AboutContent> = {
     portraitLocation: "Maa Baglamukhi Siddhpeeth, Nalkheda",
     portraitAlt:
       "Acharya Vashishth Sanjayniwas Tiwari Ji — Jyotishacharya and Bhagwatacharya in traditional turban and shawl",
+    detailedFactsTitle: "Lineage, Experience & Core Practice",
+    detailedFacts: [
+      { label: "Vedic Experience", value: "25+ Years of Shastric Service" },
+      { label: "Institution", value: "Shri Mateshwari Jankalyan Jyotish evam Vastu" },
+      { label: "Main Center", value: "56 Darwaza, Pirawa, Jhalawar (Raj.) 326034" },
+      { label: "Siddhpeeth Seva", value: "Maa Baglamukhi Siddhpeeth, Nalkheda (M.P.)" },
+    ],
+    detailedNote:
+      "Handwritten Janampatrika, matchmaking, Mirchi Havan & Siddh Yantra, Mahamrityunjay & Navchandi anushthan, Rudrabhishek, Mangal Bhat puja, Vastu floor planning, temple deity consecration, and musical Sangeetmay Phere — each ritual is conducted faithfully as per Vedic vidhi.",
   },
 };

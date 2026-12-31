@@ -224,6 +224,7 @@ export function RitualPillExplorer({
       : (visibleItems[0]?.id ?? "");
 
   const [selectedId, setSelectedId] = useState(initialSelected);
+  const gridRef = useRef<HTMLDivElement>(null);
   const detailRef = useRef<HTMLDivElement>(null);
 
   const activeItem =
@@ -234,18 +235,34 @@ export function RitualPillExplorer({
     setSelectedId(tab.items[0]?.id ?? "");
   }
 
+  function prefersReducedMotion() {
+    return (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
   function handleSelect(id: string) {
     setSelectedId(id);
-    if (
-      typeof window !== "undefined" &&
-      window.innerWidth < 768 &&
-      detailRef.current
-    ) {
-      detailRef.current.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-      });
-    }
+    const behavior: ScrollBehavior = prefersReducedMotion() ? "auto" : "smooth";
+    // Defer slightly so React commits the newly selected ritual content before scrolling
+    window.requestAnimationFrame(() => {
+      if (detailRef.current) {
+        detailRef.current.scrollIntoView({
+          behavior,
+          block: "start",
+        });
+        detailRef.current.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  function scrollBackToGrid() {
+    const behavior: ScrollBehavior = prefersReducedMotion() ? "auto" : "smooth";
+    gridRef.current?.scrollIntoView({
+      behavior,
+      block: "start",
+    });
   }
 
   if (!activeItem) return null;
@@ -301,7 +318,10 @@ export function RitualPillExplorer({
       )}
 
       {/* Pill-Card Grid: 2 columns on mobile/tablet, 3 on wide desktop */}
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 xl:grid-cols-3">
+      <div
+        ref={gridRef}
+        className="grid scroll-mt-24 grid-cols-2 gap-2.5 sm:gap-3.5 xl:grid-cols-3"
+      >
         {visibleItems.map((item) => {
           const isSelected = item.id === activeItem.id;
 
@@ -311,7 +331,7 @@ export function RitualPillExplorer({
               type="button"
               aria-pressed={isSelected}
               onClick={() => handleSelect(item.id)}
-              className={`group flex w-full items-center gap-2 rounded-full border px-2 py-2 text-left transition-all duration-200 sm:gap-3.5 sm:px-3.5 sm:py-3 ${
+              className={`group flex w-full items-center gap-2 rounded-full border px-2 py-2 text-left transition-[background-color,border-color,color,box-shadow] duration-200 sm:gap-3.5 sm:px-3.5 sm:py-3 ${
                 isForest
                   ? isSelected
                     ? "border-gold bg-gradient-gold text-brand-deep shadow-lg"
@@ -339,7 +359,7 @@ export function RitualPillExplorer({
               {/* Middle Title & Subtitle */}
               <span className="min-w-0 flex-1">
                 <span
-                  className={`block truncate font-heading text-[12.5px] font-bold leading-snug min-[400px]:text-[13px] sm:text-[15.5px] ${
+                  className={`block truncate font-heading text-[12.5px] font-bold leading-snug min-[400px]:text-[13px] sm:whitespace-normal sm:line-clamp-2 sm:text-[14.5px] lg:text-[15px] ${
                     isForest
                       ? isSelected
                         ? "text-brand-deep"
@@ -393,33 +413,50 @@ export function RitualPillExplorer({
       {/* Editorial Open Detail Folio with Interactive Step-by-Step Timeline */}
       <div
         ref={detailRef}
+        tabIndex={-1}
         aria-live="polite"
-        className={`mt-6 scroll-mt-24 rounded-2xl border p-5 shadow-soft sm:mt-8 sm:p-7 lg:p-9 ${
+        className={`mt-6 scroll-mt-24 rounded-2xl border p-5 shadow-soft outline-none focus-visible:ring-2 focus-visible:ring-gold sm:mt-8 sm:p-7 lg:p-9 ${
           isForest
             ? "border-gold/55 bg-canvas text-ink"
             : "border-gold-bronze/40 bg-canvas text-ink"
         }`}
       >
-        {/* Clean Editorial Header (Gold Eyebrow + Forest Title + Intro Paragraph) */}
-        <div className="max-w-[760px]">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="text-[13px] font-bold tracking-wide text-gold-ink sm:text-[13.5px]">
-              {activeItem.subtitle}
-            </span>
-            {activeItem.featured && featuredBadge && (
-              <span className="rounded-full border border-gold-bronze/40 bg-surface-alt px-2.5 py-0.5 text-[11px] font-bold text-brand">
-                {featuredBadge}
+        {/* Clean Editorial Header (Gold Eyebrow + Forest Title + Back-to-options button) */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="max-w-[760px]">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="text-[13px] font-bold tracking-wide text-gold-ink sm:text-[13.5px]">
+                {activeItem.subtitle}
               </span>
-            )}
+              {activeItem.featured && featuredBadge && (
+                <span className="rounded-full border border-gold-bronze/40 bg-surface-alt px-2.5 py-0.5 text-[11px] font-bold text-brand">
+                  {featuredBadge}
+                </span>
+              )}
+            </div>
+
+            <h3 className="mt-1.5 font-heading text-[26px] font-bold leading-tight tracking-tight text-brand sm:text-[32px] lg:text-[36px]">
+              {activeItem.title}
+            </h3>
+
+            <p className="mt-2.5 text-[15px] leading-[1.78] text-ink/90 sm:text-[16px]">
+              {activeItem.description}
+            </p>
           </div>
 
-          <h3 className="mt-1.5 font-heading text-[26px] font-bold leading-tight tracking-tight text-brand sm:text-[32px] lg:text-[36px]">
-            {activeItem.title}
-          </h3>
-
-          <p className="mt-2.5 text-[15px] leading-[1.78] text-ink/90 sm:text-[16px]">
-            {activeItem.description}
-          </p>
+          <button
+            type="button"
+            onClick={scrollBackToGrid}
+            className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 self-start rounded-full border border-gold-bronze/45 bg-surface px-3.5 text-[12.5px] font-semibold text-brand transition-colors hover:border-brand hover:bg-surface-alt"
+          >
+            <ArrowDown
+              aria-hidden="true"
+              className="h-3.5 w-3.5 rotate-180"
+            />
+            <span>
+              {lang === "hi" ? "अन्य विकल्प देखें" : "All options"}
+            </span>
+          </button>
         </div>
 
         {/* Interactive Vertical Step Timeline + Right Rail Controls */}

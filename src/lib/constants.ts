@@ -90,8 +90,8 @@ export const NAV_ITEMS: NavItem[] = [
     hasDropdown: true,
   },
   { href: "/katha", labelHi: "कथा", labelEn: "Katha" },
-  { href: "/#gallery", labelHi: "गैलरी", labelEn: "Gallery" },
-  { href: "/#contact", labelHi: "संपर्क", labelEn: "Contact" },
+  { href: "/gallery", labelHi: "गैलरी", labelEn: "Gallery" },
+  { href: "/contact", labelHi: "संपर्क", labelEn: "Contact" },
 ];
 
 export const HAVAN_SUBMENU_ITEMS = [
@@ -106,7 +106,7 @@ export const HAVAN_SUBMENU_ITEMS = [
     labelEn: "Das Mahavidya Sadhana",
   },
   {
-    href: "/#contact",
+    href: "/contact#booking",
     labelHi: "संकल्प बुकिंग हेतु संपर्क",
     labelEn: "Book Sankalp Ritual",
   },

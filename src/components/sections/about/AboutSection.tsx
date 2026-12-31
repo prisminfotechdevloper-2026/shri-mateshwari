@@ -20,6 +20,8 @@ interface AboutSectionProps {
   lang: Lang;
   /** Renders semantic <h1> on the dedicated /about route and <h2> when embedded on /. */
   asPage?: boolean;
+  /** Shows expanded lineage, institution & service scope details on /about. */
+  detailed?: boolean;
 }
 
 function HighlightIcon({ id }: { id: AboutHighlight["id"] }) {
@@ -39,7 +41,11 @@ function HighlightIcon({ id }: { id: AboutHighlight["id"] }) {
  * detailed introduction, lineage, 3 core Vedic highlights, arched portrait nameplate,
  * and the Das Mahavidya sage band below.
  */
-export function AboutSection({ lang, asPage = false }: AboutSectionProps) {
+export function AboutSection({
+  lang,
+  asPage = false,
+  detailed = false,
+}: AboutSectionProps) {
   const copy = ABOUT_CONTENT[lang];
   const HeadingTag = asPage ? "h1" : "h2";
   const whatsappHref = buildWhatsAppUrl(
@@ -201,7 +207,7 @@ export function AboutSection({ lang, asPage = false }: AboutSectionProps) {
             {/* Action Buttons Row */}
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <Link
-                href="/#contact"
+                href="/contact#booking"
                 className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-brand px-7 py-3 text-[15.5px] font-semibold text-on-primary shadow-sm transition-colors hover:bg-brand-hover"
               >
                 <span>{copy.primaryCta}</span>
@@ -220,6 +226,35 @@ export function AboutSection({ lang, asPage = false }: AboutSectionProps) {
             </div>
           </div>
         </div>
+
+        {/* Expanded Editorial Details Band (Shown only on /about page) */}
+        {detailed && (
+          <div className="mt-10 border-t border-gold-bronze/35 pt-8 sm:mt-12">
+            <h3 className="font-heading text-[21px] font-bold text-brand sm:text-[24px]">
+              {copy.detailedFactsTitle}
+            </h3>
+
+            <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {copy.detailedFacts.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="border-l-2 border-gold-bronze bg-surface-alt/45 px-4 py-3.5"
+                >
+                  <dt className="text-[12px] font-bold tracking-wide text-gold-ink uppercase">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1 font-heading text-[15.5px] font-bold leading-snug text-brand-deep">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <p className="mt-5 max-w-[920px] text-[15px] leading-[1.78] text-ink/90 sm:text-[16px]">
+              {copy.detailedNote}
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

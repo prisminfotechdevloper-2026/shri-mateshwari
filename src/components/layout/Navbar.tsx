@@ -182,7 +182,7 @@ export function Navbar({ lang }: NavbarProps) {
           <LanguageToggle lang={lang} />
 
           <Link
-            href="/#contact"
+            href="/contact#booking"
             className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-[14px] font-semibold text-on-primary shadow-sm transition-colors hover:bg-brand-hover whitespace-nowrap"
           >
             <Calendar aria-hidden="true" className="h-4 w-4 shrink-0" />

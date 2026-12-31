@@ -47,31 +47,26 @@ export function ServicesSection({
         <CornerLotusWatermark className="pointer-events-none absolute -bottom-4 -right-8 hidden h-36 w-56 text-gold/10 sm:block" />
 
         <div className="relative z-10 mx-auto max-w-[1280px] px-3.5 sm:px-8 lg:px-12">
-          <div className="mx-auto max-w-[780px] text-center">
-            <div className="flex items-center justify-center gap-3">
-              <span
-                aria-hidden="true"
-                className="h-px w-10 bg-gold-light/40 sm:w-16"
-              />
-              <LotusEmblem className="h-6 w-8 shrink-0 text-gold" />
-              <span className="text-[13px] font-bold tracking-wide text-gold-light sm:text-[14px]">
+          <div className="max-w-[780px] text-left">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <LotusEmblem className="h-5 w-7 shrink-0 text-gold" />
+              <span className="shrink-0 text-[13px] font-bold tracking-wide text-gold-light sm:text-[14px]">
                 {copy.mahavidya.eyebrow}
               </span>
-              <LotusEmblem className="h-6 w-8 shrink-0 text-gold" />
               <span
                 aria-hidden="true"
-                className="h-px w-10 bg-gold-light/40 sm:w-16"
+                className="h-px w-16 bg-gold-light/40 sm:w-28"
               />
             </div>
 
             <HeadingTag
               id="services-heading"
-              className="mt-2.5 font-heading text-[28px] font-bold leading-snug tracking-tight text-on-dark sm:text-[36px] lg:text-[40px]"
+              className="mt-2 font-heading text-[28px] font-bold leading-snug tracking-tight text-on-dark sm:text-[36px] lg:text-[40px]"
             >
               {copy.mahavidya.heading}
             </HeadingTag>
 
-            <p className="mx-auto mt-2.5 max-w-[680px] text-[15px] leading-[1.7] text-on-dark/85 sm:text-[16px]">
+            <p className="mt-2.5 max-w-[680px] text-[15px] leading-[1.7] text-on-dark/85 sm:text-[16px]">
               {copy.mahavidya.subtitle}
             </p>
           </div>
@@ -127,10 +122,16 @@ export function ServicesSection({
       {/* Part C: 05. Categories of Havan & Anushthan + Closing Note */}
       <div className="border-b border-line bg-surface-alt/45 py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-          <div className="text-center">
-            <span className="font-ui text-[12px] font-bold tracking-[0.18em] text-gold-ink">
-              {copy.categories.number}
-            </span>
+          <div className="text-left">
+            <div className="flex items-center gap-2.5">
+              <span className="font-ui text-[12px] font-bold tracking-[0.18em] text-gold-ink">
+                {copy.categories.number}
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-px w-14 bg-gold-bronze/55 sm:w-20"
+              />
+            </div>
             <h3 className="mt-1.5 font-heading text-[25px] font-bold leading-snug text-brand sm:text-[32px]">
               {copy.categories.heading}
             </h3>
@@ -208,8 +209,8 @@ export function ServicesSection({
 
           {/* Sacred Havan Herbs & Offerings Editorial Grid */}
           <div className="mt-9 border-y border-gold-bronze/35 py-7 sm:mt-10 sm:py-8">
-            <div className="mx-auto max-w-[720px] text-center">
-              <div className="flex items-center justify-center gap-2.5">
+            <div className="max-w-[740px] text-left">
+              <div className="flex items-center gap-2.5">
                 <Leaf
                   aria-hidden="true"
                   className="h-5 w-5 shrink-0 text-gold-ink"
@@ -225,7 +226,7 @@ export function ServicesSection({
 
             <ul
               aria-label={copy.categories.herbsHeading}
-              className="mx-auto mt-6 grid max-w-[1040px] grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6"
+              className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6"
             >
               {copy.categories.herbs.map((herb) => (
                 <li
@@ -252,7 +253,7 @@ export function ServicesSection({
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
             <Link
-              href="/#contact"
+              href="/contact#booking"
               className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-brand px-7 py-3 text-[15px] font-semibold text-on-primary shadow-sm transition-colors hover:bg-brand-hover"
             >
               <span>{copy.primaryCta}</span>

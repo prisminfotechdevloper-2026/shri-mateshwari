@@ -9,6 +9,7 @@ import { getLang } from "@/lib/i18n";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import { SITE_URL } from "@/lib/constants";
 
 const notoSerifDevanagari = Noto_Serif_Devanagari({
   subsets: ["devanagari", "latin"],
@@ -38,12 +39,45 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "पंडित संजयनिवास तिवारी | वैदिक पूजा, हवन एवं अनुष्ठान",
+    default: "पंडित संजयनिवास तिवारी | माँ बगलामुखी हवन, पूजा एवं कथा",
     template: "%s | पंडित संजयनिवास तिवारी",
   },
   description:
-    "पंडित संजयनिवास तिवारी — वैदिक पूजा, हवन, अनुष्ठान, कुंडली परामर्श एवं संगीतमय श्रीमद्भागवत कथा।",
+    "आचार्य वशिष्ठ संजयनिवास तिवारी जी (25+ वर्ष अनुभव) — माँ बगलामुखी सिद्धपीठ, नलखेड़ा एवं श्री मातेश्वरी जनकल्याण ज्योतिष एवं वास्तु, पिड़ावा (झालावाड़)। वैदिक हवन, मिर्ची हवन, दस महाविद्या पूजन, हस्तलिखित जन्मपत्रिका, वास्तु एवं संगीतमय कथा।",
+  keywords: [
+    "Pandit Sanjayniwas Tiwari",
+    "Acharya Vashishth Sanjayniwas Tiwari",
+    "Maa Baglamukhi Havan Nalkheda",
+    "Baglamukhi Pandit Nalkheda",
+    "Mirchi Havan Nalkheda",
+    "Das Mahavidya Pujan Nalkheda",
+    "Pirawa Jhalawar Pandit",
+    "Shri Mateshwari Jankalyan Jyotish evam Vastu",
+    "Disha Tiwari Shastri Katha",
+    "Shrimad Bhagwat Katha",
+    "माँ बगलामुखी हवन नलखेड़ा",
+    "पंडित संजयनिवास तिवारी",
+    "पिड़ावा झालावाड़ ज्योतिष",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "hi_IN",
+    url: SITE_URL,
+    siteName: "पंडित संजयनिवास तिवारी",
+    title: "पंडित संजयनिवास तिवारी | माँ बगलामुखी हवन, पूजा एवं कथा",
+    description:
+      "माँ बगलामुखी सिद्धपीठ, नलखेड़ा एवं पिड़ावा (झालावाड़) — 25+ वर्षों से शास्त्रोक्त वैदिक हवन, पूजा, दस महाविद्या साधना एवं संगीतमय कथा।",
+    images: [{ url: "/images/og-share.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "पंडित संजयनिवास तिवारी | माँ बगलामुखी हवन, पूजा एवं कथा",
+    description:
+      "माँ बगलामुखी सिद्धपीठ, नलखेड़ा एवं पिड़ावा — वैदिक हवन, पूजा, अनुष्ठान एवं संगीतमय कथा।",
+    images: ["/images/og-share.jpg"],
+  },
   icons: {
     icon: [
       { url: "/icon.png", type: "image/png" },

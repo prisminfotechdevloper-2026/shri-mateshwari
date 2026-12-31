@@ -254,7 +254,7 @@ export function PreviousWorkSlider({ content }: PreviousWorkSliderProps) {
                 aria-pressed={isCurrent}
                 aria-label={item.title}
                 onClick={() => scrollToIndex(idx)}
-                className={`h-2 rounded-full transition-all duration-300 ${
+                className={`h-2 rounded-full transition-[width,background-color] duration-300 ${
                   isCurrent
                     ? "w-6 bg-brand"
                     : "w-2 bg-gold-bronze/40 hover:bg-gold-bronze"

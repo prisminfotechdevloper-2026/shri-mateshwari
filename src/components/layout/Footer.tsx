@@ -27,7 +27,8 @@ const FOOTER_COPY = {
       { href: "/havan-puja", label: "हवन व पूजा" },
       { href: "/#mahavidya", label: "दस महाविद्या" },
       { href: "/katha", label: "कथा" },
-      { href: "/#gallery", label: "गैलरी" },
+      { href: "/gallery", label: "गैलरी" },
+      { href: "/contact", label: "संपर्क" },
     ],
     services: [
       { href: "/havan-puja", label: "माँ बगलामुखी विशेष हवन" },
@@ -52,7 +53,8 @@ const FOOTER_COPY = {
       { href: "/havan-puja", label: "Havan & Puja" },
       { href: "/#mahavidya", label: "Das Mahavidya" },
       { href: "/katha", label: "Katha" },
-      { href: "/#gallery", label: "Gallery" },
+      { href: "/gallery", label: "Gallery" },
+      { href: "/contact", label: "Contact" },
     ],
     services: [
       { href: "/havan-puja", label: "Maa Baglamukhi Special Havan" },

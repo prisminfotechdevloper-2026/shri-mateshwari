@@ -21,6 +21,14 @@ export function HeroBackgroundSlider({
   intervalMs = 5000,
 }: HeroBackgroundSliderProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [loadSecondary, setLoadSecondary] = useState(false);
+
+  // Defer secondary slides until after initial paint so Slide 0 owns 100% of LCP bandwidth
+  useEffect(() => {
+    if (slides.length <= 1) return;
+    const id = window.setTimeout(() => setLoadSecondary(true), 800);
+    return () => window.clearTimeout(id);
+  }, [slides.length]);
 
   useEffect(() => {
     if (slides.length <= 1) return;
@@ -32,6 +40,7 @@ export function HeroBackgroundSlider({
     }
 
     const timer = window.setInterval(() => {
+      setLoadSecondary(true);
       setActiveIndex((prev) => (prev + 1) % slides.length);
     }, intervalMs);
 
@@ -46,6 +55,7 @@ export function HeroBackgroundSlider({
         className="pointer-events-none absolute inset-0 hidden select-none lg:block"
       >
         {slides.map((slide, index) => {
+          if (index > 0 && !loadSecondary && activeIndex !== index) return null;
           const isActive = index === activeIndex;
           return (
             <div
@@ -59,8 +69,8 @@ export function HeroBackgroundSlider({
                 alt={lang === "hi" ? slide.altHi : slide.altEn}
                 fill
                 priority={index === 0}
-                loading="eager"
-                quality={90}
+                loading={index === 0 ? "eager" : "lazy"}
+                quality={85}
                 sizes="100vw"
                 className="object-cover object-right-top"
               />
@@ -76,6 +86,7 @@ export function HeroBackgroundSlider({
         className="pointer-events-none absolute inset-0 select-none lg:hidden"
       >
         {slides.map((slide, index) => {
+          if (index > 0 && !loadSecondary && activeIndex !== index) return null;
           const isActive = index === activeIndex;
           return (
             <div
@@ -89,8 +100,8 @@ export function HeroBackgroundSlider({
                 alt={lang === "hi" ? slide.altHi : slide.altEn}
                 fill
                 priority={index === 0}
-                loading="eager"
-                quality={92}
+                loading={index === 0 ? "eager" : "lazy"}
+                quality={85}
                 sizes="100vw"
                 className={`object-cover ${slide.mobileObjectClass}`}
               />
@@ -121,7 +132,7 @@ export function HeroBackgroundSlider({
                     : `Show slide ${index + 1}`
                 }
                 onClick={() => setActiveIndex(index)}
-                className={`h-2 rounded-full transition-all duration-300 ${
+                className={`h-2 rounded-full transition-[width,background-color] duration-300 ${
                   isActive
                     ? "w-6 bg-brand shadow-xs"
                     : "w-2 bg-brand/30 hover:bg-brand/55"

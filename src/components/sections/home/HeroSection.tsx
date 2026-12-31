@@ -126,7 +126,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
           {/* Dual CTAs: Stacked on narrow mobile like mockup, horizontal on desktop */}
           <div className="mt-4 sm:mt-6 lg:mt-7 flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3.5">
             <Link
-              href="/#contact"
+              href="/contact#booking"
               className="inline-flex min-h-11 lg:min-h-12 items-center justify-center gap-2 lg:gap-2.5 rounded-xl bg-brand px-5 py-2.5 lg:px-6 lg:py-3 text-[14.5px] lg:text-[15px] font-semibold text-on-primary shadow-sm transition-colors hover:bg-brand-hover whitespace-nowrap"
             >
               <span>{copy.primaryCta}</span>
