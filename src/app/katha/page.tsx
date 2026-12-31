@@ -77,7 +77,7 @@ export default async function KathaPage() {
         aria-labelledby="seven-day-heading"
         className="border-y border-line bg-surface-alt/50 py-10 sm:py-12 lg:py-14"
       >
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
           <div className="mb-7 max-w-[760px] text-left sm:mb-8">
             <div className="flex items-center gap-2.5">
               <LotusEmblem className="h-5 w-7 shrink-0 text-gold-bronze" />
@@ -145,7 +145,7 @@ export default async function KathaPage() {
       </section>
 
       {/* 4. Core Teachings & Organizer Preparation Checklist */}
-      <section className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-14">
+      <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-14">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Core Teachings */}
           <div className="lg:col-span-6">
@@ -216,7 +216,7 @@ export default async function KathaPage() {
 
       {/* 5. Related Real Routes Strip */}
       <section className="border-t border-line bg-surface-alt/40 py-10 sm:py-12">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
           <h2 className="font-heading text-[22px] font-bold text-brand sm:text-[26px]">
             {copy.related.heading}
           </h2>

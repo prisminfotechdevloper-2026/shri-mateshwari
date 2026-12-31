@@ -89,14 +89,14 @@ export function Footer({ lang }: FooterProps) {
       <CornerLotusWatermark className="pointer-events-none absolute -bottom-4 -left-8 hidden h-40 w-60 text-gold/[0.06] sm:block" />
       <CornerLotusWatermark className="pointer-events-none absolute -bottom-4 -right-8 hidden h-40 w-60 text-gold/[0.06] sm:block" />
 
-      {/* Main 4-Column Footer Grid */}
-      <div className="relative z-10 mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-          {/* Column 1: Brand & Sanstha Identity */}
-          <div className="lg:col-span-4">
+      {/* Main Footer Grid: Balanced 2-col layout on mobile, 4-col editorial row on desktop */}
+      <div className="relative z-10 mx-auto max-w-[1280px] px-4 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:gap-x-8 sm:gap-y-7 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-0">
+          {/* Column 1: Brand & Sanstha Identity (full-width header block on mobile) */}
+          <div className="col-span-2 border-b border-gold/15 pb-5 lg:col-span-4 lg:border-b-0 lg:pb-0">
             <Link
               href="/"
-              className="inline-flex items-center gap-3"
+              className="inline-flex items-center gap-2.5 sm:gap-3"
               aria-label={brand.name}
             >
               <Image
@@ -104,42 +104,42 @@ export function Footer({ lang }: FooterProps) {
                 alt=""
                 width={42}
                 height={46}
-                className="h-11 w-auto shrink-0"
+                className="h-10 w-auto shrink-0 sm:h-11"
               />
-              <span aria-hidden="true" className="h-9 w-px bg-gold/35" />
-              <span>
-                <span className="block font-heading text-[20px] font-bold leading-tight text-on-dark">
+              <span aria-hidden="true" className="h-8 w-px bg-gold/35 sm:h-9" />
+              <span className="min-w-0">
+                <span className="block font-heading text-[18px] font-bold leading-tight text-on-dark sm:text-[20px]">
                   {brand.name}
                 </span>
-                <span className="block text-[10.5px] font-semibold tracking-wider text-gold-light uppercase">
+                <span className="block text-[10px] font-semibold tracking-wider text-gold-light uppercase sm:text-[10.5px]">
                   {brand.descriptor}
                 </span>
               </span>
             </Link>
 
-            <p className="mt-4 font-heading text-[14.5px] font-semibold text-gold-light">
+            <p className="mt-3 font-heading text-[14px] font-semibold text-gold-light sm:mt-4 sm:text-[14.5px]">
               {sanstha.name}
             </p>
-            <p className="mt-2 max-w-[340px] text-[14px] leading-[1.7] text-on-dark/75">
+            <p className="mt-1.5 max-w-[460px] text-[13.5px] leading-[1.6] text-on-dark/75 sm:mt-2 sm:max-w-[340px] sm:text-[14px] sm:leading-[1.7]">
               {copy.tagline}
             </p>
           </div>
 
-          {/* Column 2: Quick Navigation */}
-          <div className="lg:col-span-2">
-            <h3 className="font-heading text-[16.5px] font-bold text-gold-light">
+          {/* Column 2: Quick Navigation (left half on mobile) */}
+          <div className="col-span-1 min-w-0 lg:col-span-2">
+            <h3 className="font-heading text-[15.5px] font-bold text-gold-light sm:text-[16.5px]">
               {copy.quickLinksTitle}
             </h3>
             <span
               aria-hidden="true"
-              className="mt-2 block h-px w-10 bg-gold/50"
+              className="mt-1.5 block h-px w-8 bg-gold/50 sm:mt-2 sm:w-10"
             />
-            <ul className="mt-4 space-y-2.5 text-[14px]">
+            <ul className="mt-3 space-y-2 text-[13.5px] leading-snug sm:mt-4 sm:space-y-2.5 sm:text-[14px]">
               {copy.quickLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-on-dark/80 transition-colors hover:text-gold-light"
+                    className="inline-block py-0.5 text-on-dark/80 transition-colors hover:text-gold-light"
                   >
                     {link.label}
                   </Link>
@@ -148,21 +148,21 @@ export function Footer({ lang }: FooterProps) {
             </ul>
           </div>
 
-          {/* Column 3: Major Services */}
-          <div className="lg:col-span-3">
-            <h3 className="font-heading text-[16.5px] font-bold text-gold-light">
+          {/* Column 3: Major Services (right half on mobile) */}
+          <div className="col-span-1 min-w-0 lg:col-span-3">
+            <h3 className="font-heading text-[15.5px] font-bold text-gold-light sm:text-[16.5px]">
               {copy.servicesTitle}
             </h3>
             <span
               aria-hidden="true"
-              className="mt-2 block h-px w-10 bg-gold/50"
+              className="mt-1.5 block h-px w-8 bg-gold/50 sm:mt-2 sm:w-10"
             />
-            <ul className="mt-4 space-y-2.5 text-[14px]">
+            <ul className="mt-3 space-y-2 text-[13.5px] leading-snug sm:mt-4 sm:space-y-2.5 sm:text-[14px]">
               {copy.services.map((service) => (
                 <li key={service.label}>
                   <Link
                     href={service.href}
-                    className="text-on-dark/80 transition-colors hover:text-gold-light"
+                    className="inline-block py-0.5 text-on-dark/80 transition-colors hover:text-gold-light"
                   >
                     {service.label}
                   </Link>
@@ -171,31 +171,31 @@ export function Footer({ lang }: FooterProps) {
             </ul>
           </div>
 
-          {/* Column 4: Verified Contact & Locations */}
-          <div className="lg:col-span-3">
-            <h3 className="font-heading text-[16.5px] font-bold text-gold-light">
+          {/* Column 4: Verified Contact & Locations (full-width compact row on mobile) */}
+          <div className="col-span-2 border-t border-gold/15 pt-5 lg:col-span-3 lg:border-t-0 lg:pt-0">
+            <h3 className="font-heading text-[15.5px] font-bold text-gold-light sm:text-[16.5px]">
               {copy.contactTitle}
             </h3>
             <span
               aria-hidden="true"
-              className="mt-2 block h-px w-10 bg-gold/50"
+              className="mt-1.5 block h-px w-8 bg-gold/50 sm:mt-2 sm:w-10"
             />
-            <ul className="mt-4 space-y-3 text-[14px] text-on-dark/85">
-              <li className="flex items-start gap-2.5">
+            <ul className="mt-3 grid grid-cols-1 gap-x-5 gap-y-2.5 text-[13.5px] leading-snug text-on-dark/85 sm:mt-4 sm:grid-cols-2 sm:text-[14px] lg:grid-cols-1 lg:gap-y-3">
+              <li className="flex items-start gap-2.5 sm:col-span-2 lg:col-span-1">
                 <Phone
                   aria-hidden="true"
                   className="mt-0.5 h-4 w-4 shrink-0 text-gold"
                 />
-                <div className="flex flex-col gap-1 tabular-nums">
+                <div className="flex flex-wrap gap-x-4 gap-y-1 tabular-nums lg:flex-col lg:gap-y-1">
                   <a
                     href={`tel:${CONTACT_NUMBERS.primaryTel}`}
-                    className="font-semibold text-on-dark transition-colors hover:text-gold-light"
+                    className="font-semibold text-on-dark transition-colors hover:text-gold-light whitespace-nowrap"
                   >
                     {CONTACT_NUMBERS.primaryDisplay}
                   </a>
                   <a
                     href={`tel:${CONTACT_NUMBERS.secondaryTel}`}
-                    className="font-semibold text-on-dark transition-colors hover:text-gold-light"
+                    className="font-semibold text-on-dark transition-colors hover:text-gold-light whitespace-nowrap"
                   >
                     {CONTACT_NUMBERS.secondaryDisplay}
                   </a>
@@ -221,7 +221,7 @@ export function Footer({ lang }: FooterProps) {
 
       {/* Bottom Copyright & Prism Infotech Solution Attribution */}
       <div className="relative z-10 border-t border-gold/20 bg-[#0A1D17]">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-2 px-5 py-4 text-center text-[12.5px] text-on-dark/75 sm:flex-row sm:px-8 sm:text-left lg:px-12">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-1.5 px-4 py-3.5 text-center text-[12px] leading-relaxed text-on-dark/75 sm:flex-row sm:gap-4 sm:px-8 sm:py-4 sm:text-left sm:text-[12.5px] lg:px-12">
           <p>
             © {year} {copy.rights}
           </p>

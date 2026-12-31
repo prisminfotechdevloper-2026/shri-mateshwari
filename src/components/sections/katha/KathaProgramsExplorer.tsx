@@ -106,16 +106,16 @@ export function KathaProgramsExplorer({
 
               <span
                 aria-hidden="true"
-                className={`hidden h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors min-[390px]:flex sm:h-9 sm:w-9 ${
+                className={`hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors sm:flex sm:h-9 sm:w-9 ${
                   isSelected
                     ? "border-gold/75 text-gold-light"
                     : "border-gold-bronze/55 text-brand group-hover:border-brand"
                 }`}
               >
                 {isSelected ? (
-                  <ArrowDown className="h-3 w-3 sm:h-4 sm:w-4" />
+                  <ArrowDown className="h-4 w-4" />
                 ) : (
-                  <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 )}
               </span>
             </button>
