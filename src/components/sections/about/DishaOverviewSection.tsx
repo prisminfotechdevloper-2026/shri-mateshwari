@@ -81,7 +81,7 @@ export function DishaOverviewSection({
                   src={DISHA_PORTRAIT_IMAGE}
                   alt={copy.portraitAlt}
                   fill
-                  quality={92}
+                  quality={85}
                   sizes="(max-width: 767px) 100vw, 280px"
                   className="object-cover object-center"
                 />

@@ -102,7 +102,7 @@ export function KathaHero({ hero }: KathaHeroProps) {
                   alt=""
                   fill
                   loading={index === 0 ? "eager" : "lazy"}
-                  quality={45}
+                  quality={50}
                   sizes="(min-width: 1024px) 100vw, 1px"
                   className="hidden scale-105 object-cover object-center blur-lg brightness-75 lg:block"
                 />
@@ -113,7 +113,7 @@ export function KathaHero({ hero }: KathaHeroProps) {
                 fill
                 priority={index === 0}
                 loading={index === 0 ? "eager" : "lazy"}
-                quality={88}
+                quality={85}
                 sizes={
                   isPandit
                     ? "(min-width: 1024px) 100vw, 1px"

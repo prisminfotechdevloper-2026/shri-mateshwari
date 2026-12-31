@@ -12,11 +12,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return lang === "hi"
     ? {
         title: "संगीतमय कथा एवं पाठ सेवाएं — दिशा तिवारी शास्त्री",
+        alternates: { canonical: "/katha" },
         description:
           "आचार्य वशिष्ठ संजयनिवास तिवारी जी के मार्गदर्शन में दिशा तिवारी शास्त्री द्वारा श्रीमद्भागवत कथा, पितृ भागवत, शिव महापुराण, श्रीराम कथा, नानी बाई रो मायरो, सत्यनारायण कथा व सुंदरकांड पाठ।",
       }
     : {
         title: "Musical Katha & Paath Services — Disha Tiwari Shastri",
+        alternates: { canonical: "/katha" },
         description:
           "Shrimad Bhagwat Katha, Pitru Bhagwat, Shiv Mahapuran, Shri Ram Katha, Nani Bai Ro Mayro, Satyanarayan Katha & Sundarkand Paath by Disha Tiwari Shastri.",
       };

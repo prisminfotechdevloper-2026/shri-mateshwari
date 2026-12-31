@@ -3,15 +3,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import {
-  ChevronLeft,
-  ChevronRight,
   Film,
   Images,
   Maximize2,
   Play,
-  X,
   ZoomIn,
 } from "lucide-react";
+import {
+  PhotoLightbox,
+  VideoTheaterModal,
+} from "@/components/sections/gallery/GalleryModals";
 import type {
   GalleryPhotoCategory,
   GalleryPhotoItem,
@@ -43,7 +44,6 @@ export function GalleryShowcase({
   const [modalVideo, setModalVideo] = useState<GalleryVideoItem | null>(null);
 
   const inlineVideoRefs = useRef<Map<string, HTMLVideoElement>>(new Map());
-  const touchStartXRef = useRef<number | null>(null);
 
   const filteredPhotos = useMemo(
     () =>
@@ -504,151 +504,29 @@ export function GalleryShowcase({
         </section>
       )}
 
-      {/* Full-Viewport Photo Lightbox (Full height & width with swipe + keyboard nav) */}
       {activePhoto && lightboxIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={lang === "hi" ? activePhoto.titleHi : activePhoto.titleEn}
-          onTouchStart={(e) => {
-            touchStartXRef.current = e.touches[0]?.clientX ?? null;
-          }}
-          onTouchEnd={(e) => {
-            const startX = touchStartXRef.current;
-            const endX = e.changedTouches[0]?.clientX ?? null;
-            touchStartXRef.current = null;
-            if (startX === null || endX === null) return;
-            const delta = endX - startX;
-            if (Math.abs(delta) > 48) {
-              if (delta > 0) showPrevPhoto();
-              else showNextPhoto();
-            }
-          }}
-          className="fixed inset-0 z-[100] flex h-[100dvh] w-screen flex-col bg-[#040B09]"
-        >
-          {/* Floating Compact Top Bar */}
-          <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-gold/20 bg-[#081712]/90 px-4 py-3 backdrop-blur-sm sm:px-6">
-            <div className="min-w-0">
-              <p className="truncate font-heading text-[15.5px] font-bold text-on-dark sm:text-[18px]">
-                {lang === "hi" ? activePhoto.titleHi : activePhoto.titleEn}
-              </p>
-              <p className="text-[11.5px] font-medium tabular-nums text-gold-light sm:text-[12px]">
-                {photoCategoryLabel(activePhoto.category)} •{" "}
-                {lightboxIndex + 1} / {filteredPhotos.length}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setLightboxIndex(null)}
-              aria-label={copy.photoSection.closeLabel}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/45 bg-brand/80 text-on-dark transition-colors hover:border-gold hover:bg-brand"
-            >
-              <X aria-hidden="true" className="h-5 w-5" />
-            </button>
-          </div>
-
-          {/* Edge-to-Edge Full Height & Width Photo Stage */}
-          <div
-            onClick={() => setLightboxIndex(null)}
-            className="relative min-h-0 flex-1 w-full bg-[#040B09]"
-          >
-            <Image
-              src={activePhoto.src}
-              alt={lang === "hi" ? activePhoto.titleHi : activePhoto.titleEn}
-              fill
-              sizes="100vw"
-              priority
-              quality={92}
-              onClick={(e) => e.stopPropagation()}
-              className="h-full w-full object-contain"
-            />
-
-            {filteredPhotos.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    showPrevPhoto();
-                  }}
-                  aria-label={copy.photoSection.prevLabel}
-                  className="absolute left-2 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold/45 bg-[#081712]/75 text-gold-light backdrop-blur-xs transition-colors hover:border-gold hover:bg-brand sm:left-4 sm:h-12 sm:w-12"
-                >
-                  <ChevronLeft aria-hidden="true" className="h-6 w-6" />
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    showNextPhoto();
-                  }}
-                  aria-label={copy.photoSection.nextLabel}
-                  className="absolute right-2 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold/45 bg-[#081712]/75 text-gold-light backdrop-blur-xs transition-colors hover:border-gold hover:bg-brand sm:right-4 sm:h-12 sm:w-12"
-                >
-                  <ChevronRight aria-hidden="true" className="h-6 w-6" />
-                </button>
-              </>
-            )}
-          </div>
-
-          {/* Compact Caption Footer */}
-          <div className="relative z-10 shrink-0 border-t border-gold/20 bg-[#081712]/90 px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-sm sm:px-6 sm:py-3">
-            <p className="text-center text-[13px] leading-relaxed text-on-dark/90 sm:text-left sm:text-[14.5px]">
-              {lang === "hi" ? activePhoto.noteHi : activePhoto.noteEn}
-            </p>
-          </div>
-        </div>
+        <PhotoLightbox
+          lang={lang}
+          photo={activePhoto}
+          index={lightboxIndex}
+          total={filteredPhotos.length}
+          categoryLabel={photoCategoryLabel(activePhoto.category)}
+          closeLabel={copy.photoSection.closeLabel}
+          prevLabel={copy.photoSection.prevLabel}
+          nextLabel={copy.photoSection.nextLabel}
+          onClose={() => setLightboxIndex(null)}
+          onPrev={showPrevPhoto}
+          onNext={showNextPhoto}
+        />
       )}
 
-      {/* Full-Viewport Video Theater Modal (Full height & width) */}
       {modalVideo && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={lang === "hi" ? modalVideo.titleHi : modalVideo.titleEn}
-          className="fixed inset-0 z-[100] flex h-[100dvh] w-screen flex-col bg-[#040B09]"
-        >
-          <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-gold/20 bg-[#081712]/90 px-4 py-3 backdrop-blur-sm sm:px-6">
-            <div className="min-w-0">
-              <p className="truncate font-heading text-[15.5px] font-bold text-on-dark sm:text-[18px]">
-                {lang === "hi" ? modalVideo.titleHi : modalVideo.titleEn}
-              </p>
-              <p className="text-[11.5px] font-medium text-gold-light sm:text-[12px]">
-                {lang === "hi" ? modalVideo.tagHi : modalVideo.tagEn} •{" "}
-                <span className="tabular-nums">{modalVideo.duration}</span>
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setModalVideo(null)}
-              aria-label={copy.videoSection.closeLabel}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/45 bg-brand/80 text-on-dark transition-colors hover:border-gold hover:bg-brand"
-            >
-              <X aria-hidden="true" className="h-5 w-5" />
-            </button>
-          </div>
-
-          <div
-            onClick={() => setModalVideo(null)}
-            className="relative flex min-h-0 flex-1 w-full items-center justify-center bg-[#040B09]"
-          >
-            <video
-              src={modalVideo.src}
-              controls
-              autoPlay
-              playsInline
-              preload="auto"
-              onClick={(e) => e.stopPropagation()}
-              className="h-full w-full object-contain"
-            />
-          </div>
-
-          <div className="relative z-10 shrink-0 border-t border-gold/20 bg-[#081712]/90 px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-sm sm:px-6 sm:py-3">
-            <p className="text-center text-[13px] leading-relaxed text-on-dark/90 sm:text-left sm:text-[14.5px]">
-              {lang === "hi" ? modalVideo.noteHi : modalVideo.noteEn}
-            </p>
-          </div>
-        </div>
+        <VideoTheaterModal
+          lang={lang}
+          video={modalVideo}
+          closeLabel={copy.videoSection.closeLabel}
+          onClose={() => setModalVideo(null)}
+        />
       )}
     </>
   );

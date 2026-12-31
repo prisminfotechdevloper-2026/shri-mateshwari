@@ -19,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return lang === "hi"
     ? {
         title: "फ़ोटो व वीडियो गैलरी — माँ बगलामुखी सिद्धपीठ, हवन एवं कथा",
+        alternates: { canonical: "/gallery" },
         description:
           "माँ बगलामुखी सिद्धपीठ नलखेड़ा के पावन दर्शन, वैदिक हवन-अनुष्ठान, कलश यात्रा और संगीतमय श्रीमद्भागवत कथा की वास्तविक फ़ोटो एवं वीडियो गैलरी।",
         openGraph: {
@@ -27,6 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
       }
     : {
         title: "Photo & Video Gallery — Maa Baglamukhi, Havan & Katha",
+        alternates: { canonical: "/gallery" },
         description:
           "Explore authentic photos and videos of Maa Baglamukhi Siddhpeeth Nalkheda darshan, Vedic havan anushthan, Kalash yatras, and musical Shrimad Bhagwat Katha events.",
         openGraph: {
@@ -56,7 +58,7 @@ export default async function GalleryPage() {
           alt={copy.heading}
           fill
           priority
-          quality={90}
+          quality={85}
           sizes="100vw"
           className="object-cover object-center"
         />

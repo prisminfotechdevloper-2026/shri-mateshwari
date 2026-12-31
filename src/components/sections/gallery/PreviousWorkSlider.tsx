@@ -174,7 +174,7 @@ export function PreviousWorkSlider({ content }: PreviousWorkSliderProps) {
                   src={item.src}
                   alt={item.title}
                   fill
-                  quality={90}
+                  quality={75}
                   sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
                   className={
                     item.fit === "cover"

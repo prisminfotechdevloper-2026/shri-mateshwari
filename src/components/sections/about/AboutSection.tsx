@@ -121,7 +121,7 @@ export function AboutSection({
                     alt={copy.portraitAlt}
                     fill
                     priority={asPage}
-                    quality={92}
+                    quality={85}
                     sizes="(max-width: 1023px) 390px, 400px"
                     className="object-cover object-top"
                   />

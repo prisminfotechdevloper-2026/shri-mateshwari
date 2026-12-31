@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Noto_Sans_Devanagari,
   Noto_Serif_Devanagari,
   Plus_Jakarta_Sans,
 } from "next/font/google";
@@ -12,16 +11,9 @@ import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { SITE_URL } from "@/lib/constants";
 
 const notoSerifDevanagari = Noto_Serif_Devanagari({
-  subsets: ["devanagari", "latin"],
+  subsets: ["latin"],
   weight: ["600", "700"],
   variable: "--font-noto-serif-devanagari",
-  display: "swap",
-});
-
-const notoSansDevanagari = Noto_Sans_Devanagari({
-  subsets: ["devanagari", "latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-noto-sans-devanagari",
   display: "swap",
 });
 
@@ -98,9 +90,33 @@ export default async function RootLayout({
     <html
       lang={lang}
       data-scroll-behavior="smooth"
-      className={`${notoSerifDevanagari.variable} ${notoSansDevanagari.variable} ${plusJakarta.variable}`}
+      className={`${notoSerifDevanagari.variable} ${plusJakarta.variable}`}
     >
+      {lang === "hi" && (
+        <head>
+          <link
+            rel="preload"
+            href="/fonts/noto-sans-devanagari.woff2"
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+          <link
+            rel="preload"
+            href="/fonts/noto-serif-devanagari.woff2"
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        </head>
+      )}
       <body className="flex min-h-screen w-full flex-col overflow-x-clip bg-canvas pb-[72px] text-ink antialiased lg:pb-0">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[200] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2.5 focus:text-[14px] focus:font-semibold focus:text-on-primary focus:shadow-lg"
+        >
+          {lang === "hi" ? "मुख्य सामग्री पर जाएँ" : "Skip to main content"}
+        </a>
         <Navbar lang={lang} />
         {children}
         <Footer lang={lang} />

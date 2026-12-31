@@ -1,5 +1,36 @@
 @import "tailwindcss";
 
+/*
+ * Self-hosted Devanagari variable fonts with optical size-adjust so Hindi matches
+ * English (Plus Jakarta Sans) visual height uniformly across Navbar, headings, body,
+ * buttons, cards, and footer — without altering Latin digits, English text, or rem spacing.
+ */
+@font-face {
+  font-family: "Noto Sans Devanagari Balanced";
+  src: url("/fonts/noto-sans-devanagari.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 115%;
+  ascent-override: 90%;
+  descent-override: 34%;
+  line-gap-override: 0%;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Noto Serif Devanagari Balanced";
+  src: url("/fonts/noto-serif-devanagari.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 114%;
+  ascent-override: 90%;
+  descent-override: 34%;
+  line-gap-override: 0%;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
 :root {
   /* Core logo-inspired brand system — Sacred Forest & Antique Gold */
   --brand-primary: #183d32;
@@ -55,9 +86,9 @@
   --color-positive: var(--success);
   --color-negative: var(--error);
 
-  --font-heading: var(--font-noto-serif-devanagari), "Noto Serif Devanagari", Georgia, serif;
-  --font-sans: var(--font-noto-sans-devanagari), var(--font-plus-jakarta), system-ui, sans-serif;
-  --font-ui: var(--font-plus-jakarta), var(--font-noto-sans-devanagari), system-ui, sans-serif;
+  --font-heading: "Noto Serif Devanagari Balanced", var(--font-noto-serif-devanagari), Georgia, serif;
+  --font-sans: "Noto Sans Devanagari Balanced", var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-ui: var(--font-plus-jakarta), "Noto Sans Devanagari Balanced", system-ui, sans-serif;
 }
 
 *,
@@ -79,17 +110,17 @@ body {
   padding: 0;
   color: var(--text-primary);
   background-color: var(--background);
-  font-family: var(--font-noto-sans-devanagari), var(--font-plus-jakarta), system-ui, sans-serif;
+  font-family: "Noto Sans Devanagari Balanced", var(--font-plus-jakarta), system-ui, sans-serif;
   line-height: 1.65;
   -webkit-text-size-adjust: 100%;
 }
 
 html[lang="en"] body {
-  font-family: var(--font-plus-jakarta), var(--font-noto-sans-devanagari), system-ui, sans-serif;
+  font-family: var(--font-plus-jakarta), "Noto Sans Devanagari Balanced", system-ui, sans-serif;
 }
 
 .font-heading {
-  font-family: var(--font-noto-serif-devanagari), "Noto Serif Devanagari", Georgia, serif;
+  font-family: "Noto Serif Devanagari Balanced", var(--font-noto-serif-devanagari), Georgia, serif;
   line-height: 1.26;
 }
 
@@ -119,16 +150,6 @@ html[lang="en"] body {
     rgb(252 249 241 / 94%) 25%,
     rgb(252 249 241 / 68%) 34%,
     transparent 44%
-  );
-}
-
-.hero-overlay-mobile {
-  background: linear-gradient(
-    180deg,
-    transparent 20%,
-    rgb(252 249 241 / 8%) 38%,
-    rgb(252 249 241 / 90%) 65%,
-    #fcf9f1 85%
   );
 }
 

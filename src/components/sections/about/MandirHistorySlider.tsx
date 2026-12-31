@@ -20,11 +20,19 @@ export function MandirHistorySlider({ content }: MandirHistorySliderProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isUserPaused, setIsUserPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [loadAll, setLoadAll] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const total = slides.length;
   const currentSlide = slides[activeIndex] ?? slides[0];
   const isPaused = isUserPaused || isHovered;
+
+  // Defer slides 1..N until after initial paint so Slide 0 owns initial bandwidth
+  useEffect(() => {
+    if (total <= 1) return;
+    const id = window.setTimeout(() => setLoadAll(true), 900);
+    return () => window.clearTimeout(id);
+  }, [total]);
 
   useEffect(() => {
     if (total <= 1 || isPaused) return;
@@ -36,6 +44,7 @@ export function MandirHistorySlider({ content }: MandirHistorySliderProps) {
     }
 
     const timer = window.setInterval(() => {
+      setLoadAll(true);
       setActiveIndex((prev) => (prev + 1) % total);
     }, 6000);
 
@@ -43,6 +52,7 @@ export function MandirHistorySlider({ content }: MandirHistorySliderProps) {
   }, [total, isPaused]);
 
   function goTo(index: number) {
+    setLoadAll(true);
     setActiveIndex((index + total) % total);
   }
 
@@ -91,6 +101,7 @@ export function MandirHistorySlider({ content }: MandirHistorySliderProps) {
         {/* Left: Compact Fixed-Height Image Stage */}
         <div className="relative h-[250px] w-full overflow-hidden bg-[#0B1914] sm:h-[320px] lg:col-span-6 lg:h-[420px]">
           {slides.map((slide, index) => {
+            if (index > 0 && !loadAll && activeIndex !== index) return null;
             const isActive = index === activeIndex;
             return (
               <div
@@ -104,8 +115,8 @@ export function MandirHistorySlider({ content }: MandirHistorySliderProps) {
                   src={slide.image}
                   alt={slide.alt}
                   fill
-                  loading="eager"
-                  quality={90}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  quality={85}
                   sizes="(max-width: 1023px) 100vw, 590px"
                   className={
                     slide.fit === "cover"

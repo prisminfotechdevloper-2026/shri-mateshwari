@@ -7,11 +7,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return lang === "hi"
     ? {
         title: "वैदिक हवन, पूजा एवं दस महाविद्या अनुष्ठान",
+        alternates: { canonical: "/havan-puja" },
         description:
           "माँ बगलामुखी सिद्धपीठ, नलखेड़ा में विशेष हवन, वैदिक पूजा, दोष निवारण, ज्योतिषीय परामर्श एवं दस महाविद्या साधना।",
       }
     : {
         title: "Vedic Havan, Puja & Das Mahavidya Anushthan",
+        alternates: { canonical: "/havan-puja" },
         description:
           "Special Havan, Vedic Puja, Dosha Nivaran, Kundli Consultation & Das Mahavidya Sadhana at Maa Baglamukhi Siddhpeeth, Nalkheda.",
       };

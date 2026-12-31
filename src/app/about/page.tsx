@@ -9,11 +9,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return lang === "hi"
     ? {
         title: "परिचय — आचार्य संजयनिवास तिवारी, दिशा तिवारी शास्त्री एवं नलखेड़ा सिद्धपीठ",
+        alternates: { canonical: "/about" },
         description:
           "आचार्य वशिष्ठ संजयनिवास तिवारी जी (25+ वर्ष अनुभव), कथावाचिका दिशा तिवारी शास्त्री एवं माँ बगलामुखी सिद्धपीठ, नलखेड़ा का पावन इतिहास व दर्शन।",
       }
     : {
         title: "About — Acharya Sanjayniwas Tiwari, Disha Tiwari & Nalkheda Siddhpeeth",
+        alternates: { canonical: "/about" },
         description:
           "Detailed introduction to Acharya Vashishth Sanjayniwas Tiwari Ji (25+ years experience), Disha Tiwari Shastri, and the sacred history of Maa Baglamukhi Siddhpeeth, Nalkheda.",
       };

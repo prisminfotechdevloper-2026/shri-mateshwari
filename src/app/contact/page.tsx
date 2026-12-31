@@ -17,11 +17,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return lang === "hi"
     ? {
         title: "संपर्क एवं पूजा बुकिंग — माँ बगलामुखी सिद्धपीठ, नलखेड़ा व पिड़ावा",
+        alternates: { canonical: "/contact" },
         description:
           "आचार्य वशिष्ठ संजयनिवास तिवारी जी से पूजा, हवन, कथा एवं ज्योतिष परामर्श हेतु संपर्क करें — श्रेणी-आधारित बुकिंग फ़ॉर्म, सीधे नंबर और नलखेड़ा पहुँचने का मार्ग व दूरी।",
       }
     : {
         title: "Contact & Booking — Maa Baglamukhi Siddhpeeth, Nalkheda & Pirawa",
+        alternates: { canonical: "/contact" },
         description:
           "Reach Acharya Vashishth Sanjayniwas Tiwari Ji for Puja, Havan, Katha & Jyotish booking — unified categorized form, direct phone numbers, and complete Nalkheda travel guide.",
       };
@@ -41,11 +43,11 @@ export default async function ContactPage() {
       {/* 1. Mandir Photo Hero with Rich Deep Forest Color Overlay */}
       <section className="relative overflow-hidden border-b border-gold/30 bg-brand-deep text-on-dark">
         <Image
-          src="/images/mandir/mandir-nalkheda.jpg"
+          src="/images/gallery/baglamukhi-mandir.jpg"
           alt={copy.hero.imageAlt}
           fill
           priority
-          quality={90}
+          quality={85}
           sizes="100vw"
           className="object-cover object-center"
         />

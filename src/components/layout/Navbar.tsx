@@ -87,7 +87,7 @@ export function Navbar({ lang }: NavbarProps) {
         {/* Center: Desktop Navigation Links */}
         <nav
           aria-label={lang === "hi" ? "मुख्य नेविगेशन" : "Primary navigation"}
-          className="hidden lg:flex items-center gap-6 xl:gap-7"
+          className="hidden lg:flex items-center gap-5 xl:gap-7"
         >
           {NAV_ITEMS.map((item) => {
             const label = lang === "hi" ? item.labelHi : item.labelEn;
