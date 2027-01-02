@@ -75,7 +75,7 @@ export default async function GalleryPage() {
           <div className="max-w-[740px] text-left">
             <div className="flex items-center gap-2.5">
               <LotusEmblem className="h-5 w-7 shrink-0 text-gold" />
-              <span className="text-[13px] font-bold tracking-wider text-gold-light uppercase">
+              <span className={`text-[13px] font-bold leading-[1.4] text-gold-light ${lang === "en" ? "tracking-wider uppercase" : ""}`}>
                 {copy.eyebrow}
               </span>
               <span
@@ -84,7 +84,13 @@ export default async function GalleryPage() {
               />
             </div>
 
-            <h1 className="mt-2.5 font-heading text-[32px] font-bold leading-[1.18] tracking-tight text-on-dark drop-shadow-xs sm:text-[42px] lg:text-[48px]">
+            <h1
+              className={`mt-2.5 font-heading text-[32px] font-bold text-on-dark [text-shadow:0_1px_4px_rgba(0,0,0,0.45)] sm:text-[42px] lg:text-[48px] ${
+                lang === "hi"
+                  ? "leading-[1.36]"
+                  : "leading-[1.18] tracking-tight"
+              }`}
+            >
               {copy.heading}
             </h1>
 
@@ -127,10 +133,10 @@ export default async function GalleryPage() {
       <section className="bg-brand-deep py-10 text-on-dark sm:py-12">
         <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-6 px-5 sm:px-8 lg:flex-row lg:items-center lg:px-12">
           <div className="max-w-[660px] text-left">
-            <p className="text-[12.5px] font-bold tracking-wider text-gold-light uppercase">
+            <p className={`text-[12.5px] font-bold leading-[1.4] text-gold-light ${lang === "en" ? "tracking-wider uppercase" : ""}`}>
               {copy.cta.eyebrow}
             </p>
-            <h2 className="mt-1.5 font-heading text-[24px] font-bold leading-snug text-on-dark sm:text-[30px]">
+            <h2 className="mt-1.5 font-heading text-[24px] font-bold leading-[1.38] text-on-dark sm:text-[30px]">
               {copy.cta.heading}
             </h2>
             <p className="mt-2 text-[14.5px] leading-relaxed text-on-dark/80 sm:text-[15.5px]">

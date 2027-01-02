@@ -64,10 +64,10 @@ export function PhotoLightbox({
     >
       <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-gold/20 bg-[#081712]/90 px-4 py-3 backdrop-blur-sm sm:px-6">
         <div className="min-w-0">
-          <p className="truncate font-heading text-[15.5px] font-bold text-on-dark sm:text-[18px]">
+          <p className="break-words font-heading text-[15.5px] font-bold leading-[1.38] text-on-dark sm:text-[18px]">
             {title}
           </p>
-          <p className="text-[11.5px] font-medium tabular-nums text-gold-light sm:text-[12px]">
+          <p className="mt-0.5 text-[11.5px] font-medium leading-[1.45] tabular-nums text-gold-light sm:text-[12px]">
             {categoryLabel} • {index + 1} / {total}
           </p>
         </div>
@@ -163,10 +163,10 @@ export function VideoTheaterModal({
     >
       <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-gold/20 bg-[#081712]/90 px-4 py-3 backdrop-blur-sm sm:px-6">
         <div className="min-w-0">
-          <p className="truncate font-heading text-[15.5px] font-bold text-on-dark sm:text-[18px]">
+          <p className="break-words font-heading text-[15.5px] font-bold leading-[1.38] text-on-dark sm:text-[18px]">
             {title}
           </p>
-          <p className="text-[11.5px] font-medium text-gold-light sm:text-[12px]">
+          <p className="mt-0.5 text-[11.5px] font-medium leading-[1.45] text-gold-light sm:text-[12px]">
             {tag} • <span className="tabular-nums">{video.duration}</span>
           </p>
         </div>

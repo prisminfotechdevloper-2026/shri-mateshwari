@@ -13,7 +13,7 @@ export default function NotFound() {
         <p className="mt-3 font-ui text-[13px] font-bold tracking-[0.2em] text-gold-ink">
           404
         </p>
-        <h1 className="mt-2 font-heading text-[30px] font-bold text-brand sm:text-[36px]">
+        <h1 className="mt-2 font-heading text-[30px] font-bold leading-[1.38] text-brand sm:text-[36px]">
           पृष्ठ नहीं मिला
         </h1>
         <p className="mt-2.5 text-[15px] leading-relaxed text-muted">

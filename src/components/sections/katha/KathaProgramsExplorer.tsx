@@ -71,32 +71,32 @@ export function KathaProgramsExplorer({
               type="button"
               aria-pressed={isSelected}
               onClick={() => handleSelect(item.id)}
-              className={`group flex w-full items-center gap-2 rounded-full border px-2 py-2 text-left transition-[background-color,border-color,color,box-shadow] duration-200 sm:gap-3.5 sm:px-3.5 sm:py-3 ${
+              className={`group flex min-h-[60px] w-full items-center gap-2 rounded-2xl border px-2.5 py-2.5 text-left transition-[background-color,border-color,color,box-shadow] duration-200 sm:min-h-[66px] sm:gap-3.5 sm:rounded-full sm:px-3.5 sm:py-3 ${
                 isSelected
                   ? "border-brand bg-gradient-forest text-on-dark shadow-soft"
                   : "border-gold-bronze/45 bg-surface text-ink hover:border-brand/55 hover:bg-surface-alt/55"
               }`}
             >
               <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors sm:h-11 sm:w-11 ${
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors sm:h-11 sm:w-11 ${
                   isSelected
                     ? "border border-gold/75 bg-brand-deep/70 text-gold-light"
                     : "bg-brand text-on-primary"
                 }`}
               >
-                <BookOpen aria-hidden="true" className="h-4 w-4 sm:h-5 sm:w-5" />
+                <BookOpen aria-hidden="true" className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
               </span>
 
               <span className="min-w-0 flex-1">
                 <span
-                  className={`block truncate font-heading text-[12.5px] font-bold leading-snug min-[400px]:text-[13px] sm:whitespace-normal sm:line-clamp-2 sm:text-[15px] ${
+                  className={`block break-words font-heading text-[12px] font-bold leading-[1.4] min-[390px]:text-[12.5px] sm:text-[15px] ${
                     isSelected ? "text-on-dark" : "text-ink"
                   }`}
                 >
                   {item.title}
                 </span>
                 <span
-                  className={`mt-0.5 block truncate text-[10px] font-medium min-[400px]:text-[10.5px] sm:text-[12.5px] ${
+                  className={`mt-0.5 block break-words text-[10.5px] font-medium leading-[1.42] sm:text-[12.5px] ${
                     isSelected ? "text-gold-light" : "text-gold-ink"
                   }`}
                 >
@@ -132,12 +132,12 @@ export function KathaProgramsExplorer({
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-[740px]">
-            <span className="inline-flex items-center gap-1.5 text-[13px] font-bold tracking-wide text-gold-ink">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-bold leading-[1.4] text-gold-ink">
               <Calendar aria-hidden="true" className="h-4 w-4 text-gold-bronze" />
               <span>{activeItem.duration}</span>
             </span>
 
-            <h3 className="mt-1.5 font-heading text-[26px] font-bold leading-snug text-brand sm:text-[32px]">
+            <h3 className="mt-1.5 font-heading text-[26px] font-bold leading-[1.38] text-brand sm:text-[32px]">
               {activeItem.title}
             </h3>
 
@@ -165,7 +165,7 @@ export function KathaProgramsExplorer({
             {activeItem.highlights.map((point) => (
               <li
                 key={point}
-                className="flex items-start gap-2.5 rounded-xl border border-line bg-surface-alt/40 px-4 py-3 text-[14px] font-medium leading-snug text-ink"
+                className="flex items-start gap-2.5 rounded-xl border border-line bg-surface-alt/40 px-4 py-3 text-[14px] font-medium leading-[1.5] text-ink"
               >
                 <Check
                   aria-hidden="true"

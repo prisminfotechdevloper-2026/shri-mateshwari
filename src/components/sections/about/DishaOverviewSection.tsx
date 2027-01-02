@@ -47,7 +47,7 @@ export function DishaOverviewSection({
           {/* 1. Header Block (Left-aligned on all screens) */}
           <div className="text-left md:col-start-2 md:row-start-1 md:self-end">
             <div className="flex items-center gap-2.5">
-              <span className="text-[13.5px] font-bold tracking-wide text-gold-ink sm:text-[14.5px]">
+              <span className={`text-[13.5px] font-bold leading-[1.4] text-gold-ink sm:text-[14.5px] ${lang === "en" ? "tracking-wide" : ""}`}>
                 {copy.eyebrow}
               </span>
               <span
@@ -58,7 +58,7 @@ export function DishaOverviewSection({
 
             <h2
               id="disha-heading"
-              className="mt-1.5 font-heading text-[26px] font-bold leading-snug tracking-tight text-brand sm:text-[32px] lg:text-[34px]"
+              className={`mt-1.5 font-heading text-[26px] font-bold leading-[1.38] text-brand sm:text-[32px] lg:text-[34px] ${lang === "en" ? "tracking-tight" : ""}`}
             >
               {copy.name}
             </h2>

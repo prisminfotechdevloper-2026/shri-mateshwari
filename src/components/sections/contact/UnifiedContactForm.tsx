@@ -117,8 +117,8 @@ export function UnifiedContactForm({ lang, copy }: UnifiedContactFormProps) {
   }
 
   const inputClass =
-    "h-12 w-full rounded-xl border border-control/55 bg-surface px-3.5 text-[15px] text-ink placeholder:text-muted/70 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-gold/40";
-  const labelClass = "mb-1.5 block text-[13.5px] font-semibold text-brand-deep";
+    "min-h-12 w-full rounded-xl border border-control/55 bg-surface px-3.5 py-2.5 text-[15px] leading-[1.5] text-ink placeholder:text-muted/70 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-gold/40";
+  const labelClass = "mb-1.5 block text-[13.5px] font-semibold leading-[1.4] text-brand-deep";
 
   return (
     <div
@@ -127,11 +127,11 @@ export function UnifiedContactForm({ lang, copy }: UnifiedContactFormProps) {
     >
       {/* Forest Header Band */}
       <div className="bg-gradient-forest px-5 py-5 text-on-dark sm:px-7 sm:py-6">
-        <span className="inline-flex items-center gap-1.5 text-[12px] font-bold tracking-wider text-gold-light uppercase">
+        <span className={`inline-flex items-center gap-1.5 text-[12px] font-bold leading-[1.4] text-gold-light ${lang === "en" ? "tracking-wider uppercase" : ""}`}>
           <Calendar aria-hidden="true" className="h-3.5 w-3.5 text-gold" />
           <span>{copy.eyebrow}</span>
         </span>
-        <h2 className="mt-1.5 font-heading text-[23px] font-bold leading-snug sm:text-[28px]">
+        <h2 className="mt-1.5 font-heading text-[23px] font-bold leading-[1.38] sm:text-[28px]">
           {copy.title}
         </h2>
         <p className="mt-1.5 max-w-[650px] text-[14px] leading-relaxed text-on-dark/82 sm:text-[14.5px]">
@@ -157,7 +157,7 @@ export function UnifiedContactForm({ lang, copy }: UnifiedContactFormProps) {
                   role="radio"
                   aria-checked={isSelected}
                   onClick={() => handleCategoryChange(idx)}
-                  className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-center text-[13px] font-semibold leading-tight transition-colors sm:text-[13.5px] ${
+                  className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-center text-[13px] font-semibold leading-[1.4] transition-colors sm:text-[13.5px] ${
                     isSelected
                       ? "border-brand bg-brand text-gold-light shadow-xs"
                       : "border-gold-bronze/40 bg-surface-alt/45 text-brand-deep hover:border-brand/60 hover:bg-surface-alt"
@@ -313,7 +313,7 @@ export function UnifiedContactForm({ lang, copy }: UnifiedContactFormProps) {
             value={details}
             onChange={(e) => setDetails(e.target.value)}
             placeholder={activeCategory.detailsPlaceholder}
-            className="w-full rounded-xl border border-control/55 bg-surface px-3.5 py-3 text-[15px] text-ink placeholder:text-muted/70 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-gold/40"
+            className="w-full rounded-xl border border-control/55 bg-surface px-3.5 py-3 text-[15px] leading-[1.6] text-ink placeholder:text-muted/70 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-gold/40"
           />
         </div>
 

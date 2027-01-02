@@ -218,10 +218,10 @@ export function PreviousWorkSlider({ content }: PreviousWorkSliderProps) {
 
             {/* Clean Minimal Title Area */}
             <div className="flex flex-1 flex-col justify-center border-t border-gold-bronze/25 px-4 py-3.5 sm:px-5">
-              <span className="text-[11.5px] font-semibold tracking-wide text-gold-ink">
+              <span className="text-[11.5px] font-semibold leading-[1.4] text-gold-ink">
                 {item.tag}
               </span>
-              <h3 className="mt-0.5 font-heading text-[16px] font-bold leading-snug text-brand sm:text-[17px]">
+              <h3 className="mt-0.5 font-heading text-[16px] font-bold leading-[1.42] text-brand sm:text-[17px]">
                 {item.title}
               </h3>
             </div>

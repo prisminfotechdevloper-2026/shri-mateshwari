@@ -51,7 +51,7 @@ export function TravelRoutesSection({
           <div className="max-w-[760px] text-left">
             <div className="flex items-center gap-2.5">
               <LotusEmblem className="h-5 w-7 shrink-0 text-gold-bronze" />
-              <span className="text-[13px] font-bold tracking-wide text-gold-ink sm:text-[14px]">
+              <span className="text-[13px] font-bold leading-[1.4] text-gold-ink sm:text-[14px]">
                 {routes.eyebrow}
               </span>
               <span
@@ -62,7 +62,7 @@ export function TravelRoutesSection({
 
             <h2
               id="routes-heading"
-              className="mt-2 font-heading text-[26px] font-bold leading-snug tracking-tight text-brand sm:text-[34px] lg:text-[38px]"
+              className="mt-2 font-heading text-[26px] font-bold leading-[1.38] text-brand sm:text-[34px] lg:text-[38px]"
             >
               {routes.heading}
             </h2>
@@ -118,7 +118,7 @@ export function TravelRoutesSection({
             </div>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-[14px]">
-                <thead className="border-b border-line bg-surface-alt/55 text-[12.5px] font-bold text-brand-deep uppercase">
+                <thead className="border-b border-line bg-surface-alt/55 text-[12.5px] font-bold leading-[1.45] text-brand-deep">
                   <tr>
                     <th className="px-5 py-3">{routes.colPlace}</th>
                     <th className="px-4 py-3 whitespace-nowrap">

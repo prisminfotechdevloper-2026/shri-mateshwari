@@ -29,7 +29,7 @@ export function LanguageToggle({ lang, className = "" }: LanguageToggleProps) {
     <div
       role="group"
       aria-label="Language selector"
-      className={`inline-flex items-center gap-1.5 text-[13px] tracking-wide ${
+      className={`inline-flex items-center gap-1 sm:gap-1.5 text-[12.5px] sm:text-[13px] tracking-wide ${
         isPending ? "opacity-60" : ""
       } ${className}`}
     >

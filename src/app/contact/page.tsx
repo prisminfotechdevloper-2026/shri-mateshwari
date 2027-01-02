@@ -65,7 +65,7 @@ export default async function ContactPage() {
           <div className="max-w-[740px] text-left">
             <div className="flex items-center gap-2.5">
               <LotusEmblem className="h-5 w-7 shrink-0 text-gold" />
-              <span className="text-[13px] font-bold tracking-wider text-gold-light uppercase">
+              <span className={`text-[13px] font-bold leading-[1.4] text-gold-light ${lang === "en" ? "tracking-wider uppercase" : ""}`}>
                 {copy.hero.eyebrow}
               </span>
               <span
@@ -74,7 +74,13 @@ export default async function ContactPage() {
               />
             </div>
 
-            <h1 className="mt-2.5 font-heading text-[32px] font-bold leading-[1.18] tracking-tight text-on-dark drop-shadow-xs sm:text-[42px] lg:text-[48px]">
+            <h1
+              className={`mt-2.5 font-heading text-[32px] font-bold text-on-dark [text-shadow:0_1px_4px_rgba(0,0,0,0.45)] sm:text-[42px] lg:text-[48px] ${
+                lang === "hi"
+                  ? "leading-[1.36]"
+                  : "leading-[1.18] tracking-tight"
+              }`}
+            >
               {copy.hero.heading}
             </h1>
 

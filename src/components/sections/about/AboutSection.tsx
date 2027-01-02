@@ -66,7 +66,7 @@ export function AboutSection({
           <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 xl:col-span-8">
             {/* Eyebrow Rule with Centered Lotus Emblem */}
             <div className="flex items-center gap-3.5">
-              <span className="shrink-0 font-heading text-[18px] sm:text-[20px] font-bold tracking-wide text-gold-ink">
+              <span className={`shrink-0 font-heading text-[18px] sm:text-[20px] font-bold leading-[1.4] text-gold-ink ${lang === "en" ? "tracking-wide" : ""}`}>
                 {copy.eyebrow}
               </span>
               <span
@@ -83,12 +83,16 @@ export function AboutSection({
             {/* Name, Role & Lineage */}
             <HeadingTag
               id="about-heading"
-              className="mt-4 font-heading text-[30px] sm:text-[38px] lg:text-[42px] xl:text-[44px] font-bold leading-[1.2] tracking-tight text-brand"
+              className={`mt-4 font-heading text-[30px] sm:text-[38px] lg:text-[42px] xl:text-[44px] font-bold text-brand ${
+                lang === "hi"
+                  ? "leading-[1.36]"
+                  : "leading-[1.2] tracking-tight"
+              }`}
             >
               {copy.name}
             </HeadingTag>
 
-            <p className="mt-2 font-heading text-[20px] sm:text-[23px] font-bold leading-snug text-ink">
+            <p className="mt-2 font-heading text-[20px] sm:text-[23px] font-bold leading-[1.42] text-ink">
               {copy.role}
             </p>
 
@@ -129,7 +133,7 @@ export function AboutSection({
 
                 {/* Integrated Dark Forest Nameplate */}
                 <figcaption className="border-t-2 border-gold-bronze/70 bg-brand-deep px-5 py-4 text-center">
-                  <span className="block font-heading text-[18px] sm:text-[19px] font-bold leading-snug text-on-dark">
+                  <span className="block font-heading text-[18px] sm:text-[19px] font-bold leading-[1.4] text-on-dark">
                     {copy.name}
                   </span>
                   <span className="mt-1 inline-flex items-center justify-center gap-1.5 text-[13.5px] font-medium text-gold-light">
@@ -160,7 +164,7 @@ export function AboutSection({
                 >
                   <HighlightIcon id={item.id} />
                   <div className="min-w-0">
-                    <h3 className="font-heading text-[16.5px] font-bold leading-snug text-brand">
+                    <h3 className="font-heading text-[16.5px] font-bold leading-[1.42] text-brand">
                       {item.title}
                     </h3>
                     <p className="mt-1 text-[13.5px] leading-[1.6] text-muted">
@@ -240,10 +244,10 @@ export function AboutSection({
                   key={fact.label}
                   className="border-l-2 border-gold-bronze bg-surface-alt/45 px-4 py-3.5"
                 >
-                  <dt className="text-[12px] font-bold tracking-wide text-gold-ink uppercase">
+                  <dt className={`text-[12px] font-bold leading-[1.4] text-gold-ink ${lang === "en" ? "tracking-wide uppercase" : ""}`}>
                     {fact.label}
                   </dt>
-                  <dd className="mt-1 font-heading text-[15.5px] font-bold leading-snug text-brand-deep">
+                  <dd className="mt-1 font-heading text-[15.5px] font-bold leading-[1.42] text-brand-deep">
                     {fact.value}
                   </dd>
                 </div>

@@ -12,8 +12,8 @@
   font-style: normal;
   font-display: swap;
   size-adjust: 115%;
-  ascent-override: 90%;
-  descent-override: 34%;
+  ascent-override: 102%;
+  descent-override: 44%;
   line-gap-override: 0%;
   unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
 }
@@ -25,8 +25,8 @@
   font-style: normal;
   font-display: swap;
   size-adjust: 114%;
-  ascent-override: 90%;
-  descent-override: 34%;
+  ascent-override: 106%;
+  descent-override: 46%;
   line-gap-override: 0%;
   unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
 }
@@ -121,7 +121,16 @@ html[lang="en"] body {
 
 .font-heading {
   font-family: "Noto Serif Devanagari Balanced", var(--font-noto-serif-devanagari), Georgia, serif;
+  line-height: 1.38;
+}
+
+html[lang="en"] .font-heading {
   line-height: 1.26;
+}
+
+html[lang="hi"] .font-heading,
+html[lang="hi"] body {
+  overflow-wrap: break-word;
 }
 
 :focus-visible {

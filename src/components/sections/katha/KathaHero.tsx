@@ -138,7 +138,7 @@ export function KathaHero({ hero }: KathaHeroProps) {
         <div className="max-w-[540px] text-left lg:max-w-[590px]">
           <div className="flex items-center gap-2 sm:gap-2.5">
             <LotusEmblem className="h-4 w-6 shrink-0 text-gold-light drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)] sm:h-5 sm:w-7" />
-            <span className="text-[11.5px] font-bold tracking-wider text-gold-light uppercase [text-shadow:0_1px_6px_rgba(0,0,0,0.85)] sm:text-[13.5px]">
+            <span className="text-[11.5px] font-bold leading-[1.4] text-gold-light [text-shadow:0_1px_6px_rgba(0,0,0,0.85)] sm:text-[13.5px]">
               {hero.eyebrow}
             </span>
             <span
@@ -149,12 +149,12 @@ export function KathaHero({ hero }: KathaHeroProps) {
 
           <h1
             id="katha-hero-heading"
-            className="mt-2 font-heading text-[28px] min-[400px]:text-[31px] font-bold leading-[1.14] tracking-tight text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.85)] sm:text-[40px] lg:mt-2.5 lg:text-[48px] xl:text-[52px]"
+            className="mt-2 font-heading text-[28px] min-[400px]:text-[31px] font-bold leading-[1.36] text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.85)] sm:text-[40px] lg:mt-2.5 lg:text-[48px] xl:text-[52px]"
           >
             {hero.heading}
           </h1>
 
-          <p className="mt-2 font-heading text-[14.5px] min-[400px]:text-[15.5px] font-semibold leading-snug text-gold-light [text-shadow:0_1px_8px_rgba(0,0,0,0.85)] sm:text-[17.5px] lg:mt-2.5 lg:text-[19px]">
+          <p className="mt-2 font-heading text-[14.5px] min-[400px]:text-[15.5px] font-semibold leading-[1.45] text-gold-light [text-shadow:0_1px_8px_rgba(0,0,0,0.85)] sm:text-[17.5px] lg:mt-2.5 lg:text-[19px]">
             {hero.presenterLine}
           </p>
 
@@ -214,7 +214,7 @@ export function KathaHero({ hero }: KathaHeroProps) {
             );
           })}
         </div>
-        <span className="truncate text-[11.5px] font-medium text-white/95 [text-shadow:0_1px_4px_rgba(0,0,0,0.85)] sm:text-[12px]">
+        <span className="min-w-0 py-0.5 text-[11.5px] font-medium leading-[1.45] text-white/95 [text-shadow:0_1px_4px_rgba(0,0,0,0.85)] sm:text-[12px]">
           {activeSlide.label}
         </span>
       </div>

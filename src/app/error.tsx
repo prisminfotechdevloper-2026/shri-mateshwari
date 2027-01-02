@@ -25,10 +25,10 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
       className="flex flex-1 items-center justify-center bg-canvas px-4 py-16 sm:px-8"
     >
       <div className="w-full max-w-[560px] rounded-2xl border border-gold-bronze/40 bg-surface p-7 text-center shadow-soft sm:p-9">
-        <p className="text-[12.5px] font-bold tracking-wider text-gold-ink uppercase">
+        <p className="text-[12.5px] font-bold leading-[1.4] text-gold-ink">
           अस्थायी त्रुटि • Temporary Issue
         </p>
-        <h1 className="mt-2 font-heading text-[26px] font-bold leading-snug text-brand sm:text-[32px]">
+        <h1 className="mt-2 font-heading text-[26px] font-bold leading-[1.38] text-brand sm:text-[32px]">
           पेज लोड करने में समस्या आई
         </h1>
         <p className="mt-2.5 text-[14.5px] leading-relaxed text-muted sm:text-[15.5px]">

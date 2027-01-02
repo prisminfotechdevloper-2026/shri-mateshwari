@@ -50,7 +50,7 @@ export function ServicesSection({
           <div className="max-w-[780px] text-left">
             <div className="flex items-center gap-2.5 sm:gap-3">
               <LotusEmblem className="h-5 w-7 shrink-0 text-gold" />
-              <span className="shrink-0 text-[13px] font-bold tracking-wide text-gold-light sm:text-[14px]">
+              <span className={`shrink-0 text-[13px] font-bold leading-[1.4] text-gold-light sm:text-[14px] ${lang === "en" ? "tracking-wide" : ""}`}>
                 {copy.mahavidya.eyebrow}
               </span>
               <span
@@ -61,7 +61,7 @@ export function ServicesSection({
 
             <HeadingTag
               id="services-heading"
-              className="mt-2 font-heading text-[28px] font-bold leading-snug tracking-tight text-on-dark sm:text-[36px] lg:text-[40px]"
+              className={`mt-2 font-heading text-[28px] font-bold leading-[1.38] text-on-dark sm:text-[36px] lg:text-[40px] ${lang === "en" ? "tracking-tight" : ""}`}
             >
               {copy.mahavidya.heading}
             </HeadingTag>
@@ -92,7 +92,13 @@ export function ServicesSection({
               aria-hidden="true"
               className="h-6 w-6 shrink-0 text-gold-ink sm:h-7 sm:w-7"
             />
-            <h2 className="font-heading text-[28px] font-bold leading-[1.2] tracking-tight text-brand sm:text-[38px] lg:text-[42px]">
+            <h2
+              className={`font-heading text-[28px] font-bold text-brand sm:text-[38px] lg:text-[42px] ${
+                lang === "hi"
+                  ? "leading-[1.36]"
+                  : "leading-[1.2] tracking-tight"
+              }`}
+            >
               {copy.heading}
             </h2>
           </div>
@@ -132,7 +138,7 @@ export function ServicesSection({
                 className="h-px w-14 bg-gold-bronze/55 sm:w-20"
               />
             </div>
-            <h3 className="mt-1.5 font-heading text-[25px] font-bold leading-snug text-brand sm:text-[32px]">
+            <h3 className="mt-1.5 font-heading text-[25px] font-bold leading-[1.38] text-brand sm:text-[32px]">
               {copy.categories.heading}
             </h3>
           </div>
@@ -171,7 +177,7 @@ export function ServicesSection({
                   </span>
 
                   <span
-                    className={`relative z-10 font-heading text-[15px] font-bold leading-snug sm:text-[16.5px] ${
+                    className={`relative z-10 font-heading text-[15px] font-bold leading-[1.42] sm:text-[16.5px] ${
                       isCulminating ? "text-on-dark" : "text-brand-deep"
                     }`}
                   >
@@ -196,7 +202,7 @@ export function ServicesSection({
 
                   {/* Concise Included Herbs / Samagri Hint */}
                   <span
-                    className={`relative z-10 mt-1.5 text-[11.5px] leading-snug sm:text-[12px] ${
+                    className={`relative z-10 mt-1.5 text-[11.5px] leading-[1.45] sm:text-[12px] ${
                       isCulminating ? "text-on-dark/80" : "text-muted"
                     }`}
                   >
@@ -215,7 +221,7 @@ export function ServicesSection({
                   aria-hidden="true"
                   className="h-5 w-5 shrink-0 text-gold-ink"
                 />
-                <h4 className="font-heading text-[21px] font-bold leading-snug text-brand sm:text-[24px]">
+                <h4 className="font-heading text-[21px] font-bold leading-[1.4] text-brand sm:text-[24px]">
                   {copy.categories.herbsHeading}
                 </h4>
               </div>
@@ -231,7 +237,7 @@ export function ServicesSection({
               {copy.categories.herbs.map((herb) => (
                 <li
                   key={herb}
-                  className="flex items-start gap-2 border-b border-gold-bronze/20 pb-2 text-[13.5px] font-medium leading-snug text-ink sm:text-[14.5px]"
+                  className="flex items-start gap-2 border-b border-gold-bronze/20 pb-2 text-[13.5px] font-medium leading-[1.48] text-ink sm:text-[14.5px]"
                 >
                   <span
                     aria-hidden="true"

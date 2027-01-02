@@ -55,7 +55,7 @@ export function RitualProcessTimeline({
     <div className="mt-6">
       {/* Timeline Header + Live Step Counter Pill */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h4 className="font-heading text-[18px] font-bold leading-snug text-brand sm:text-[20px]">
+        <h4 className="font-heading text-[18px] font-bold leading-[1.42] text-brand sm:text-[20px]">
           {heading} ({stepCountLabel})
         </h4>
 
@@ -134,7 +134,7 @@ export function RitualProcessTimeline({
                         {step.number}
                       </span>
                       <span
-                        className={`font-heading text-[15.5px] font-bold leading-snug transition-colors sm:text-[17px] ${
+                        className={`font-heading text-[15.5px] font-bold leading-[1.42] transition-colors sm:text-[17px] ${
                           isActive
                             ? "text-brand"
                             : "text-ink/80 group-hover:text-brand"

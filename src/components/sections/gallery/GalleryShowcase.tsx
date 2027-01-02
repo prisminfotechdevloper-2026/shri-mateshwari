@@ -235,7 +235,7 @@ export function GalleryShowcase({
               <div className="max-w-[680px] text-left">
                 <div className="flex items-center gap-2.5">
                   <LotusEmblem className="h-5 w-7 shrink-0 text-gold-bronze" />
-                  <span className="text-[13px] font-bold tracking-wide text-gold-ink sm:text-[14px]">
+                  <span className={`text-[13px] font-bold leading-[1.4] text-gold-ink sm:text-[14px] ${lang === "en" ? "tracking-wide" : ""}`}>
                     {copy.photoSection.eyebrow}
                   </span>
                   <span
@@ -245,7 +245,7 @@ export function GalleryShowcase({
                 </div>
                 <h2
                   id="gallery-photos-heading"
-                  className="mt-2 font-heading text-[28px] font-bold leading-snug tracking-tight text-brand sm:text-[34px] lg:text-[38px]"
+                  className={`mt-2 font-heading text-[28px] font-bold leading-[1.38] text-brand sm:text-[34px] lg:text-[38px] ${lang === "en" ? "tracking-tight" : ""}`}
                 >
                   {copy.photoSection.heading}
                 </h2>
@@ -334,11 +334,11 @@ export function GalleryShowcase({
                         </span>
                       </div>
 
-                      <div className="flex-1 p-2.5 sm:p-4">
-                        <h3 className="line-clamp-2 font-heading text-[13px] font-bold leading-snug text-brand sm:text-[17px]">
+                      <div className="flex-1 px-2.5 py-3 sm:p-4">
+                        <h3 className="break-words font-heading text-[13px] font-bold leading-[1.42] text-brand sm:text-[17px]">
                           {title}
                         </h3>
-                        <p className="mt-1 hidden line-clamp-2 text-[13.5px] leading-relaxed text-muted sm:block">
+                        <p className="mt-1 hidden text-[13.5px] leading-[1.65] text-muted sm:block">
                           {note}
                         </p>
                       </div>
@@ -363,7 +363,7 @@ export function GalleryShowcase({
             <div className="max-w-[700px] text-left">
               <div className="flex items-center gap-2.5">
                 <LotusEmblem className="h-5 w-7 shrink-0 text-gold-bronze" />
-                <span className="text-[13px] font-bold tracking-wide text-gold-ink sm:text-[14px]">
+                <span className={`text-[13px] font-bold leading-[1.4] text-gold-ink sm:text-[14px] ${lang === "en" ? "tracking-wide" : ""}`}>
                   {copy.videoSection.eyebrow}
                 </span>
                 <span
@@ -373,7 +373,7 @@ export function GalleryShowcase({
               </div>
               <h2
                 id="gallery-videos-heading"
-                className="mt-2 font-heading text-[28px] font-bold leading-snug tracking-tight text-brand sm:text-[34px] lg:text-[38px]"
+                className={`mt-2 font-heading text-[28px] font-bold leading-[1.38] text-brand sm:text-[34px] lg:text-[38px] ${lang === "en" ? "tracking-tight" : ""}`}
               >
                 {copy.videoSection.heading}
               </h2>
@@ -465,17 +465,17 @@ export function GalleryShowcase({
                         </span>
                       </button>
 
-                      <span className="pointer-events-none absolute left-2 top-2 max-w-[60%] truncate rounded-md border border-gold/40 bg-brand-deep/85 px-1.5 py-0.5 text-[10px] font-semibold text-gold-light backdrop-blur-xs sm:left-3 sm:top-3 sm:max-w-none sm:px-2.5 sm:text-[11px]">
+                      <span className="pointer-events-none absolute left-2 top-2 max-w-[calc(100%-64px)] rounded-md border border-gold/40 bg-brand-deep/85 px-2 py-1 text-[10px] font-semibold leading-[1.4] text-gold-light backdrop-blur-xs sm:left-3 sm:top-3 sm:max-w-[calc(100%-80px)] sm:px-2.5 sm:text-[11px]">
                         {tag}
                       </span>
 
-                      <span className="pointer-events-none absolute right-2 top-2 rounded-md bg-brand-deep/85 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-on-dark backdrop-blur-xs sm:right-3 sm:top-3 sm:px-2 sm:text-[11px]">
+                      <span className="pointer-events-none absolute right-2 top-2 rounded-md bg-brand-deep/85 px-1.5 py-1 text-[10px] font-bold leading-[1.2] tabular-nums text-on-dark backdrop-blur-xs sm:right-3 sm:top-3 sm:px-2 sm:text-[11px]">
                         {video.duration}
                       </span>
                     </div>
 
-                    <div className="flex flex-1 flex-col p-2.5 sm:p-4">
-                      <h3 className="line-clamp-2 font-heading text-[13px] font-bold leading-snug text-brand sm:text-[17px]">
+                    <div className="flex flex-1 flex-col px-2.5 py-3 sm:p-4">
+                      <h3 className="break-words font-heading text-[13px] font-bold leading-[1.42] text-brand sm:text-[17px]">
                         {title}
                       </h3>
                       <p className="mt-1.5 hidden flex-1 text-[13.5px] leading-relaxed text-muted sm:block">

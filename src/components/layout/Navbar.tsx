@@ -58,11 +58,11 @@ export function Navbar({ lang }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-line bg-canvas/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[68px] lg:h-[80px] max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-12">
+      <div className="mx-auto flex min-h-[68px] lg:min-h-[80px] max-w-[1280px] items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6 lg:px-12 py-2">
         {/* Left: Gold Trishul + Hairline + Brand Typography */}
         <Link
           href="/"
-          className="group flex min-w-0 items-center gap-2.5 sm:gap-3 rounded-lg py-1"
+          className="group flex min-w-0 items-center gap-2 sm:gap-3 rounded-lg py-0.5"
           aria-label={brand.name}
         >
           <Image
@@ -75,10 +75,18 @@ export function Navbar({ lang }: NavbarProps) {
           />
           <span aria-hidden="true" className="h-8 w-px bg-line shrink-0" />
           <span className="min-w-0">
-            <span className="block truncate font-heading text-[16px] sm:text-[19px] lg:text-[21px] font-bold tracking-tight text-brand leading-tight">
+            <span
+              className={`block font-heading text-[13.5px] min-[390px]:text-[15px] min-[430px]:text-[16px] sm:text-[19px] lg:text-[21px] font-bold text-brand leading-[1.35] ${
+                lang === "en" ? "tracking-tight" : ""
+              }`}
+            >
               {brand.name}
             </span>
-            <span className="block truncate text-[10px] sm:text-[11px] font-medium text-muted tracking-wide">
+            <span
+              className={`block text-[10px] sm:text-[11px] font-medium text-muted leading-[1.4] ${
+                lang === "en" ? "tracking-wide" : ""
+              }`}
+            >
               {brand.descriptor}
             </span>
           </span>
@@ -102,7 +110,7 @@ export function Navbar({ lang }: NavbarProps) {
                     aria-expanded={dropdownOpen}
                     aria-haspopup="menu"
                     onClick={() => setDropdownOpen((prev) => !prev)}
-                    className={`relative inline-flex items-center gap-1 py-2 text-[14.5px] transition-colors ${
+                    className={`relative inline-flex items-center gap-1 whitespace-nowrap py-2 text-[14.5px] leading-[1.4] transition-colors ${
                       isActive
                         ? "font-semibold text-brand"
                         : "font-medium text-ink hover:text-brand"
@@ -154,7 +162,7 @@ export function Navbar({ lang }: NavbarProps) {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative py-2 text-[14.5px] transition-colors ${
+                className={`relative whitespace-nowrap py-2 text-[14.5px] leading-[1.4] transition-colors ${
                   isActive
                     ? "font-semibold text-brand"
                     : "font-medium text-ink hover:text-brand"

@@ -27,7 +27,7 @@ export function MandirHistorySection({ lang }: MandirHistorySectionProps) {
         <div className="mb-6 max-w-[780px] text-left sm:mb-7">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <LotusEmblem className="h-5 w-7 shrink-0 text-gold-bronze" />
-            <span className="shrink-0 text-[13px] font-bold tracking-wide text-gold-ink sm:text-[14px]">
+            <span className={`shrink-0 text-[13px] font-bold leading-[1.4] text-gold-ink sm:text-[14px] ${lang === "en" ? "tracking-wide" : ""}`}>
               {content.eyebrow}
             </span>
             <span
@@ -38,7 +38,7 @@ export function MandirHistorySection({ lang }: MandirHistorySectionProps) {
 
           <h2
             id="mandir-heading"
-            className="mt-2 font-heading text-[28px] font-bold leading-snug tracking-tight text-brand sm:text-[38px] lg:text-[42px]"
+            className={`mt-2 font-heading text-[28px] font-bold leading-[1.38] text-brand sm:text-[38px] lg:text-[42px] ${lang === "en" ? "tracking-tight" : ""}`}
           >
             {content.heading}
           </h2>

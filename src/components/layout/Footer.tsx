@@ -108,10 +108,14 @@ export function Footer({ lang }: FooterProps) {
               />
               <span aria-hidden="true" className="h-8 w-px bg-gold/35 sm:h-9" />
               <span className="min-w-0">
-                <span className="block font-heading text-[18px] font-bold leading-tight text-on-dark sm:text-[20px]">
+                <span className="block font-heading text-[18px] font-bold leading-[1.38] text-on-dark sm:text-[20px]">
                   {brand.name}
                 </span>
-                <span className="block text-[10px] font-semibold tracking-wider text-gold-light uppercase sm:text-[10.5px]">
+                <span
+                  className={`block text-[10px] font-semibold leading-[1.4] text-gold-light sm:text-[10.5px] ${
+                    lang === "en" ? "tracking-wider uppercase" : ""
+                  }`}
+                >
                   {brand.descriptor}
                 </span>
               </span>
@@ -120,7 +124,7 @@ export function Footer({ lang }: FooterProps) {
             <p className="mt-3 font-heading text-[14px] font-semibold text-gold-light sm:mt-4 sm:text-[14.5px]">
               {sanstha.name}
             </p>
-            <p className="mt-1.5 max-w-[460px] text-[13.5px] leading-[1.6] text-on-dark/75 sm:mt-2 sm:max-w-[340px] sm:text-[14px] sm:leading-[1.7]">
+            <p className="mt-1.5 max-w-[460px] text-[13.5px] leading-[1.7] text-on-dark/75 sm:mt-2 sm:max-w-[340px] sm:text-[14px]">
               {copy.tagline}
             </p>
           </div>
@@ -134,7 +138,7 @@ export function Footer({ lang }: FooterProps) {
               aria-hidden="true"
               className="mt-1.5 block h-px w-8 bg-gold/50 sm:mt-2 sm:w-10"
             />
-            <ul className="mt-3 space-y-2 text-[13.5px] leading-snug sm:mt-4 sm:space-y-2.5 sm:text-[14px]">
+            <ul className="mt-3 space-y-2 text-[13.5px] leading-[1.5] sm:mt-4 sm:space-y-2.5 sm:text-[14px]">
               {copy.quickLinks.map((link) => (
                 <li key={link.label}>
                   <Link
@@ -157,7 +161,7 @@ export function Footer({ lang }: FooterProps) {
               aria-hidden="true"
               className="mt-1.5 block h-px w-8 bg-gold/50 sm:mt-2 sm:w-10"
             />
-            <ul className="mt-3 space-y-2 text-[13.5px] leading-snug sm:mt-4 sm:space-y-2.5 sm:text-[14px]">
+            <ul className="mt-3 space-y-2 text-[13.5px] leading-[1.5] sm:mt-4 sm:space-y-2.5 sm:text-[14px]">
               {copy.services.map((service) => (
                 <li key={service.label}>
                   <Link
@@ -180,7 +184,7 @@ export function Footer({ lang }: FooterProps) {
               aria-hidden="true"
               className="mt-1.5 block h-px w-8 bg-gold/50 sm:mt-2 sm:w-10"
             />
-            <ul className="mt-3 grid grid-cols-1 gap-x-5 gap-y-2.5 text-[13.5px] leading-snug text-on-dark/85 sm:mt-4 sm:grid-cols-2 sm:text-[14px] lg:grid-cols-1 lg:gap-y-3">
+            <ul className="mt-3 grid grid-cols-1 gap-x-5 gap-y-2.5 text-[13.5px] leading-[1.5] text-on-dark/85 sm:mt-4 sm:grid-cols-2 sm:text-[14px] lg:grid-cols-1 lg:gap-y-3">
               <li className="flex items-start gap-2.5 sm:col-span-2 lg:col-span-1">
                 <Phone
                   aria-hidden="true"

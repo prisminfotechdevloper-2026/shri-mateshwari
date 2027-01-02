@@ -42,7 +42,7 @@ export function MobileBottomNav({ lang }: MobileBottomNavProps) {
               <Link
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className="flex min-h-[62px] w-full flex-col items-center justify-center gap-1 px-0.5 py-2 text-center transition-colors"
+                className="flex min-h-[64px] w-full flex-col items-center justify-center gap-0.5 px-0.5 py-2 text-center transition-colors"
               >
                 <span
                   className={`flex h-7 w-10 items-center justify-center rounded-full transition-colors duration-200 ${
@@ -54,7 +54,9 @@ export function MobileBottomNav({ lang }: MobileBottomNavProps) {
                   <Icon aria-hidden="true" className="h-[17px] w-[17px]" />
                 </span>
                 <span
-                  className={`max-w-full truncate text-[10px] min-[390px]:text-[10.5px] sm:text-[11px] leading-none tracking-tight ${
+                  className={`max-w-full whitespace-nowrap py-0.5 text-[9.5px] min-[360px]:text-[10px] min-[390px]:text-[10.5px] sm:text-[11px] leading-[1.45] ${
+                    lang === "en" ? "tracking-tight" : ""
+                  } ${
                     isActive ? "font-bold text-brand" : "font-medium text-muted"
                   }`}
                 >

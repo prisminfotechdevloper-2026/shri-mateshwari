@@ -331,7 +331,7 @@ export function RitualPillExplorer({
               type="button"
               aria-pressed={isSelected}
               onClick={() => handleSelect(item.id)}
-              className={`group flex w-full items-center gap-2 rounded-full border px-2 py-2 text-left transition-[background-color,border-color,color,box-shadow] duration-200 sm:gap-3.5 sm:px-3.5 sm:py-3 ${
+              className={`group flex min-h-[60px] w-full items-center gap-2 rounded-2xl border px-2.5 py-2.5 text-left transition-[background-color,border-color,color,box-shadow] duration-200 sm:min-h-[66px] sm:gap-3.5 sm:rounded-full sm:px-3.5 sm:py-3 ${
                 isForest
                   ? isSelected
                     ? "border-gold bg-gradient-gold text-brand-deep shadow-lg"
@@ -343,7 +343,7 @@ export function RitualPillExplorer({
             >
               {/* Left Circular Icon Disc */}
               <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors sm:h-11 sm:w-11 ${
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors sm:h-11 sm:w-11 ${
                   isForest
                     ? isSelected
                       ? "bg-brand-deep text-gold-light"
@@ -353,13 +353,13 @@ export function RitualPillExplorer({
                       : "bg-brand text-on-primary"
                 }`}
               >
-                <RitualIcon icon={item.icon} className="h-4 w-4 sm:h-5 sm:w-5" />
+                <RitualIcon icon={item.icon} className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
               </span>
 
               {/* Middle Title & Subtitle */}
               <span className="min-w-0 flex-1">
                 <span
-                  className={`block truncate font-heading text-[12.5px] font-bold leading-snug min-[400px]:text-[13px] sm:whitespace-normal sm:line-clamp-2 sm:text-[14.5px] lg:text-[15px] ${
+                  className={`block break-words font-heading text-[12px] font-bold leading-[1.4] min-[390px]:text-[12.5px] sm:text-[14.5px] lg:text-[15px] ${
                     isForest
                       ? isSelected
                         ? "text-brand-deep"
@@ -372,7 +372,7 @@ export function RitualPillExplorer({
                   {item.title}
                 </span>
                 <span
-                  className={`mt-0.5 block truncate text-[10px] font-medium min-[400px]:text-[10.5px] sm:text-[12.5px] ${
+                  className={`mt-0.5 block break-words text-[10.5px] font-medium leading-[1.42] sm:text-[12.5px] ${
                     isForest
                       ? isSelected
                         ? "text-brand-deep/85"
@@ -389,7 +389,7 @@ export function RitualPillExplorer({
               {/* Right Circular Arrow */}
               <span
                 aria-hidden="true"
-                className={`hidden h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors min-[390px]:flex sm:h-9 sm:w-9 ${
+                className={`hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors sm:flex sm:h-9 sm:w-9 ${
                   isForest
                     ? isSelected
                       ? "border-brand-deep/35 bg-brand-deep/10 text-brand-deep"
@@ -425,17 +425,17 @@ export function RitualPillExplorer({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-[760px]">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="text-[13px] font-bold tracking-wide text-gold-ink sm:text-[13.5px]">
+              <span className={`text-[13px] font-bold leading-[1.4] text-gold-ink sm:text-[13.5px] ${lang === "en" ? "tracking-wide" : ""}`}>
                 {activeItem.subtitle}
               </span>
               {activeItem.featured && featuredBadge && (
-                <span className="rounded-full border border-gold-bronze/40 bg-surface-alt px-2.5 py-0.5 text-[11px] font-bold text-brand">
+                <span className="rounded-full border border-gold-bronze/40 bg-surface-alt px-2.5 py-0.5 text-[11px] font-bold leading-[1.4] text-brand">
                   {featuredBadge}
                 </span>
               )}
             </div>
 
-            <h3 className="mt-1.5 font-heading text-[26px] font-bold leading-tight tracking-tight text-brand sm:text-[32px] lg:text-[36px]">
+            <h3 className={`mt-1.5 font-heading text-[26px] font-bold leading-[1.35] text-brand sm:text-[32px] lg:text-[36px] ${lang === "en" ? "tracking-tight" : ""}`}>
               {activeItem.title}
             </h3>
 

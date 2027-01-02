@@ -175,13 +175,13 @@ export function MandirHistorySlider({ content }: MandirHistorySliderProps) {
             className="transition-opacity duration-500"
           >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <span className="inline-flex items-center gap-1.5 text-[12px] font-bold tracking-wider text-gold-light uppercase sm:text-[12.5px]">
+              <span className="inline-flex items-center gap-1.5 text-[12px] font-bold leading-[1.4] text-gold-light sm:text-[12.5px]">
                 <LotusEmblem className="h-4 w-5 shrink-0 text-gold" />
                 <span>{currentSlide.eyebrow}</span>
               </span>
             </div>
 
-            <h3 className="mt-2 font-heading text-[22px] font-bold leading-snug text-on-dark sm:text-[26px] lg:text-[28px]">
+            <h3 className="mt-2 font-heading text-[22px] font-bold leading-[1.38] text-on-dark sm:text-[26px] lg:text-[28px]">
               {currentSlide.title}
             </h3>
 

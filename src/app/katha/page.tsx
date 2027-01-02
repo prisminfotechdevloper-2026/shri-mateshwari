@@ -50,7 +50,7 @@ export default async function KathaPage() {
         <div className="mb-7 max-w-[780px] text-left sm:mb-8">
           <div className="flex items-center gap-2.5">
             <LotusEmblem className="h-5 w-7 shrink-0 text-gold-bronze" />
-            <span className="text-[13px] font-bold tracking-wide text-gold-ink sm:text-[14px]">
+            <span className={`text-[13px] font-bold leading-[1.4] text-gold-ink sm:text-[14px] ${lang === "en" ? "tracking-wide" : ""}`}>
               {copy.programs.eyebrow}
             </span>
             <span
@@ -61,7 +61,7 @@ export default async function KathaPage() {
 
           <h2
             id="katha-programs-heading"
-            className="mt-2 font-heading text-[28px] font-bold leading-snug tracking-tight text-brand sm:text-[36px] lg:text-[40px]"
+            className={`mt-2 font-heading text-[28px] font-bold leading-[1.38] text-brand sm:text-[36px] lg:text-[40px] ${lang === "en" ? "tracking-tight" : ""}`}
           >
             {copy.programs.heading}
           </h2>
@@ -83,7 +83,7 @@ export default async function KathaPage() {
           <div className="mb-7 max-w-[760px] text-left sm:mb-8">
             <div className="flex items-center gap-2.5">
               <LotusEmblem className="h-5 w-7 shrink-0 text-gold-bronze" />
-              <span className="text-[13px] font-bold tracking-wide text-gold-ink sm:text-[14px]">
+              <span className={`text-[13px] font-bold leading-[1.4] text-gold-ink sm:text-[14px] ${lang === "en" ? "tracking-wide" : ""}`}>
                 {copy.sevenDay.eyebrow}
               </span>
               <span
@@ -94,7 +94,7 @@ export default async function KathaPage() {
 
             <h2
               id="seven-day-heading"
-              className="mt-2 font-heading text-[26px] font-bold leading-snug tracking-tight text-brand sm:text-[34px] lg:text-[38px]"
+              className={`mt-2 font-heading text-[26px] font-bold leading-[1.38] text-brand sm:text-[34px] lg:text-[38px] ${lang === "en" ? "tracking-tight" : ""}`}
             >
               {copy.sevenDay.heading}
             </h2>
@@ -123,7 +123,9 @@ export default async function KathaPage() {
                   }`}
                 />
                 <span
-                  className={`font-ui text-[12px] font-bold tracking-wider uppercase ${
+                  className={`font-ui text-[12px] font-bold leading-[1.4] ${
+                    lang === "en" ? "tracking-wider uppercase" : ""
+                  } ${
                     idx === copy.sevenDay.steps.length - 1
                       ? "text-gold-light"
                       : "text-gold-ink"
@@ -132,7 +134,7 @@ export default async function KathaPage() {
                   {step.day} • {step.time}
                 </span>
                 <p
-                  className={`mt-2.5 font-heading text-[16.5px] font-bold leading-snug ${
+                  className={`mt-2.5 font-heading text-[16.5px] font-bold leading-[1.42] ${
                     idx === copy.sevenDay.steps.length - 1
                       ? "text-on-dark"
                       : "text-brand-deep"
@@ -152,7 +154,7 @@ export default async function KathaPage() {
           {/* Core Teachings */}
           <div className="lg:col-span-6">
             <div className="flex items-center gap-2.5">
-              <span className="text-[13px] font-bold tracking-wide text-gold-ink">
+              <span className={`text-[13px] font-bold leading-[1.4] text-gold-ink ${lang === "en" ? "tracking-wide" : ""}`}>
                 {copy.teachingsAndHost.teachingsEyebrow}
               </span>
               <span
@@ -160,7 +162,7 @@ export default async function KathaPage() {
                 className="h-px w-16 bg-gold-bronze/55"
               />
             </div>
-            <h2 className="mt-1.5 font-heading text-[25px] font-bold leading-snug text-brand sm:text-[30px]">
+            <h2 className="mt-1.5 font-heading text-[25px] font-bold leading-[1.38] text-brand sm:text-[30px]">
               {copy.teachingsAndHost.teachingsHeading}
             </h2>
 
@@ -184,7 +186,7 @@ export default async function KathaPage() {
           {/* Organizer Checklist */}
           <div className="lg:col-span-6">
             <div className="flex items-center gap-2.5">
-              <span className="text-[13px] font-bold tracking-wide text-gold-ink">
+              <span className={`text-[13px] font-bold leading-[1.4] text-gold-ink ${lang === "en" ? "tracking-wide" : ""}`}>
                 {copy.teachingsAndHost.checklistEyebrow}
               </span>
               <span
@@ -192,7 +194,7 @@ export default async function KathaPage() {
                 className="h-px w-16 bg-gold-bronze/55"
               />
             </div>
-            <h2 className="mt-1.5 font-heading text-[25px] font-bold leading-snug text-brand sm:text-[30px]">
+            <h2 className="mt-1.5 font-heading text-[25px] font-bold leading-[1.38] text-brand sm:text-[30px]">
               {copy.teachingsAndHost.checklistHeading}
             </h2>
 

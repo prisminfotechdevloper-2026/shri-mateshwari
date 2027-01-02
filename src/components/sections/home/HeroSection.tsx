@@ -83,12 +83,16 @@ export function HeroSection({ lang }: HeroSectionProps) {
       <div className="relative z-20 mx-auto w-full max-w-[1280px] px-4 pt-5 pb-32 min-[400px]:px-5 min-[400px]:pt-6 sm:px-8 sm:pt-10 lg:px-10 lg:py-16 xl:px-14">
         <div className="max-w-[198px] min-[390px]:max-w-[214px] min-[420px]:max-w-[232px] sm:max-w-[340px] lg:max-w-[430px] xl:max-w-[520px]">
           {/* Location Eyebrow */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.92)] lg:drop-shadow-none">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 [text-shadow:0_1px_3px_rgba(255,255,255,0.92)] lg:[text-shadow:none]">
             <MapPin
               aria-hidden="true"
               className="h-3.5 w-3.5 sm:h-[17px] sm:w-[17px] shrink-0 text-gold-ink"
             />
-            <span className="whitespace-nowrap text-[11px] min-[390px]:text-[11.5px] min-[420px]:text-[12.5px] sm:text-[14px] lg:text-[14.5px] font-semibold lg:font-medium tracking-wide text-ink lg:text-gold-ink">
+            <span
+              className={`text-[11px] min-[390px]:text-[11.5px] min-[420px]:text-[12.5px] sm:text-[14px] lg:text-[14.5px] font-semibold lg:font-medium leading-[1.4] text-ink lg:text-gold-ink ${
+                lang === "en" ? "tracking-wide" : ""
+              }`}
+            >
               {copy.location}
             </span>
             <span
@@ -100,7 +104,11 @@ export function HeroSection({ lang }: HeroSectionProps) {
           {/* Primary Display Heading */}
           <h1
             id="hero-heading"
-            className="mt-2.5 sm:mt-4 lg:mt-5 font-heading text-[24px] min-[390px]:text-[26px] min-[420px]:text-[29px] sm:text-[40px] lg:text-[52px] xl:text-[56px] font-bold leading-[1.12] tracking-tight text-brand drop-shadow-[0_1px_2px_rgba(255,255,255,0.92)] lg:drop-shadow-none"
+            className={`mt-2.5 sm:mt-4 lg:mt-5 font-heading text-[24px] min-[390px]:text-[26px] min-[420px]:text-[29px] sm:text-[40px] lg:text-[52px] xl:text-[56px] font-bold text-brand [text-shadow:0_1px_4px_rgba(255,255,255,0.95)] lg:[text-shadow:none] ${
+              lang === "hi"
+                ? "leading-[1.36]"
+                : "leading-[1.16] tracking-tight"
+            }`}
           >
             {copy.titleLine1}
             <br />
@@ -108,7 +116,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
           </h1>
 
           {/* Pandit Ji Name — stacked neatly on mobile to keep right portrait completely clear */}
-          <p className="mt-2 sm:mt-3 font-heading text-[16.5px] min-[390px]:text-[18px] min-[420px]:text-[19.5px] sm:text-[24px] lg:text-[28px] font-semibold leading-snug text-ink drop-shadow-[0_1px_2px_rgba(255,255,255,0.92)] lg:drop-shadow-none">
+          <p className="mt-2 sm:mt-3 font-heading text-[16.5px] min-[390px]:text-[18px] min-[420px]:text-[19.5px] sm:text-[24px] lg:text-[28px] font-semibold leading-[1.42] text-ink [text-shadow:0_1px_3px_rgba(255,255,255,0.92)] lg:[text-shadow:none]">
             {copy.nameLine1}
             <br className="sm:hidden" />{" "}
             <span>{copy.nameLine2}</span>
